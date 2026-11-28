@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaideep — Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg: #000000;
+      --bg-elevated: #0a0a0a;
+      --fg: #ededeb;
+      --fg-muted: #767672;
+      --fg-dim: #4a4a47;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --truth: #6bd48a;
+      --lie: #ff6b6b;
+
+      /* Lenovo Legion 5 Pro Storm Grey */
+      --legion-lid-top: #2f333c;
+      --legion-lid-mid: #23262d;
+      --legion-lid-dark: #16181d;
+      --legion-deck: #252830;
+      --legion-deck-dark: #17191f;
+      --legion-key: #13151a;
+      --legion-backlight: rgba(196, 224, 255, 0.34);
+
+      /* Fedora GNOME Desktop */
+      --fedora-panel: rgba(14, 15, 16, 0.72);
+      --fedora-dock: rgba(18, 20, 22, 0.72);
+      --fedora-surface: #1c1e22;
+      --fedora-surface-2: #24272c;
+      --fedora-border: rgba(255, 255, 255, 0.11);
+      --fedora-text: #f3f4f6;
+      --fedora-muted: #9ca3af;
+      --fedora-accent: #51a2da;
+      --fedora-green: #73d216;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body.desktop-active {
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       2. PAGE 1 — MINIMAL BLACK SPLIT LANDING
+       ========================================================================== */
+    .landing {
+      min-height: 100vh;
+      width: 100%;
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Left Half: Transparent-background cutout portrait directly on #000 */
+    .landing-photo-col {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 2rem clamp(1.5rem, 4vw, 3.5rem) 0;
+      border-right: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .portrait-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: min(88vh, 780px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .portrait-img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .portrait-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .portrait-placeholder svg {
+      width: min(92%, 470px);
+      height: auto;
+      display: block;
+    }
+
+    .portrait-drop-note {
+      position: absolute;
+      left: 0;
+      bottom: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+      opacity: 0.65;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .landing-photo-col.is-dragover {
+      background: #090909;
+      outline: 1px dashed var(--line-strong);
+      outline-offset: -12px;
+    }
+
+    /* Right Half: Minimalist Copy + 2 Truths 1 Lie + Raw Facts (ZERO circular boxes) */
+    .landing-info-col {
+      min-height: 100vh;
+      padding: clamp(1.5rem, 3.6vw, 2.75rem) clamp(1.5rem, 5vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .landing-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+    }
+
+    .landing-location {
+      letter-spacing: 0.03em;
+    }
+
+    .top-jump-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-jump-link:hover {
+      color: var(--fg);
+      border-color: var(--fg);
+    }
+
+    .landing-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      max-width: 560px;
+    }
+
+    .intro-block h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 0.65rem;
+      color: var(--fg);
+    }
+
+    .intro-line {
+      font-size: 0.96rem;
+      color: var(--fg-muted);
+      max-width: 44ch;
+      line-height: 1.58;
+    }
+
+    /* Two Truths, One Lie — pure sharp lines, ZERO circular boxes/pills */
+    .section-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-muted);
+    }
+
+    .ttol-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+    }
+
+    .ttol-action-btn {
+      color: var(--fg-muted);
+      transition: color 0.15s ease;
+    }
+
+    .ttol-action-btn:hover {
+      color: var(--fg);
+    }
+
+    .ttol-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .ttol-row {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 2.2rem 1fr auto;
+      align-items: start;
+      gap: 0.85rem;
+      padding: 0.75rem 0.25rem;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .ttol-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+      padding-left: 0.5rem;
+    }
+
+    .ttol-idx {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--fg-dim);
+      padding-top: 2px;
+      /* Explicitly square/plain text — no circles, no borders */
+    }
+
+    .ttol-text {
+      font-size: 0.92rem;
+      color: var(--fg);
+      line-height: 1.45;
+    }
+
+    .ttol-note {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+    }
+
+    .ttol-note[hidden] {
+      display: none;
+    }
+
+    .ttol-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-top: 3px;
+      color: var(--fg-dim);
+    }
+
+    .ttol-row.is-truth .ttol-verdict {
+      color: var(--truth);
+    }
+
+    .ttol-row.is-lie .ttol-verdict {
+      color: var(--lie);
+    }
+
+    .ttol-row.is-dimmed .ttol-text {
+      color: var(--fg-muted);
+    }
+
+    .ttol-status {
+      margin-top: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      min-height: 1.2em;
+    }
+
+    /* Other Fun Stuff — plain typographic key/value index, no circular chips */
+    .bits-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .bit-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 1rem;
+      padding: 0.58rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+
+    .bit-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--fg-muted);
+      padding-top: 2px;
+    }
+
+    .bit-val {
+      color: var(--fg);
+      line-height: 1.5;
+    }
+
+    .landing-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .scroll-machine-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--fg);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--line-strong);
+      transition: opacity 0.15s ease, transform 0.2s var(--ease-out);
+    }
+
+    .scroll-machine-btn:hover {
+      opacity: 0.75;
+      transform: translateY(2px);
+    }
+
+    .landing-links {
+      display: flex;
+      gap: 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+    }
+
+    .landing-links a:hover {
+      color: var(--fg);
+    }
+
+    /* ==========================================================================
+       3. PAGE 2 — LENOVO LEGION 5 PRO (UP VIEW -> SCROLL OPENS INTO FEDORA)
+       ========================================================================== */
+    .page-laptop-section {
+      position: relative;
+      height: 360vh;
+      background: #000000;
+    }
+
+    .laptop-sticky-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 56%, rgba(81, 162, 218, 0.06) 0%, transparent 70%),
+        #000000;
+    }
+
+    .desk-hud {
+      position: absolute;
+      top: clamp(1.2rem, 3vh, 2.2rem);
+      left: clamp(1.2rem, 4vw, 3rem);
+      right: clamp(1.2rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .desk-hud-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .desk-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      pointer-events: auto;
+    }
+
+    .desk-hud-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--fg-muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .desk-hud-btn:hover {
+      color: var(--fg);
+      border-color: var(--fg);
+    }
+
+    .desk-bottom-hint {
+      position: absolute;
+      bottom: clamp(1.2rem, 3vh, 2rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--fg-muted);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    /* 3D Camera + Rig */
+    .laptop-camera {
+      position: relative;
+      z-index: 5;
+      perspective: 1850px;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    .legion-world {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .legion-rig {
+      --rig-w: min(560px, 78vw);
+      --lid-h: calc(var(--rig-w) * 0.625); /* 16:10 Legion 5 Pro aspect */
+      --rear-shelf: 26px;
+      position: relative;
+      width: var(--rig-w);
+      height: calc(var(--lid-h) + var(--rear-shelf));
+      transform-style: preserve-3d;
+    }
+
+    /* Soft desk shadow under chassis */
+    .legion-shadow {
+      position: absolute;
+      inset: -14px -22px -18px -22px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 32%, transparent 74%);
+      transform: translateZ(-12px);
+      pointer-events: none;
+    }
+
+    /* Keyboard Base + Rear Exhaust Shelf */
+    .legion-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px 10px 14px 14px;
+      background: linear-gradient(180deg, #2d313a 0%, var(--legion-deck) 18%, var(--legion-deck-dark) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 20px 55px rgba(0, 0, 0, 0.85);
+      transform-style: preserve-3d;
+    }
+
+    /* Iconic Legion 5 Pro rear thermal shelf behind the hinge */
+    .legion-rear-shelf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--rear-shelf);
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(180deg, #1b1d23 0%, #242730 85%, #121419 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    .rear-vent-group {
+      display: flex;
+      gap: 3px;
+    }
+
+    .rear-vent-group span {
+      width: 5px;
+      height: 10px;
+      background: #0c0d10;
+      border-radius: 1px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .rear-io-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.34);
+      text-transform: uppercase;
+    }
+
+    .hinge-bar {
+      position: absolute;
+      top: calc(var(--rear-shelf) - 3px);
+      left: 8%;
+      right: 8%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #12141a, #2c303a, #12141a);
+    }
+
+    /* Power button centered above keyboard */
+    .legion-power-btn {
+      position: absolute;
+      top: calc(var(--rear-shelf) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #14161b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+    }
+
+    .legion-power-btn::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #c8e6ff;
+      box-shadow: 0 0 8px rgba(155, 210, 255, var(--kbd-glow, 0));
+      opacity: calc(0.25 + var(--kbd-glow, 0) * 0.75);
+    }
+
+    /* Keyboard Well (Legion TrueStrike w/ Numpad) */
+    .legion-kbd-well {
+      position: absolute;
+      top: calc(var(--rear-shelf) + 30px);
+      left: 6%;
+      right: 6%;
+      height: 44%;
+      padding: 6px;
+      border-radius: 5px;
+      background: #0d0f13;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 3px;
+    }
+
+    .kbd-row {
+      display: grid;
+      gap: 3px;
+    }
+
+    .kbd-key {
+      background: var(--legion-key);
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 6px rgba(180, 218, 255, calc(var(--kbd-glow, 0) * 0.24));
+    }
+
+    /* Trackpad (slightly left of center like Legion 5 Pro w/ numpad) */
+    .legion-trackpad {
+      position: absolute;
+      bottom: 8%;
+      left: 33%;
+      width: 28%;
+      height: 27%;
+      border-radius: 5px;
+      background: #20232a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .deck-badge-legion {
+      position: absolute;
+      right: 7%;
+      bottom: 8%;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Hinged Lid (wraps both outer storm-grey shell & inner 16:10 Fedora screen) */
+    .legion-lid {
+      position: absolute;
+      top: var(--rear-shelf);
+      left: 0;
+      width: 100%;
+      height: var(--lid-h);
+      transform-origin: center top;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .legion-lid-outer,
+    .legion-lid-inner {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Outer Storm Grey Aluminum Lid (visible from overhead "up view") */
+    .legion-lid-outer {
+      transform: translateZ(3px);
+      border-radius: 12px 12px 6px 6px;
+      background:
+        linear-gradient(155deg, #353944 0%, #24272f 44%, #181a20 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 14px 40px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    /* Signature Legion 5 Pro angled lid creases */
+    .legion-lid-outer::before,
+    .legion-lid-outer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 112%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.38));
+      transform-origin: top center;
+    }
+
+    .legion-lid-outer::before {
+      left: 16%;
+      transform: rotate(17deg);
+    }
+
+    .legion-lid-outer::after {
+      right: 16%;
+      transform: rotate(-17deg);
+    }
+
+    /* Legion Y-Emblem on outer lid */
+    .legion-y-emblem {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      width: 58px;
+      height: 58px;
+      opacity: 0.85;
+    }
+
+    .legion-lid-wordmark {
+      position: absolute;
+      left: 18px;
+      bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 255, 0.34);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* Inner Bezel & 16:10 Screen */
+    .legion-lid-inner {
+      transform: rotateX(180deg) translateZ(1px);
+      border-radius: 12px 12px 6px 6px;
+      background: #0b0c0f;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 10px 10px 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    /* Classic Legion 5 Pro camera bump at top bezel */
+    .legion-webcam-lip {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 5px;
+      border-radius: 999px;
+      background: #171920;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .legion-webcam-lip::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #060708;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .legion-chin-brand {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Mini Fedora Screen inside the 3D Legion 5 Pro lid */
+    .laptop-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #070809;
+      cursor: pointer;
+    }
+
+    .screen-wallpaper-layer {
+      position: absolute;
+      inset: 0;
+      background: url("./assets/fedora-wallpaper.jpg") center / cover no-repeat;
+      opacity: var(--screen-power, 0);
+      transition: opacity 0.12s linear;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-gnome-top {
+      height: 14px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 6px;
+      font-family: var(--font-sans);
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(12, 13, 14, 0.48);
+    }
+
+    .mini-gnome-pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(16, 18, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 5.5px;
+    }
+
+    .mini-gnome-dock {
+      align-self: center;
+      margin-bottom: 6px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      background: rgba(18, 20, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-dock-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2.5px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .mini-dock-dot:nth-child(1) { background: #ff7139; }
+    .mini-dock-dot:nth-child(2) { background: #fb542b; }
+    .mini-dock-dot:nth-child(3) { background: #1e2229; border: 1px solid rgba(255,255,255,0.35); }
+    .mini-dock-dot:nth-child(4) { background: #1db954; }
+    .mini-dock-dot:nth-child(5) { background: #51a2da; }
+    .mini-dock-dot:nth-child(6) { background: #8b5cf6; }
+    .mini-dock-dot:nth-child(7) { background: #007acc; }
+    .mini-dock-dot:nth-child(8) { background: #ececec; }
+    .mini-dock-dot:nth-child(9) { background: #5cc9a7; }
+
+    /* ==========================================================================
+       4. FULLSCREEN FEDORA GNOME DESKTOP (MATCHING ATTACHED SCREENSHOT)
+       ========================================================================== */
+    .linux-desktop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-rows: 30px 1fr;
+      background: url("./assets/fedora-wallpaper.jpg") center / cover no-repeat;
+      color: var(--fedora-text);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+      user-select: none;
+    }
+
+    .linux-desktop[data-wallpaper="dark"] {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(81, 162, 218, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #0d1117 0%, #161b22 60%, #090c10 100%);
+    }
+
+    .linux-desktop[data-wallpaper="nord"] {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(136, 192, 208, 0.2) 0%, transparent 48%),
+        linear-gradient(135deg, #242933 0%, #2e3440 60%, #1b1f27 100%);
+    }
+
+    .linux-desktop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s ease, visibility 0s linear 0s;
+    }
+
+    /* Top GNOME Panel matching screenshot: Apps | [timer · 11:21 PM · 30:00] | tray + Exit */
+    .gnome-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.75rem;
+      background: rgba(10, 12, 13, 0.62);
+      backdrop-filter: blur(10px);
+      font-size: 0.76rem;
+      font-weight: 500;
+      z-index: 900;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .activities-btn {
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #f4f4f5;
+      transition: background 0.15s ease;
+    }
+
+    .activities-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .topbar-tasks {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      overflow-x: auto;
+      max-width: 30vw;
+      scrollbar-width: none;
+    }
+    .topbar-tasks::-webkit-scrollbar {
+      display: none;
+    }
+
+    .task-pill {
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(0, 0, 0, 0.36);
+      white-space: nowrap;
+    }
+
+    .task-pill.is-active {
+      background: rgba(81, 162, 218, 0.38);
+      color: #fff;
+    }
+
+    .task-pill.is-minimized {
+      opacity: 0.55;
+      font-style: italic;
+    }
+
+    /* Center Clock + Pomodoro Pill matching screenshot */
+    .topbar-center-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.18rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(18, 20, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar-center-pill:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .pomo-timer {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      padding-left: 0.45rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pomo-timer.is-running {
+      color: #86efac;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .tray-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(18, 20, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #eceff4;
+      font-size: 0.72rem;
+    }
+
+    .tray-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .power-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(18, 20, 22, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f3f4f6;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .power-exit-btn:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    /* Desktop Canvas + Bottom Centered Floating Dock */
+    .desktop-workspace {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .desktop-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 1.25rem 1.4rem 5.5rem;
+      overflow: hidden;
+    }
+
+    .desktop-icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(98px, 108px));
+      gap: 0.8rem;
+      align-content: start;
+      max-width: 480px;
+    }
+
+    .desktop-folder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.38rem;
+      padding: 0.6rem 0.4rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .desktop-folder:hover {
+      background: rgba(18, 22, 20, 0.48);
+    }
+
+    .desktop-folder.is-selected {
+      background: rgba(81, 162, 218, 0.28);
+      border-color: rgba(81, 162, 218, 0.6);
+    }
+
+    .folder-svg {
+      width: 48px;
+      height: 42px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .folder-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.25;
+      color: #fff;
+      background: rgba(10, 12, 13, 0.45);
+      padding: 0.16rem 0.42rem;
+      border-radius: 5px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      word-break: break-word;
+    }
+
+    .desktop-hint-banner {
+      position: absolute;
+      right: 1.15rem;
+      bottom: 5.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.82);
+      background: rgba(14, 16, 17, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Centered Bottom Floating Dock matching screenshot */
+    .gnome-dock {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 850;
+      padding: 6px 10px;
+      border-radius: 18px;
+      background: var(--fedora-dock);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .dock-apps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s var(--ease-out), background 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      transform: translateY(-4px) scale(1.08);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .dock-btn.is-running::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .dock-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 0 2px;
+    }
+
+    .dock-tooltip {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(14, 15, 17, 0.92);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+    }
+
+    .dock-btn:hover .dock-tooltip {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       5. GNOME / FEDORA WINDOW MANAGER
+       ========================================================================== */
+    .wm-window {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      background: rgba(26, 28, 32, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+      min-width: 300px;
+      min-height: 220px;
+      user-select: text;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .wm-window.is-focused {
+      border-color: rgba(81, 162, 218, 0.55);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.78);
+    }
+
+    .wm-window.is-minimized {
+      opacity: 0;
+      transform: scale(0.94) translateY(20px);
+      pointer-events: none;
+    }
+
+    .wm-window.is-maximized {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: calc(100% - 66px) !important;
+      border-radius: 0;
+    }
+
+    .wm-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.52rem 0.85rem;
+      background: #17191d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .wm-titlebar:active {
+      cursor: grabbing;
+    }
+
+    .wm-title-group {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--fedora-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wm-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-shrink: 0;
+    }
+
+    .wm-ctrl-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--fedora-text);
+      transition: background 0.15s ease;
+    }
+
+    .wm-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .wm-ctrl-close {
+      background: rgba(220, 38, 38, 0.8);
+      color: #fff;
+    }
+
+    .wm-ctrl-close:hover {
+      background: #ef4444;
+    }
+
+    .wm-body {
+      flex: 1;
+      overflow: auto;
+      background: var(--fedora-surface);
+    }
+
+    .nautilus-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.52rem 0.9rem;
+      background: var(--fedora-surface-2);
+      border-bottom: 1px solid var(--fedora-border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--fedora-muted);
+    }
+
+    .nautilus-path span {
+      color: var(--fedora-text);
+    }
+
+    .project-window-body {
+      padding: 1rem 1.1rem 1.25rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .project-files-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--fedora-border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fedora-muted);
+    }
+
+    .file-chip.is-active {
+      border-color: rgba(81, 162, 218, 0.55);
+      color: var(--fedora-text);
+      background: rgba(81, 162, 218, 0.16);
+    }
+
+    .project-preview-box {
+      border-radius: 8px;
+      border: 1px solid var(--fedora-border);
+      background: #121417;
+      overflow: hidden;
+    }
+
+    .project-preview-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .readme-card {
+      background: #15171b;
+      border: 1px solid var(--fedora-border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .readme-head {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--fedora-accent);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .readme-text {
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: #d8dce3;
+      white-space: pre-line;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(81, 162, 218, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(81, 162, 218, 0.24);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .linux-btn-primary,
+    .linux-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .linux-btn-primary {
+      background: var(--fedora-accent);
+      color: #0b1117;
+    }
+
+    .linux-btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--fedora-border);
+      color: var(--fedora-text);
+    }
+
+    .files-grid {
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .files-grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.4rem;
+      padding: 0.8rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .files-grid-item:hover {
+      background: rgba(81, 162, 218, 0.16);
+      border-color: rgba(81, 162, 218, 0.45);
+    }
+
+    .files-grid-item small {
+      font-size: 0.72rem;
+      color: var(--fedora-muted);
+      line-height: 1.35;
+    }
+
+    /* Terminal */
+    .terminal-body {
+      height: 100%;
+      background: #101215;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      cursor: text;
+    }
+
+    .terminal-output {
+      flex: 1;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .term-line {
+      margin-bottom: 0.32rem;
+    }
+
+    .term-prompt {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .term-path {
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    .term-muted {
+      color: #9ca3af;
+    }
+
+    .term-accent {
+      color: #51a2da;
+    }
+
+    .term-dir {
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      caret-color: var(--fedora-accent);
+    }
+
+    .app-panel {
+      padding: 1.1rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .wallpaper-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .wallpaper-swatch {
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--fedora-border);
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+    }
+
+    .wallpaper-swatch.is-selected {
+      border-color: var(--fedora-accent);
+      background: rgba(81, 162, 218, 0.16);
+    }
+
+    .swatch-preview {
+      height: 34px;
+      border-radius: 5px;
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .landing {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-photo-col {
+        min-height: 58vh;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding-top: 1.5rem;
+      }
+
+      .portrait-wrap {
+        height: 52vh;
+      }
+
+      .landing-info-col {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .bit-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      .legion-rig {
+        --rig-w: 88vw;
+      }
+
+      .gnome-dock {
+        max-width: calc(100vw - 16px);
+        overflow-x: auto;
+      }
+
+      .dock-tooltip,
+      .desktop-hint-banner,
+      .tray-pill {
+        display: none;
+      }
+
+      .wm-window {
+        top: 8px !important;
+        left: 8px !important;
+        width: calc(100% - 16px) !important;
+        height: calc(100% - 82px) !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       PAGE 1: MINIMAL BLACK SPLIT (TRANSPARENT CUTOUT PIC + FUN STUFF)
+       ======================================================================== -->
+  <main id="page-about" class="landing">
+    <!-- Left half: Transparent-background cutout portrait directly on #000 -->
+    <div id="photo-col" class="landing-photo-col">
+      <div id="portrait-wrap" class="portrait-wrap">
+        <!-- Populated by renderAboutPage() from PORTFOLIO_CONFIG.personal.photoUrl -->
+      </div>
+    </div>
+
+    <!-- Right half: Name, blunt intro, 2 Truths 1 Lie (unboxed), random fun lines -->
+    <div class="landing-info-col">
+      <header class="landing-topbar">
+        <span id="hero-location" class="landing-location">Hyderabad / Fedora</span>
+        <button id="jump-to-laptop-btn" class="top-jump-link" type="button">skip to laptop &darr;</button>
+      </header>
+
+      <section class="landing-main">
+        <div class="intro-block">
+          <h1 id="hero-name">Jaideep</h1>
+          <p id="hero-bio" class="intro-line"></p>
+        </div>
+
+        <!-- Two Truths, One Lie — raw hairline rows, zero circular boxes -->
+        <section aria-label="Two truths and a lie">
+          <div class="section-label-row">
+            <span class="section-label">2 truths, 1 lie — click the lie</span>
+            <div class="ttol-actions">
+              <button id="ttol-reset-btn" class="ttol-action-btn" type="button">reset</button>
+              <button id="ttol-next-btn" class="ttol-action-btn" type="button">next set &rarr;</button>
+            </div>
+          </div>
+          <div id="ttol-list" class="ttol-list"></div>
+          <p id="ttol-status" class="ttol-status" aria-live="polite"></p>
+        </section>
+
+        <!-- Other fun human bits (no rounded cards/circles) -->
+        <section aria-label="Quick notes">
+          <div class="section-label-row">
+            <span class="section-label">off the clock</span>
+          </div>
+          <div id="bits-list" class="bits-list"></div>
+        </section>
+      </section>
+
+      <footer class="landing-footer">
+        <button id="scroll-to-desk-btn" class="scroll-machine-btn" type="button">
+          <span>scroll down to open the legion 5 pro</span>
+          <span aria-hidden="true">&darr;</span>
+        </button>
+
+        <div id="landing-links" class="landing-links"></div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 2: LENOVO LEGION 5 PRO (UP VIEW -> SCROLL OPENS INTO FEDORA)
+       ======================================================================== -->
+  <section id="page-desk" class="page-laptop-section" aria-label="Lenovo Legion 5 Pro running Fedora">
+    <div class="laptop-sticky-viewport">
+      <div id="desk-hud" class="desk-hud">
+        <span class="desk-hud-label">lenovo legion 5 pro &middot; fedora workstation</span>
+        <div class="desk-hud-actions">
+          <button id="back-to-bio-btn" class="desk-hud-btn" type="button">&uarr; back</button>
+          <button id="enter-laptop-btn" class="desk-hud-btn" type="button">open fedora &rarr;</button>
+        </div>
+      </div>
+
+      <div id="laptop-camera" class="laptop-camera">
+        <div id="legion-world" class="legion-world">
+          <div id="legion-rig" class="legion-rig">
+            <div class="legion-shadow" aria-hidden="true"></div>
+
+            <!-- Keyboard Base + Legion Rear Exhaust Shelf -->
+            <div class="legion-base" aria-hidden="true">
+              <div class="legion-rear-shelf">
+                <div class="rear-vent-group">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="rear-io-strip">
+                  <span>rj45</span><span>usb-c</span><span>hdmi</span><span>pd</span>
+                </div>
+                <div class="rear-vent-group">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="hinge-bar"></div>
+              <div class="legion-power-btn"></div>
+              <div id="legion-kbd-well" class="legion-kbd-well"></div>
+              <div class="legion-trackpad"></div>
+              <span class="deck-badge-legion">LEGION</span>
+            </div>
+
+            <!-- Hinged 16:10 Lid -->
+            <div id="legion-lid" class="legion-lid">
+              <!-- Outer Storm Grey Aluminum Lid (Up View) -->
+              <div class="legion-lid-outer" aria-hidden="true">
+                <svg class="legion-y-emblem" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 16 L32 34 L52 16" stroke="rgba(225,235,245,0.55)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M32 34 L32 54" stroke="rgba(225,235,245,0.55)" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="32" cy="34" r="2.2" fill="#9bd2ff" opacity="0.7" />
+                </svg>
+                <span class="legion-lid-wordmark">LEGION</span>
+              </div>
+
+              <!-- Inner 16:10 Display + Mini Fedora Mirror -->
+              <div class="legion-lid-inner">
+                <div class="legion-webcam-lip" aria-hidden="true"></div>
+                <div id="laptop-screen" class="laptop-screen" role="button" tabindex="0" aria-label="Enter Fedora desktop">
+                  <div class="screen-wallpaper-layer">
+                    <div class="mini-gnome-top">
+                      <span>Apps</span>
+                      <span class="mini-gnome-pill" id="mini-clock-pill">11:21 PM &middot; 30:00</span>
+                      <span>100%</span>
+                    </div>
+                    <div class="mini-gnome-dock">
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                      <span class="mini-dock-dot"></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="legion-chin-brand">LEGION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="desk-bottom-hint" class="desk-bottom-hint">keep scrolling to open &amp; boot fedora</div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FULLSCREEN FEDORA GNOME DESKTOP (MATCHING ATTACHED SCREENSHOT)
+       ======================================================================== -->
+  <aside id="linux-desktop" class="linux-desktop" aria-label="Simulated Fedora GNOME desktop" aria-hidden="true">
+    <header class="gnome-topbar">
+      <div class="topbar-left">
+        <button id="activities-btn" class="activities-btn" type="button">Apps</button>
+        <div id="topbar-tasks" class="topbar-tasks" aria-label="Open windows"></div>
+      </div>
+
+      <button id="topbar-center-pill" class="topbar-center-pill" type="button" title="Click to start/pause 30:00 timer">
+        <span id="desktop-clock">11:21 PM</span>
+        <span id="pomo-timer" class="pomo-timer">30:00</span>
+      </button>
+
+      <div class="topbar-right">
+        <div class="tray-pill" aria-hidden="true">
+          <span class="tray-item" title="Wi-Fi">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <circle cx="12" cy="20" r="1" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="tray-item" title="Bluetooth">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5" />
+            </svg>
+          </span>
+          <span class="tray-item" title="Volume">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+          </span>
+          <span class="tray-item">100%</span>
+        </div>
+
+        <button id="exit-desktop-btn" class="power-exit-btn" type="button" title="Close laptop view">
+          &#x23FB; Exit
+        </button>
+      </div>
+    </header>
+
+    <div class="desktop-workspace">
+      <div id="desktop-canvas" class="desktop-canvas">
+        <div id="desktop-icons-grid" class="desktop-icons-grid" aria-label="Project folders"></div>
+        <div class="desktop-hint-banner">double-click a folder or open terminal &middot; try `neofetch`</div>
+      </div>
+
+      <!-- Bottom Centered Dash-to-Dock matching screenshot -->
+      <nav class="gnome-dock" aria-label="Fedora application dock">
+        <div class="dock-apps">
+          <!-- Firefox / Browser -->
+          <button class="dock-btn" data-app="browser" type="button" aria-label="Firefox Browser">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="13" fill="#ff7139" />
+              <circle cx="16" cy="16" r="8" fill="#5b21b6" />
+              <path d="M7 13c3-6 12-8 17-3-3-1-6 0-7 3 2 2 2 6-1 8-4 2-9-1-9-8z" fill="#fb923c" />
+            </svg>
+            <span class="dock-tooltip">Firefox</span>
+          </button>
+
+          <!-- Terminal -->
+          <button class="dock-btn" data-app="terminal" type="button" aria-label="Terminal">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="4" width="26" height="24" rx="5" fill="#17191d" stroke="#374151" stroke-width="1.5" />
+              <polyline points="9 12 14 16 9 20" stroke="#e5e7eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="16" y1="20" x2="22" y2="20" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="dock-tooltip">Terminal</span>
+          </button>
+
+          <!-- Spotify -->
+          <button class="dock-btn" data-app="spotify" type="button" aria-label="Spotify">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="13" fill="#1db954" />
+              <path d="M9.5 12.5c4.5-1.4 9.6-1 13.5 1.1" stroke="#0b140d" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M10.5 16.5c3.7-1.1 7.8-.8 11 1" stroke="#0b140d" stroke-width="2" stroke-linecap="round" />
+              <path d="M11.5 20.3c2.9-.8 6-.6 8.6.8" stroke="#0b140d" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span class="dock-tooltip">Spotify</span>
+          </button>
+
+          <!-- Obsidian / Notes -->
+          <button class="dock-btn" data-app="notes" type="button" aria-label="Obsidian Notes">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="4" width="24" height="24" rx="6" fill="#1e1b2e" />
+              <polygon points="16,6 24,13 21,25 11,25 8,15" fill="#8b5cf6" />
+              <polygon points="16,6 24,13 16,18 11,25" fill="#a78bfa" opacity="0.7" />
+            </svg>
+            <span class="dock-tooltip">Obsidian</span>
+          </button>
+
+          <!-- VS Code -->
+          <button class="dock-btn" data-app="vscode" type="button" aria-label="VS Code">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M23 5l5 2.4v17.2L23 27l-11-9.2L7 22l-3-1.5v-9L7 10l5 4.2L23 5z" fill="#007acc" />
+              <path d="M23 5v22l5-2.4V7.4L23 5z" fill="#1f9cf0" />
+            </svg>
+            <span class="dock-tooltip">VS Code</span>
+          </button>
+
+          <!-- Files -->
+          <button class="dock-btn" data-app="files" type="button" aria-label="Files">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M4 8a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8z" fill="#349c7a" />
+              <rect x="4" y="11" width="24" height="16" rx="3" fill="#5cc9a7" />
+            </svg>
+            <span class="dock-tooltip">Files</span>
+          </button>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <!-- Settings -->
+          <button class="dock-btn" data-app="settings" type="button" aria-label="Settings">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="4" width="24" height="24" rx="6" fill="#272a34" />
+              <circle cx="16" cy="16" r="4" stroke="#cbd5e1" stroke-width="2" />
+              <path d="M16 8v2M16 22v2M8 16h2M22 16h2M10.3 10.3l1.4 1.4M20.3 20.3l1.4 1.4M21.7 10.3l-1.4 1.4M11.7 20.3l-1.4 1.4" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span class="dock-tooltip">Settings</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       7. CONFIGURATION & LOGIC
+       ======================================================================== -->
+  <script>
+    const PORTFOLIO_CONFIG = {
+      personal: {
+        name: "Jaideep",
+        username: "jaideep",
+        hostname: "legion5pro",
+        location: "Hyderabad / Fedora 41",
+        // Put your transparent-background cutout PNG path here (e.g. "./assets/me.png")
+        photoUrl: "",
+        bio: "CS undergrad who spends too much time ricing Fedora, breaking things on Linux, and pretending my sleep schedule is intentional.",
+        githubProfile: "https://github.com/example",
+        email: "hello@example.com",
+
+        twoTruthsOneLie: [
+          [
+            { text: "I switched to Fedora on a Lenovo Legion 5 Pro and spent an entire weekend tweaking GNOME extensions before writing a line of code.", isLie: false, note: "Way too accurate." },
+            { text: "I once deleted my own /boot partition five minutes before a lab demo.", isLie: false, note: "Live USB saved my life." },
+            { text: "I genuinely enjoy waking up at 5:30 AM for morning jogs.", isLie: true, note: "Caught it. I'm barely conscious before 10 AM." },
+          ],
+          [
+            { text: "I keep a 30:00 Pomodoro timer pinned in my top bar mostly so I feel productive while listening to Spotify.", isLie: false, note: "Guilty." },
+            { text: "I've never used a dark theme in my terminal — light mode only.", isLie: true, note: "Lie. My retinas would evaporate." },
+            { text: "I have more Obsidian notes about project ideas than finished side projects.", isLie: false, note: "Uncomfortably true." },
+          ],
+        ],
+
+        bits: [
+          { key: "daily driver", value: "Lenovo Legion 5 Pro · Fedora Workstation · GNOME" },
+          { key: "on repeat", value: "Late-night lo-fi, Daft Punk, synthwave & rain sounds" },
+          { key: "hot take", value: "16:10 screens ruined every 16:9 laptop for me forever" },
+          { key: "off-screen", value: "Badminton, late chai runs, tinkering with hardware" },
+        ],
+
+        spotifyTracks: [
+          { title: "Veridis Quo", artist: "Daft Punk", duration: "5:45" },
+          { title: "Midnight City", artist: "M83", duration: "4:03" },
+          { title: "Aruarian Dance", artist: "Nujabes", duration: "4:10" },
+          { title: "Resonance", artist: "HOME", duration: "3:32" },
+        ],
+
+        obsidianNote: `# ~/notes/currently.md\n\n- Running Fedora on the Legion 5 Pro (16:10 is undefeated)\n- Trying to ship projects instead of tweaking dotfiles for 6 hours\n- Always down to talk Linux, systems, or weirdly specific UI animations\n\n## Stack I reach for\nTypeScript, Python, Rust, C++, Linux CLI tools`,
+      },
+
+      projects: [
+        {
+          id: "pulseboard",
+          folderName: "pulseboard",
+          name: "PulseBoard",
+          oneLiner: "Real-time server telemetry & log viewer built with zero client dependencies.",
+          techStack: ["TypeScript", "WebSockets", "Canvas API", "Node.js"],
+          githubUrl: "https://github.com/example/pulseboard",
+          liveUrl: "https://example.com/pulseboard",
+          accent: "#51a2da",
+          readme: `# PulseBoard\n\nA lightweight real-time observability dashboard that streams CPU, memory, and tailing logs over WebSockets at 60fps using an HTML5 Canvas sparkline renderer.\n\nHighlights:\n- Handles 10,000+ log lines per second via virtualized scroll buffers\n- Zero charting libraries — custom Canvas 2D graphs\n- Single binary daemon with < 18MB RAM footprint`,
+        },
+        {
+          id: "trailmap-offline",
+          folderName: "trailmap-offline",
+          name: "TrailMap Offline",
+          oneLiner: "Offline-first topographic route planner using Service Workers & IndexedDB.",
+          techStack: ["Vanilla JS", "IndexedDB", "Service Workers", "WebGL"],
+          githubUrl: "https://github.com/example/trailmap-offline",
+          liveUrl: "https://example.com/trailmap",
+          accent: "#73d216",
+          readme: `# TrailMap Offline\n\nBuilt after losing cell signal one too many times in the hills. Downloads vector elevation tiles locally.\n\nHighlights:\n- Works 100% offline in airplane mode\n- GPX import/export with elevation scrubber\n- Low-refresh battery-saver GPS tracking mode`,
+        },
+        {
+          id: "dotfiles-tui",
+          folderName: "dotfiles-tui",
+          name: "Dotfiles TUI",
+          oneLiner: "Interactive terminal manager to symlink, diff, and snapshot Linux dotfiles.",
+          techStack: ["Rust", "Ratatui", "Fedora", "Git"],
+          githubUrl: "https://github.com/example/dotfiles-tui",
+          liveUrl: "https://example.com/dotfiles-tui",
+          accent: "#a78bfa",
+          readme: `# Dotfiles TUI\n\nKeyboard-driven TUI for managing Neovim, Zsh, GNOME, and Kitty configs across Fedora installs without fragile bash scripts.\n\nHighlights:\n- Side-by-side diff preview before applying symlinks\n- Automatic timestamped snapshots\n- Single static musl binary`,
+        },
+        {
+          id: "cassette-synth",
+          folderName: "cassette-synth",
+          name: "Cassette Synth",
+          oneLiner: "Lo-fi browser step sequencer powered by the Web Audio API.",
+          techStack: ["Web Audio API", "HTML/CSS", "SVG", "JavaScript"],
+          githubUrl: "https://github.com/example/cassette-synth",
+          liveUrl: "https://example.com/cassette-synth",
+          accent: "#f59e0b",
+          readme: `# Cassette Synth\n\n16-step polyphonic drum & tape-wobble synthesizer running in the browser with simulated vinyl crackle.\n\nHighlights:\n- Sample-accurate lookahead Web Audio clock\n- Tape saturation & pitch-flutter DSP nodes\n- Shareable 8-bar patterns encoded in the URL hash`,
+        },
+      ],
+    };
+
+    /* ==========================================================================
+       8. PAGE 1 RENDERING (CUTOUT PORTRAIT + 2 TRUTHS 1 LIE + BITS)
+       ========================================================================== */
+    let ttolRound = 0;
+    let ttolSolved = false;
+
+    function renderPortrait() {
+      const p = PORTFOLIO_CONFIG.personal;
+      const wrap = document.getElementById("portrait-wrap");
+
+      if (p.photoUrl) {
+        wrap.innerHTML = `<img class="portrait-img" src="${escapeHtml(p.photoUrl)}" alt="${escapeHtml(p.name)}" />`;
+        return;
+      }
+
+      // Minimal monochrome transparent-background silhouette placeholder + drag-drop preview
+      wrap.innerHTML = `
+        <div class="portrait-placeholder">
+          <svg viewBox="0 0 360 440" fill="none" aria-label="Portrait cutout placeholder">
+            <path d="M180 56c34 0 58 26 58 62 0 34-21 66-58 66s-58-32-58-66c0-36 24-62 58-62z" fill="#121212" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" />
+            <path d="M44 440c14-108 62-172 136-172s122 64 136 172" fill="#0d0d0d" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" />
+            <path d="M138 272c18 16 66 16 84 0" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+          </svg>
+          <span class="portrait-drop-note">drop transparent png here or set photoUrl in config</span>
+        </div>
+      `;
+    }
+
+    function initPortraitDrop() {
+      const col = document.getElementById("photo-col");
+      const wrap = document.getElementById("portrait-wrap");
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        col.addEventListener(evt, (e) => {
+          e.preventDefault();
+          col.classList.add("is-dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((evt) => {
+        col.addEventListener(evt, (e) => {
+          e.preventDefault();
+          col.classList.remove("is-dragover");
+        });
+      });
+
+      col.addEventListener("drop", (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file || !file.type.startsWith("image/")) return;
+        const url = URL.createObjectURL(file);
+        wrap.innerHTML = `<img class="portrait-img" src="${url}" alt="${escapeHtml(PORTFOLIO_CONFIG.personal.name)}" />`;
+      });
+    }
+
+    function renderTwoTruthsOneLie() {
+      const rounds = PORTFOLIO_CONFIG.personal.twoTruthsOneLie;
+      const round = rounds[ttolRound % rounds.length];
+      const listEl = document.getElementById("ttol-list");
+      const statusEl = document.getElementById("ttol-status");
+      ttolSolved = false;
+      statusEl.textContent = "pick the statement you think is made up.";
+
+      listEl.innerHTML = round
+        .map(
+          (item, i) => `
+          <button class="ttol-row" data-idx="${i}" type="button">
+            <span class="ttol-idx">0${i + 1}</span>
+            <span class="ttol-text">
+              ${escapeHtml(item.text)}
+              <span class="ttol-note" hidden>${escapeHtml(item.note)}</span>
+            </span>
+            <span class="ttol-verdict">?</span>
+          </button>`
+        )
+        .join("");
+
+      listEl.querySelectorAll(".ttol-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pickedIdx = Number(btn.dataset.idx);
+          const pickedItem = round[pickedIdx];
+
+          listEl.querySelectorAll(".ttol-row").forEach((rowEl, idx) => {
+            const entry = round[idx];
+            const verdictEl = rowEl.querySelector(".ttol-verdict");
+            const noteEl = rowEl.querySelector(".ttol-note");
+            rowEl.classList.remove("is-truth", "is-lie", "is-dimmed");
+
+            if (ttolSolved || idx === pickedIdx) {
+              rowEl.classList.add(entry.isLie ? "is-lie" : "is-truth");
+              verdictEl.textContent = entry.isLie ? "lie" : "truth";
+              noteEl.hidden = false;
+            }
+          });
+
+          if (pickedItem.isLie) {
+            ttolSolved = true;
+            // Reveal all rows cleanly once the lie is found
+            listEl.querySelectorAll(".ttol-row").forEach((rowEl, idx) => {
+              const entry = round[idx];
+              rowEl.classList.add(entry.isLie ? "is-lie" : "is-truth");
+              if (!entry.isLie) rowEl.classList.add("is-dimmed");
+              rowEl.querySelector(".ttol-verdict").textContent = entry.isLie ? "lie" : "truth";
+              rowEl.querySelector(".ttol-note").hidden = false;
+            });
+            statusEl.textContent = "spot on — that one was the lie.";
+          } else {
+            statusEl.textContent = "nope, that actually happened. try another.";
+          }
+        });
+      });
+    }
+
+    function renderAboutPage() {
+      const p = PORTFOLIO_CONFIG.personal;
+      document.title = `${p.name} — Portfolio`;
+      document.getElementById("hero-name").textContent = p.name;
+      document.getElementById("hero-location").textContent = p.location;
+      document.getElementById("hero-bio").textContent = p.bio;
+
+      renderPortrait();
+      renderTwoTruthsOneLie();
+
+      document.getElementById("ttol-reset-btn").addEventListener("click", renderTwoTruthsOneLie);
+      document.getElementById("ttol-next-btn").addEventListener("click", () => {
+        ttolRound = (ttolRound + 1) % p.twoTruthsOneLie.length;
+        renderTwoTruthsOneLie();
+      });
+
+      document.getElementById("bits-list").innerHTML = p.bits
+        .map(
+          (b) => `
+          <div class="bit-row">
+            <span class="bit-key">${escapeHtml(b.key)}</span>
+            <span class="bit-val">${escapeHtml(b.value)}</span>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("landing-links").innerHTML = `
+        <a href="${escapeHtml(p.githubProfile)}" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="mailto:${escapeHtml(p.email)}">email</a>
+      `;
+    }
+
+    /* ==========================================================================
+       9. LENOVO LEGION 5 PRO KEYBOARD RENDER + SCROLL-DRIVEN LID & ZOOM
+       ========================================================================== */
+    function buildLegionKeyboard() {
+      const kbd = document.getElementById("legion-kbd-well");
+      // 6 rows resembling Legion 5 Pro TrueStrike layout (main deck + right numpad)
+      const rows = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.8, 0.8, 1, 1, 1],
+        [1.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.4, 0.8, 1, 1, 1],
+        [1.7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.1, 0.8, 1, 1, 1],
+        [2.2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.3, 0.8, 1, 1, 1],
+        [1.2, 1.2, 1.2, 5.5, 1.2, 1.2, 1.1, 1.1, 1.1, 0.8, 1.8, 1],
+      ];
+
+      kbd.innerHTML = rows
+        .map((cols) => {
+          const tpl = cols.map((w) => `${w}fr`).join(" ");
+          const keys = cols
+            .map((w) => (w === 0.8 ? `<span></span>` : `<span class="kbd-key"></span>`))
+            .join("");
+          return `<div class="kbd-row" style="grid-template-columns: ${tpl}">${keys}</div>`;
+        })
+        .join("");
+    }
+
+    const deskSection = document.getElementById("page-desk");
+    const laptopCamera = document.getElementById("laptop-camera");
+    const legionWorld = document.getElementById("legion-world");
+    const legionRig = document.getElementById("legion-rig");
+    const legionLid = document.getElementById("legion-lid");
+    const laptopScreen = document.getElementById("laptop-screen");
+    const deskHud = document.getElementById("desk-hud");
+    const deskBottomHint = document.getElementById("desk-bottom-hint");
+    const linuxDesktop = document.getElementById("linux-desktop");
+
+    let isInDesktop = false;
+    let exitCooldownUntil = 0;
+    let scrollRafPending = false;
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function smoothstep(edge0, edge1, x) {
+      const t = clamp01((x - edge0) / (edge1 - edge0));
+      return t * t * (3 - 2 * t);
+    }
+
+    function getDeskScrollProgress() {
+      const rect = deskSection.getBoundingClientRect();
+      const scrollable = deskSection.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return 0;
+      return clamp01(-rect.top / scrollable);
+    }
+
+    function applyLaptopScrollState() {
+      scrollRafPending = false;
+      const p = getDeskScrollProgress();
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Phase 1 (0.0 -> 0.58): Up-view closed Legion 5 Pro -> tilts & opens lid into Fedora
+      const openT = reduced ? 1 : smoothstep(0.02, 0.58, p);
+      // Phase 2 (0.58 -> 0.94): Zoom straight into the 16:10 Fedora screen
+      const zoomT = reduced ? 0 : smoothstep(0.60, 0.94, p);
+
+      const rigRect = legionRig.getBoundingClientRect();
+      const lidH = legionRig.offsetWidth * 0.625;
+
+      // Tilt world from 0deg (overhead up-view) to 72deg (frontal desk angle)
+      const worldX = openT * 72;
+      const worldZ = (1 - openT) * -4;
+      const worldY = openT * (lidH * 0.52);
+
+      // Hinge lid from 0deg (closed) to 106deg (open)
+      const lidAngle = openT * 106;
+
+      // Wake keyboard backlight & Fedora display once lid opens past ~35deg
+      const powerOn = smoothstep(0.32, 0.55, openT);
+      legionRig.style.setProperty("--kbd-glow", powerOn.toFixed(3));
+      laptopScreen.style.setProperty("--screen-power", powerOn.toFixed(3));
+
+      legionWorld.style.transform = `translate3d(0, ${worldY.toFixed(1)}px, 0) rotateX(${worldX.toFixed(2)}deg) rotateZ(${worldZ.toFixed(2)}deg)`;
+      legionLid.style.transform = `rotateX(${lidAngle.toFixed(2)}deg)`;
+
+      // Compute zoom scale to fill 100vw x 100vh cleanly around the open screen center
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const screenW = Math.max(200, legionRig.offsetWidth - 20);
+      const screenH = Math.max(125, lidH - 28);
+      const maxScale = Math.max(vw / screenW, vh / screenH) * 1.06;
+      const curScale = 1 + zoomT * (maxScale - 1);
+      // Slight vertical compensation during zoom so screen centers vertically in viewport
+      const screenOffsetY = openT * (lidH * 0.135);
+      const curZoomY = zoomT * screenOffsetY;
+
+      laptopCamera.style.transform = `translate3d(0, ${curZoomY.toFixed(1)}px, 0) scale(${curScale.toFixed(4)})`;
+
+      const hudFade = 1 - smoothstep(0.62, 0.78, p);
+      deskHud.style.opacity = hudFade.toFixed(2);
+      deskBottomHint.style.opacity = (1 - smoothstep(0.55, 0.72, p)).toFixed(2);
+
+      if (p < 0.25) {
+        deskBottomHint.textContent = "keep scrolling — legion 5 pro opening";
+      } else if (p < 0.62) {
+        deskBottomHint.textContent = "keep scrolling — booting fedora";
+      } else {
+        deskBottomHint.textContent = "entering fedora...";
+      }
+
+      // Crossfade into interactive Fedora GNOME desktop once zoomed all the way in
+      if (!isInDesktop && p >= 0.94 && Date.now() >= exitCooldownUntil) {
+        activateFedoraDesktop();
+      } else if (isInDesktop && p < 0.88) {
+        deactivateFedoraDesktop(false);
+      }
+    }
+
+    function scheduleLaptopUpdate() {
+      if (scrollRafPending) return;
+      scrollRafPending = true;
+      requestAnimationFrame(applyLaptopScrollState);
+    }
+
+    function activateFedoraDesktop() {
+      if (isInDesktop) return;
+      isInDesktop = true;
+      document.body.classList.add("desktop-active");
+      linuxDesktop.classList.add("is-open");
+      linuxDesktop.setAttribute("aria-hidden", "false");
+      ensureDefaultDesktopWindows();
+    }
+
+    function deactivateFedoraDesktop(scrollBackToOpenLaptop = true) {
+      if (!isInDesktop) return;
+      isInDesktop = false;
+      exitCooldownUntil = Date.now() + 900;
+      linuxDesktop.classList.remove("is-open");
+      linuxDesktop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("desktop-active");
+
+      if (scrollBackToOpenLaptop) {
+        // Land neatly at ~58% progress (open Lenovo Legion 5 Pro showing Fedora)
+        const targetY = deskSection.offsetTop + (deskSection.offsetHeight - window.innerHeight) * 0.58;
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }
+    }
+
+    function scrollToDeskProgress(targetProgress) {
+      const targetY = deskSection.offsetTop + (deskSection.offsetHeight - window.innerHeight) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+
+    function initScrollAndTriggers() {
+      document.getElementById("jump-to-laptop-btn").addEventListener("click", () => {
+        deskSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("scroll-to-desk-btn").addEventListener("click", () => {
+        deskSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("back-to-bio-btn").addEventListener("click", () => {
+        document.getElementById("page-about").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("enter-laptop-btn").addEventListener("click", () => {
+        scrollToDeskProgress(0.97);
+      });
+
+      laptopScreen.addEventListener("click", () => {
+        if (getDeskScrollProgress() < 0.45) {
+          scrollToDeskProgress(0.97);
+        } else {
+          scrollToDeskProgress(0.97);
+          setTimeout(activateFedoraDesktop, 280);
+        }
+      });
+
+      laptopScreen.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          scrollToDeskProgress(0.97);
+          setTimeout(activateFedoraDesktop, 280);
+        }
+      });
+
+      document.getElementById("exit-desktop-btn").addEventListener("click", () => {
+        deactivateFedoraDesktop(true);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isInDesktop && document.activeElement.tagName !== "INPUT") {
+          deactivateFedoraDesktop(true);
+        }
+      });
+
+      window.addEventListener("scroll", scheduleLaptopUpdate, { passive: true });
+      window.addEventListener("resize", scheduleLaptopUpdate, { passive: true });
+      applyLaptopScrollState();
+    }
+
+    /* ==========================================================================
+       10. FEDORA CLOCK, POMODORO TIMER, FOLDERS & WINDOW MANAGER
+       ========================================================================== */
+    const desktopCanvas = document.getElementById("desktop-canvas");
+    const topbarTasks = document.getElementById("topbar-tasks");
+
+    const wmState = {
+      windows: new Map(),
+      topZ: 100,
+      cascadeOffset: 0,
+      hasInitializedDefault: false,
+    };
+
+    let pomoSeconds = 30 * 60;
+    let pomoInterval = null;
+
+    function updateClocks() {
+      const now = new Date();
+      const time12 = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: true });
+      document.getElementById("desktop-clock").textContent = time12;
+      document.getElementById("mini-clock-pill").textContent = `${time12} · ${formatPomo(pomoSeconds)}`;
+    }
+
+    function formatPomo(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function initPomodoroPill() {
+      const pill = document.getElementById("topbar-center-pill");
+      const timerEl = document.getElementById("pomo-timer");
+
+      pill.addEventListener("click", () => {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          timerEl.classList.remove("is-running");
+        } else {
+          timerEl.classList.add("is-running");
+          pomoInterval = setInterval(() => {
+            pomoSeconds = pomoSeconds > 0 ? pomoSeconds - 1 : 30 * 60;
+            timerEl.textContent = formatPomo(pomoSeconds);
+          }, 1000);
+        }
+      });
+    }
+
+    function renderDesktopFolders() {
+      const grid = document.getElementById("desktop-icons-grid");
+      grid.innerHTML = PORTFOLIO_CONFIG.projects
+        .map(
+          (proj) => `
+          <div class="desktop-folder" data-project-id="${escapeHtml(proj.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(proj.name)} folder">
+            <svg class="folder-svg" viewBox="0 0 64 54" fill="none" aria-hidden="true">
+              <path d="M4 10a5 5 0 0 1 5-5h14l5 5h27a5 5 0 0 1 5 5v29a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V10z" fill="#2f8569" />
+              <rect x="4" y="15" width="56" height="34" rx="5" fill="#52b796" />
+              <rect x="10" y="21" width="16" height="3" rx="1.5" fill="rgba(255,255,255,0.35)" />
+            </svg>
+            <span class="folder-label">${escapeHtml(proj.folderName)}</span>
+          </div>`
+        )
+        .join("");
+
+      grid.querySelectorAll(".desktop-folder").forEach((folderEl) => {
+        const projectId = folderEl.dataset.projectId;
+        folderEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          grid.querySelectorAll(".desktop-folder").forEach((f) => f.classList.remove("is-selected"));
+          folderEl.classList.add("is-selected");
+          if (window.matchMedia("(pointer: coarse)").matches) {
+            openProjectWindow(projectId);
+          }
+        });
+        folderEl.addEventListener("dblclick", () => openProjectWindow(projectId));
+        folderEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") openProjectWindow(projectId);
+        });
+      });
+
+      desktopCanvas.addEventListener("click", () => {
+        grid.querySelectorAll(".desktop-folder").forEach((f) => f.classList.remove("is-selected"));
+      });
+    }
+
+    function openWindow({ id, title, appType, width = 560, height = 420, preferredLeft = null, preferredTop = null, contentHtml, onMount }) {
+      if (wmState.windows.has(id)) {
+        const existing = wmState.windows.get(id);
+        existing.minimized = false;
+        existing.el.classList.remove("is-minimized");
+        focusWindow(id);
+        syncWindowTaskbarAndDock();
+        return existing.el;
+      }
+
+      const canvasRect = desktopCanvas.getBoundingClientRect();
+      const step = (wmState.cascadeOffset % 5) * 24;
+      wmState.cascadeOffset += 1;
+
+      const safeWidth = Math.min(width, Math.max(300, canvasRect.width - 32));
+      const safeHeight = Math.min(height, Math.max(240, canvasRect.height - 96));
+      const rawLeft = preferredLeft !== null ? preferredLeft : 140 + step;
+      const rawTop = preferredTop !== null ? preferredTop : 24 + step;
+      const left = Math.min(Math.max(rawLeft, 16), Math.max(16, canvasRect.width - safeWidth - 16));
+      const top = Math.min(Math.max(rawTop, 16), Math.max(16, canvasRect.height - safeHeight - 76));
+
+      const winEl = document.createElement("section");
+      winEl.className = "wm-window";
+      winEl.dataset.windowId = id;
+      winEl.style.width = `${safeWidth}px`;
+      winEl.style.height = `${safeHeight}px`;
+      winEl.style.left = `${left}px`;
+      winEl.style.top = `${top}px`;
+
+      winEl.innerHTML = `
+        <div class="wm-titlebar">
+          <div class="wm-title-group">${escapeHtml(title)}</div>
+          <div class="wm-controls">
+            <button class="wm-ctrl-btn wm-ctrl-min" type="button" title="Minimize">&minus;</button>
+            <button class="wm-ctrl-btn wm-ctrl-max" type="button" title="Maximize">&#x25A1;</button>
+            <button class="wm-ctrl-btn wm-ctrl-close" type="button" title="Close">&times;</button>
+          </div>
+        </div>
+        <div class="wm-body">${contentHtml}</div>
+      `;
+
+      desktopCanvas.appendChild(winEl);
+      wmState.windows.set(id, { el: winEl, title, appType, minimized: false, maximized: false });
+
+      winEl.addEventListener("pointerdown", () => focusWindow(id));
+      winEl.querySelector(".wm-ctrl-min").addEventListener("click", (e) => {
+        e.stopPropagation();
+        minimizeWindow(id);
+      });
+      winEl.querySelector(".wm-ctrl-max").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMaximizeWindow(id);
+      });
+      winEl.querySelector(".wm-ctrl-close").addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeWindow(id);
+      });
+
+      makeWindowDraggable(winEl, winEl.querySelector(".wm-titlebar"), id);
+      focusWindow(id);
+      syncWindowTaskbarAndDock();
+      if (typeof onMount === "function") onMount(winEl);
+      return winEl;
+    }
+
+    function focusWindow(id) {
+      const win = wmState.windows.get(id);
+      if (!win) return;
+      wmState.topZ += 1;
+      wmState.windows.forEach((entry, key) => {
+        entry.el.classList.toggle("is-focused", key === id);
+      });
+      win.el.style.zIndex = wmState.topZ;
+      syncWindowTaskbarAndDock();
+    }
+
+    function minimizeWindow(id) {
+      const win = wmState.windows.get(id);
+      if (!win) return;
+      win.minimized = true;
+      win.el.classList.add("is-minimized");
+      win.el.classList.remove("is-focused");
+      syncWindowTaskbarAndDock();
+    }
+
+    function toggleMaximizeWindow(id) {
+      const win = wmState.windows.get(id);
+      if (!win) return;
+      win.maximized = !win.maximized;
+      win.el.classList.toggle("is-maximized", win.maximized);
+      focusWindow(id);
+    }
+
+    function closeWindow(id) {
+      const win = wmState.windows.get(id);
+      if (!win) return;
+      win.el.remove();
+      wmState.windows.delete(id);
+      syncWindowTaskbarAndDock();
+    }
+
+    function makeWindowDraggable(winEl, handleEl, id) {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      handleEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".wm-controls")) return;
+        const win = wmState.windows.get(id);
+        if (win && win.maximized) return;
+        dragging = true;
+        focusWindow(id);
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = winEl.offsetLeft;
+        origTop = winEl.offsetTop;
+        handleEl.setPointerCapture(e.pointerId);
+      });
+
+      handleEl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const canvasRect = desktopCanvas.getBoundingClientRect();
+        const maxLeft = Math.max(0, canvasRect.width - 120);
+        const maxTop = Math.max(0, canvasRect.height - 96);
+        winEl.style.left = `${Math.min(Math.max(origLeft + (e.clientX - startX), -winEl.offsetWidth + 120), maxLeft)}px`;
+        winEl.style.top = `${Math.min(Math.max(origTop + (e.clientY - startY), 0), maxTop)}px`;
+      });
+
+      const stopDrag = () => { dragging = false; };
+      handleEl.addEventListener("pointerup", stopDrag);
+      handleEl.addEventListener("pointercancel", stopDrag);
+    }
+
+    function syncWindowTaskbarAndDock() {
+      topbarTasks.innerHTML = "";
+      const runningApps = new Set();
+
+      wmState.windows.forEach((win, id) => {
+        runningApps.add(win.appType);
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "task-pill";
+        if (win.el.classList.contains("is-focused") && !win.minimized) pill.classList.add("is-active");
+        if (win.minimized) pill.classList.add("is-minimized");
+        pill.textContent = win.title;
+        pill.addEventListener("click", () => {
+          if (win.minimized) {
+            win.minimized = false;
+            win.el.classList.remove("is-minimized");
+            focusWindow(id);
+          } else if (win.el.classList.contains("is-focused")) {
+            minimizeWindow(id);
+          } else {
+            focusWindow(id);
+          }
+        });
+        topbarTasks.appendChild(pill);
+      });
+
+      document.querySelectorAll(".dock-btn[data-app]").forEach((btn) => {
+        btn.classList.toggle("is-running", runningApps.has(btn.dataset.app));
+      });
+    }
+
+    /* ==========================================================================
+       11. FEDORA DESKTOP APPS
+       ========================================================================== */
+    function buildProjectPreviewSvg(project) {
+      const accent = project.accent || "#51a2da";
+      return `
+        <svg viewBox="0 0 480 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(project.name)} preview">
+          <rect width="480" height="185" fill="#121418" />
+          <rect x="0" y="0" width="480" height="24" fill="#1b1e24" />
+          <circle cx="14" cy="12" r="4" fill="#ef4444" />
+          <circle cx="27" cy="12" r="4" fill="#f59e0b" />
+          <circle cx="40" cy="12" r="4" fill="#22c55e" />
+          <text x="240" y="15.5" text-anchor="middle" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9.5">
+            ${escapeHtml(project.folderName)} — preview
+          </text>
+          <rect x="18" y="38" width="128" height="128" rx="6" fill="#181b21" stroke="rgba(255,255,255,0.08)" />
+          <rect x="30" y="52" width="84" height="9" rx="3" fill="${accent}" opacity="0.9" />
+          <rect x="30" y="72" width="96" height="6" rx="3" fill="rgba(255,255,255,0.16)" />
+          <rect x="30" y="86" width="76" height="6" rx="3" fill="rgba(255,255,255,0.11)" />
+          <rect x="160" y="38" width="302" height="128" rx="6" fill="#181b21" stroke="rgba(255,255,255,0.08)" />
+          <path d="M180 138 L228 100 L268 118 L322 72 L370 96 L436 58" fill="none" stroke="${accent}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="180" y="60" fill="#f3f4f6" font-family="Inter, sans-serif" font-size="13" font-weight="600">${escapeHtml(project.name)}</text>
+          <text x="180" y="76" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9.5">${escapeHtml(project.techStack.join(" · "))}</text>
+        </svg>
+      `;
+    }
+
+    function openProjectWindow(projectId) {
+      const project = PORTFOLIO_CONFIG.projects.find((p) => p.id === projectId);
+      if (!project) return;
+      const username = PORTFOLIO_CONFIG.personal.username;
+
+      openWindow({
+        id: `project-${project.id}`,
+        title: `Files — ${project.folderName}`,
+        appType: "files",
+        width: 570,
+        height: 480,
+        contentHtml: `
+          <div class="nautilus-toolbar">
+            <div class="nautilus-path">/home/${escapeHtml(username)}/projects/<span>${escapeHtml(project.folderName)}</span></div>
+            <span>3 items</span>
+          </div>
+          <div class="project-window-body">
+            <div class="project-files-strip">
+              <span class="file-chip is-active">README.md</span>
+              <span class="file-chip">screenshot.png</span>
+              <span class="file-chip">stack.json</span>
+            </div>
+            <div class="project-preview-box">${buildProjectPreviewSvg(project)}</div>
+            <div class="readme-card">
+              <div class="readme-head">README.md</div>
+              <div class="readme-text">${escapeHtml(project.readme)}</div>
+            </div>
+            <div class="tech-tags">
+              ${project.techStack.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <div class="project-actions">
+              <a class="linux-btn-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>
+              <a class="linux-btn-secondary" href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer">Source Code</a>
+            </div>
+          </div>
+        `,
+      });
+    }
+
+    function openFilesWindow() {
+      const username = PORTFOLIO_CONFIG.personal.username;
+      const itemsHtml = PORTFOLIO_CONFIG.projects
+        .map(
+          (proj) => `
+          <button class="files-grid-item" data-open-proj="${escapeHtml(proj.id)}" type="button">
+            <svg width="42" height="36" viewBox="0 0 64 54" fill="none" aria-hidden="true">
+              <path d="M4 10a5 5 0 0 1 5-5h14l5 5h27a5 5 0 0 1 5 5v29a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V10z" fill="#2f8569" />
+              <rect x="4" y="15" width="56" height="34" rx="5" fill="#52b796" />
+            </svg>
+            <strong style="font-family: var(--font-mono); font-size: 0.78rem;">${escapeHtml(proj.folderName)}</strong>
+            <small>${escapeHtml(proj.oneLiner)}</small>
+          </button>`
+        )
+        .join("");
+
+      openWindow({
+        id: "app-files",
+        title: "Files — ~/projects",
+        appType: "files",
+        width: 530,
+        height: 360,
+        contentHtml: `
+          <div class="nautilus-toolbar">
+            <div class="nautilus-path">/home/${escapeHtml(username)}/<span>projects</span></div>
+            <span>${PORTFOLIO_CONFIG.projects.length} folders</span>
+          </div>
+          <div class="files-grid">${itemsHtml}</div>
+        `,
+        onMount: (winEl) => {
+          winEl.querySelectorAll("[data-open-proj]").forEach((btn) => {
+            btn.addEventListener("click", () => openProjectWindow(btn.dataset.openProj));
+          });
+        },
+      });
+    }
+
+    function openBrowserWindow() {
+      const p = PORTFOLIO_CONFIG.personal;
+      openWindow({
+        id: "app-browser",
+        title: "Firefox — Developer Links",
+        appType: "browser",
+        width: 470,
+        height: 350,
+        contentHtml: `
+          <div class="nautilus-toolbar">
+            <div class="nautilus-path">https://<span>${escapeHtml(p.username)}.dev</span>/links</div>
+            <span>HTTPS</span>
+          </div>
+          <div class="app-panel">
+            <div>
+              <h3 style="font-size: 1.02rem; margin-bottom: 0.3rem;">${escapeHtml(p.name)} — Links</h3>
+              <p style="font-size: 0.84rem; color: var(--fedora-muted);">Repositories, contact, and quick project index.</p>
+            </div>
+            <div class="project-actions">
+              <a class="linux-btn-primary" href="${escapeHtml(p.githubProfile)}" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a>
+              <a class="linux-btn-secondary" href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>
+            </div>
+            <div class="readme-card">
+              <div class="readme-head">Projects</div>
+              <div style="display: grid; gap: 0.45rem; font-size: 0.8rem;">
+                ${PORTFOLIO_CONFIG.projects
+                  .map(
+                    (proj) =>
+                      `<div style="display:flex; justify-content:space-between; gap:0.5rem;">
+                        <span style="font-family:var(--font-mono);">${escapeHtml(proj.folderName)}</span>
+                        <span style="color:var(--fedora-muted);">${escapeHtml(proj.techStack.slice(0, 2).join(", "))}</span>
+                      </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        `,
+      });
+    }
+
+    function openSpotifyWindow() {
+      const tracks = PORTFOLIO_CONFIG.personal.spotifyTracks;
+      openWindow({
+        id: "app-spotify",
+        title: "Spotify — Rotation",
+        appType: "spotify",
+        width: 400,
+        height: 330,
+        contentHtml: `
+          <div class="app-panel">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div class="readme-head" style="color:#1db954; margin-bottom:0.2rem;">On Repeat</div>
+                <strong style="font-size:0.98rem;">Late-Night Coding Queue</strong>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--fedora-muted);">4 tracks</span>
+            </div>
+            <div style="display:grid; gap:0.45rem;">
+              ${tracks
+                .map(
+                  (t, idx) => `
+                  <div class="readme-card" style="padding:0.65rem 0.85rem; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                      <div style="font-size:0.86rem; font-weight:500;">${idx + 1}. ${escapeHtml(t.title)}</div>
+                      <div style="font-size:0.74rem; color:var(--fedora-muted);">${escapeHtml(t.artist)}</div>
+                    </div>
+                    <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--fedora-muted);">${escapeHtml(t.duration)}</span>
+                  </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `,
+      });
+    }
+
+    function openNotesWindow() {
+      openWindow({
+        id: "app-notes",
+        title: "Obsidian — ~/notes/currently.md",
+        appType: "notes",
+        width: 460,
+        height: 330,
+        contentHtml: `
+          <div class="nautilus-toolbar">
+            <div class="nautilus-path">vault / <span>currently.md</span></div>
+            <span>Markdown</span>
+          </div>
+          <div class="app-panel">
+            <div class="readme-card">
+              <div class="readme-text" style="font-family:var(--font-mono); font-size:0.8rem;">${escapeHtml(PORTFOLIO_CONFIG.personal.obsidianNote)}</div>
+            </div>
+          </div>
+        `,
+      });
+    }
+
+    function openVsCodeWindow() {
+      const firstProj = PORTFOLIO_CONFIG.projects[0];
+      openWindow({
+        id: "app-vscode",
+        title: `VS Code — ${firstProj.folderName}`,
+        appType: "vscode",
+        width: 520,
+        height: 360,
+        contentHtml: `
+          <div class="nautilus-toolbar">
+            <div class="nautilus-path">~/projects/<span>${escapeHtml(firstProj.folderName)}</span>/stack.json</div>
+            <span>UTF-8</span>
+          </div>
+          <div class="terminal-body" style="cursor:default;">
+            <pre style="font-family:var(--font-mono); font-size:0.8rem; color:#93c5fd; white-space:pre-wrap;">${escapeHtml(
+              JSON.stringify(
+                {
+                  machine: "Lenovo Legion 5 Pro 16\"",
+                  os: "Fedora Workstation (GNOME)",
+                  featured: PORTFOLIO_CONFIG.projects.map((p) => ({
+                    name: p.folderName,
+                    stack: p.techStack,
+                  })),
+                },
+                null,
+                2
+              )
+            )}</pre>
+          </div>
+        `,
+      });
+    }
+
+    function openSettingsWindow() {
+      const currentWall = linuxDesktop.dataset.wallpaper || "forest";
+      openWindow({
+        id: "app-settings",
+        title: "Settings — Fedora GNOME",
+        appType: "settings",
+        width: 450,
+        height: 340,
+        contentHtml: `
+          <div class="app-panel">
+            <div>
+              <h3 style="font-size: 0.98rem; margin-bottom: 0.25rem;">Wallpaper</h3>
+              <p style="font-size: 0.8rem; color: var(--fedora-muted);">Switch desktop backdrop.</p>
+            </div>
+            <div class="wallpaper-options">
+              <button class="wallpaper-swatch ${currentWall === "forest" ? "is-selected" : ""}" data-wall="forest" type="button">
+                <div class="swatch-preview" style="background: url('./assets/fedora-wallpaper.jpg') center/cover;"></div>
+                Forest Trail
+              </button>
+              <button class="wallpaper-swatch ${currentWall === "dark" ? "is-selected" : ""}" data-wall="dark" type="button">
+                <div class="swatch-preview" style="background: linear-gradient(135deg, #0d1117, #1f6feb);"></div>
+                Obsidian Blue
+              </button>
+              <button class="wallpaper-swatch ${currentWall === "nord" ? "is-selected" : ""}" data-wall="nord" type="button">
+                <div class="swatch-preview" style="background: linear-gradient(135deg, #2e3440, #88c0d0);"></div>
+                Nord Slate
+              </button>
+            </div>
+            <div class="readme-card">
+              <div class="readme-head">Hardware &amp; OS</div>
+              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--fedora-muted); line-height:1.65;">
+                Device: Lenovo Legion 5 Pro (16:10)<br/>
+                OS: Fedora Linux 41 (Workstation Edition)<br/>
+                DE: GNOME Shell · Wayland
+              </div>
+            </div>
+          </div>
+        `,
+        onMount: (winEl) => {
+          winEl.querySelectorAll("[data-wall]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const wall = btn.dataset.wall;
+              if (wall === "forest") {
+                delete linuxDesktop.dataset.wallpaper;
+              } else {
+                linuxDesktop.dataset.wallpaper = wall;
+              }
+              winEl.querySelectorAll("[data-wall]").forEach((b) => b.classList.remove("is-selected"));
+              btn.classList.add("is-selected");
+            });
+          });
+        },
+      });
+    }
+
+    function openTerminalWindow() {
+      const p = PORTFOLIO_CONFIG.personal;
+      let cwd = "";
+      const history = [];
+      let historyIdx = -1;
+
+      const canvasWidth = desktopCanvas.getBoundingClientRect().width;
+      const winEl = openWindow({
+        id: "app-terminal",
+        title: `Terminal — ${p.username}@${p.hostname}`,
+        appType: "terminal",
+        width: 550,
+        height: 350,
+        preferredLeft: canvasWidth > 860 ? canvasWidth - 590 : 32,
+        preferredTop: 28,
+        contentHtml: `
+          <div class="terminal-body" id="terminal-body">
+            <div class="terminal-output" id="terminal-output">
+              <div class="term-line term-muted">Fedora Linux 41 (Workstation) on Lenovo Legion 5 Pro. Type <span class="term-accent">help</span> or <span class="term-accent">neofetch</span>.</div>
+            </div>
+            <div class="terminal-input-row">
+              <span id="term-prompt-label"><span class="term-prompt">${escapeHtml(p.username)}@${escapeHtml(p.hostname)}</span>:<span class="term-path">~</span>$</span>
+              <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input" />
+            </div>
+          </div>
+        `,
+        onMount: (el) => {
+          const termBody = el.querySelector("#terminal-body");
+          const outputEl = el.querySelector("#terminal-output");
+          const inputEl = el.querySelector("#terminal-input");
+          const promptLabel = el.querySelector("#term-prompt-label");
+
+          const updatePrompt = () => {
+            const pathDisplay = cwd ? `~/${cwd}` : "~";
+            promptLabel.innerHTML = `<span class="term-prompt">${escapeHtml(p.username)}@${escapeHtml(p.hostname)}</span>:<span class="term-path">${escapeHtml(pathDisplay)}</span>$`;
+          };
+
+          const printLine = (html) => {
+            const div = document.createElement("div");
+            div.className = "term-line";
+            div.innerHTML = html;
+            outputEl.appendChild(div);
+            outputEl.scrollTop = outputEl.scrollHeight;
+          };
+
+          const findProject = (name) => {
+            if (!name) return null;
+            const clean = name.replace(/\/+$/, "").toLowerCase();
+            return PORTFOLIO_CONFIG.projects.find((proj) => proj.folderName.toLowerCase() === clean);
+          };
+
+          const runCommand = (raw) => {
+            const cmdLine = raw.trim();
+            const pathDisplay = cwd ? `~/${cwd}` : "~";
+            printLine(
+              `<span class="term-prompt">${escapeHtml(p.username)}@${escapeHtml(p.hostname)}</span>:<span class="term-path">${escapeHtml(pathDisplay)}</span>$ ${escapeHtml(cmdLine)}`
+            );
+            if (!cmdLine) return;
+            history.unshift(cmdLine);
+            historyIdx = -1;
+
+            const parts = cmdLine.split(/\s+/);
+            const cmd = parts[0].toLowerCase();
+            const arg = parts[1] || "";
+
+            switch (cmd) {
+              case "help":
+                printLine(
+                  [
+                    `<span class="term-accent">Commands:</span>`,
+                    `  ls [folder]     List project directories`,
+                    `  cd [folder]     Enter folder ('cd ..' to go back)`,
+                    `  cat README.md   Read project README`,
+                    `  open [folder]   Open project GUI window`,
+                    `  neofetch        Show Fedora + Legion 5 Pro specs`,
+                    `  whoami          Show user info`,
+                    `  clear           Clear terminal`,
+                    `  exit            Close laptop view`,
+                  ].join("\n")
+                );
+                break;
+
+              case "ls": {
+                const target = arg && !arg.startsWith("-") ? findProject(arg) : findProject(cwd);
+                if (arg && !arg.startsWith("-") && !target) {
+                  printLine(`ls: cannot access '${escapeHtml(arg)}': No such file or directory`);
+                } else if (target) {
+                  printLine(`README.md   screenshot.png   stack.json`);
+                } else {
+                  printLine(PORTFOLIO_CONFIG.projects.map((proj) => `<span class="term-dir">${escapeHtml(proj.folderName)}/</span>`).join("   "));
+                }
+                break;
+              }
+
+              case "cd": {
+                if (!arg || arg === "~" || arg === "/" || arg === "..") {
+                  cwd = "";
+                  updatePrompt();
+                } else {
+                  const target = findProject(arg);
+                  if (!target) {
+                    printLine(`bash: cd: ${escapeHtml(arg)}: No such file or directory`);
+                  } else {
+                    cwd = target.folderName;
+                    updatePrompt();
+                  }
+                }
+                break;
+              }
+
+              case "cat": {
+                if (!arg) {
+                  printLine(`usage: cat README.md`);
+                  break;
+                }
+                let targetProj = findProject(cwd);
+                let fileName = arg;
+                if (arg.includes("/")) {
+                  const [dirPart, filePart] = arg.split("/");
+                  targetProj = findProject(dirPart);
+                  fileName = filePart || "";
+                }
+                if (!targetProj) {
+                  printLine(`cat: ${escapeHtml(arg)}: cd into a project folder first, or run 'cat &lt;folder&gt;/README.md'`);
+                } else if (fileName.toLowerCase() === "readme.md") {
+                  printLine(`${escapeHtml(targetProj.readme)}\n\n<span class="term-muted">Stack: ${escapeHtml(targetProj.techStack.join(", "))}</span>`);
+                } else if (fileName.toLowerCase() === "stack.json") {
+                  printLine(escapeHtml(JSON.stringify({ project: targetProj.name, stack: targetProj.techStack }, null, 2)));
+                } else {
+                  printLine(`cat: ${escapeHtml(arg)}: No such file or directory`);
+                }
+                break;
+              }
+
+              case "open": {
+                const targetProj = findProject(arg || cwd);
+                if (!targetProj) {
+                  printLine(`open: specify a folder (e.g. open ${escapeHtml(PORTFOLIO_CONFIG.projects[0].folderName)})`);
+                } else {
+                  openProjectWindow(targetProj.id);
+                  printLine(`Opening <span class="term-accent">${escapeHtml(targetProj.name)}</span>...`);
+                }
+                break;
+              }
+
+              case "pwd":
+                printLine(`/home/${escapeHtml(p.username)}/projects${cwd ? "/" + escapeHtml(cwd) : ""}`);
+                break;
+
+              case "whoami":
+                printLine(`${escapeHtml(p.username)} — ${escapeHtml(p.name)}`);
+                break;
+
+              case "neofetch":
+                printLine(
+                  `<span class="term-accent">${escapeHtml(p.username)}@${escapeHtml(p.hostname)}</span>\nOS: Fedora Linux 41 (Workstation Edition)\nHost: Lenovo Legion 5 Pro 16"\nDE: GNOME 47 (Wayland)\nShell: bash 5.2\nProjects: ${PORTFOLIO_CONFIG.projects.length} directories`
+                );
+                break;
+
+              case "clear":
+                outputEl.innerHTML = "";
+                break;
+
+              case "exit":
+                printLine(`<span class="term-muted">Stepping back from Fedora...</span>`);
+                setTimeout(() => deactivateFedoraDesktop(true), 240);
+                break;
+
+              default:
+                printLine(`${escapeHtml(cmd)}: command not found. Type <span class="term-accent">help</span>.`);
+            }
+          };
+
+          termBody.addEventListener("click", () => inputEl.focus());
+          inputEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              const val = inputEl.value;
+              inputEl.value = "";
+              runCommand(val);
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              if (historyIdx + 1 < history.length) {
+                historyIdx += 1;
+                inputEl.value = history[historyIdx];
+              }
+            } else if (e.key === "ArrowDown") {
+              e.preventDefault();
+              if (historyIdx > 0) {
+                historyIdx -= 1;
+                inputEl.value = history[historyIdx];
+              } else {
+                historyIdx = -1;
+                inputEl.value = "";
+              }
+            } else if (e.key === "Tab") {
+              e.preventDefault();
+              const parts = inputEl.value.split(/\s+/);
+              if (parts.length === 2 && parts[1]) {
+                const match = PORTFOLIO_CONFIG.projects.find((proj) =>
+                  proj.folderName.toLowerCase().startsWith(parts[1].toLowerCase())
+                );
+                if (match) inputEl.value = `${parts[0]} ${match.folderName}`;
+              }
+            }
+          });
+        },
+      });
+
+      const input = winEl.querySelector("#terminal-input");
+      if (input) setTimeout(() => input.focus(), 60);
+    }
+
+    function ensureDefaultDesktopWindows() {
+      if (wmState.hasInitializedDefault) return;
+      wmState.hasInitializedDefault = true;
+      openTerminalWindow();
+    }
+
+    function initDockAndTopbar() {
+      document.querySelectorAll(".dock-btn[data-app]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const app = btn.dataset.app;
+          if (app === "terminal") openTerminalWindow();
+          if (app === "files") openFilesWindow();
+          if (app === "browser") openBrowserWindow();
+          if (app === "spotify") openSpotifyWindow();
+          if (app === "notes") openNotesWindow();
+          if (app === "vscode") openVsCodeWindow();
+          if (app === "settings") openSettingsWindow();
+        });
+      });
+
+      document.getElementById("activities-btn").addEventListener("click", openFilesWindow);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       12. BOOT
+       ========================================================================== */
+    renderAboutPage();
+    initPortraitDrop();
+    buildLegionKeyboard();
+    renderDesktopFolders();
+    initDockAndTopbar();
+    initPomodoroPill();
+    updateClocks();
+    setInterval(updateClocks, 15000);
+    initScrollAndTriggers();
+  </script>
+</body>
+</html>
