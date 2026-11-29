@@ -3,29 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jaideep — Portfolio</title>
+  <title>Jaideep — Silicon, Packets &amp; Surreal Machines</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
   <style>
     /* ==========================================================================
-       1. TOKENS & RESET
+       1. TOKENS, SURREAL ATMOSPHERE & RESET
        ========================================================================== */
     :root {
-      --bg: #000000;
-      --bg-elevated: #0a0a0a;
-      --fg: #ededeb;
-      --fg-muted: #767672;
-      --fg-dim: #4a4a47;
-      --line: rgba(255, 255, 255, 0.12);
-      --line-strong: rgba(255, 255, 255, 0.28);
-      --truth: #6bd48a;
-      --lie: #ff6b6b;
+      --bg: #050508;
+      --bg-deep: #020204;
+      --bg-elevated: #0b0c12;
+      --fg: #f2ede4;
+      --fg-muted: #989288;
+      --fg-dim: #57524b;
+      --gold: #d9c094;
+      --gold-soft: rgba(217, 192, 148, 0.22);
+      --ether-cyan: #8ed6ff;
+      --ether-violet: #b69eff;
+      --ether-rose: #e3b2c6;
+      --line: rgba(242, 237, 228, 0.11);
+      --line-strong: rgba(217, 192, 148, 0.38);
+      --truth: #7ee2a8;
+      --lie: #ff7e8b;
 
       /* Lenovo Legion 5 Pro Storm Grey */
       --legion-lid-top: #2f333c;
@@ -47,6 +53,8 @@
       --fedora-accent: #51a2da;
       --fedora-green: #73d216;
 
+      --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
+      --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,11 +80,17 @@
     body {
       background: var(--bg);
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.55;
+      position: relative;
     }
 
     body.desktop-active {
       overflow: hidden;
+    }
+
+    ::selection {
+      background: rgba(217, 192, 148, 0.25);
+      color: var(--fg);
     }
 
     button {
@@ -92,36 +106,160 @@
       text-decoration: none;
     }
 
-    /* ==========================================================================
-       2. PAGE 1 — MINIMAL BLACK SPLIT LANDING
-       ========================================================================== */
-    .landing {
-      min-height: 100vh;
+    /* Ambient Ethereal Backdrop Canvas + Film Grain */
+    .ether-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      background: var(--bg);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--line);
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.92;
     }
 
-    /* Left Half: Transparent-background cutout portrait directly on #000 */
+    .ether-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* ==========================================================================
+       2. ACT I — SURREAL EDITORIAL & LUXURY TYPOGRAPHY SPLIT
+       ========================================================================== */
+    .landing {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 68% 58% at 22% 45%, rgba(142, 214, 255, 0.065) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 48% at 84% 20%, rgba(182, 158, 255, 0.065) 0%, transparent 62%),
+        radial-gradient(ellipse 46% 40% at 62% 88%, rgba(217, 192, 148, 0.045) 0%, transparent 70%);
+    }
+
+    /* Left Half: Surreal Celestial Eclipse Chamber + Cutout Portrait */
     .landing-photo-col {
       position: relative;
       min-height: 100vh;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 2rem clamp(1.5rem, 4vw, 3.5rem) 0;
+      padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem) 0;
       border-right: 1px solid var(--line);
       overflow: hidden;
-      background: var(--bg);
+    }
+
+    /* Surreal vertical plumb line & floating coordinates */
+    .chamber-axis {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(217, 192, 148, 0.22) 28%, rgba(142, 214, 255, 0.16) 72%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .chamber-meta {
+      position: absolute;
+      top: clamp(1.5rem, 3.6vw, 2.75rem);
+      left: clamp(1.5rem, 3.6vw, 2.75rem);
+      right: clamp(1.5rem, 3.6vw, 2.75rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .chamber-meta-tag {
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* Orbiting Eclipse Astrolabe behind portrait */
+    .surreal-astrolabe {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      width: min(76%, 470px);
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .eclipse-corona {
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 42% 38%, rgba(242, 237, 228, 0.14) 0%, rgba(142, 214, 255, 0.1) 34%, rgba(182, 158, 255, 0.08) 58%, transparent 74%);
+      filter: blur(26px);
+      animation: breatheCorona 9s ease-in-out infinite;
+    }
+
+    .astrolabe-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      opacity: 0.78;
+    }
+
+    .astro-ring-cw {
+      transform-origin: 200px 200px;
+      animation: spinSlow 46s linear infinite;
+    }
+
+    .astro-ring-ccw {
+      transform-origin: 200px 200px;
+      animation: spinReverse 64s linear infinite;
+    }
+
+    .astro-float {
+      animation: floatOrb 7s ease-in-out infinite;
+    }
+
+    @keyframes breatheCorona {
+      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
     }
 
     .portrait-wrap {
       position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 560px;
-      height: min(88vh, 780px);
+      max-width: 540px;
+      height: min(84vh, 750px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -137,6 +275,7 @@
       object-position: bottom center;
       user-select: none;
       -webkit-user-drag: none;
+      filter: drop-shadow(0 0 42px rgba(142, 214, 255, 0.14));
     }
 
     .portrait-placeholder {
@@ -150,37 +289,39 @@
     }
 
     .portrait-placeholder svg {
-      width: min(92%, 470px);
+      width: min(88%, 420px);
       height: auto;
       display: block;
+      filter: drop-shadow(0 24px 55px rgba(0, 0, 0, 0.85));
     }
 
     .portrait-drop-note {
       position: absolute;
       left: 0;
-      bottom: 1.25rem;
+      bottom: 1.35rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       color: var(--fg-muted);
-      opacity: 0.65;
-      letter-spacing: 0.02em;
+      opacity: 0.72;
+      letter-spacing: 0.04em;
       pointer-events: none;
     }
 
     .landing-photo-col.is-dragover {
-      background: #090909;
+      background: rgba(217, 192, 148, 0.04);
       outline: 1px dashed var(--line-strong);
-      outline-offset: -12px;
+      outline-offset: -14px;
     }
 
-    /* Right Half: Minimalist Copy + 2 Truths 1 Lie + Raw Facts (ZERO circular boxes) */
+    /* Right Half: Luxury Editorial Typography + 2 Truths 1 Lie + Telemetry */
     .landing-info-col {
       min-height: 100vh;
-      padding: clamp(1.5rem, 3.6vw, 2.75rem) clamp(1.5rem, 5vw, 4.5rem);
+      padding: clamp(1.5rem, 3.6vw, 2.75rem) clamp(1.5rem, 4.8vw, 4.4rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1.5rem;
+      position: relative;
     }
 
     .landing-topbar {
@@ -189,66 +330,127 @@
       justify-content: space-between;
       gap: 1rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--fg-muted);
     }
 
     .landing-location {
-      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .landing-location::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .topbar-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
     }
 
     .top-jump-link {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--fg-muted);
       border-bottom: 1px solid transparent;
       padding-bottom: 2px;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
 
     .top-jump-link:hover {
-      color: var(--fg);
-      border-color: var(--fg);
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
     .landing-main {
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
-      max-width: 560px;
+      gap: 1.65rem;
+      max-width: 590px;
+    }
+
+    .editorial-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .editorial-kicker::after {
+      content: "";
+      flex: 1;
+      max-width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong), transparent);
     }
 
     .intro-block h1 {
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-      margin-bottom: 0.65rem;
+      font-family: var(--font-serif);
+      font-size: clamp(3.4rem, 6.2vw, 5.4rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+      margin-bottom: 0.75rem;
       color: var(--fg);
     }
 
-    .intro-line {
-      font-size: 0.96rem;
-      color: var(--fg-muted);
-      max-width: 44ch;
-      line-height: 1.58;
+    .intro-block h1 .name-italic {
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(115deg, var(--fg) 10%, var(--gold) 55%, var(--ether-cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    /* Two Truths, One Lie — pure sharp lines, ZERO circular boxes/pills */
+    .editorial-subhead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      margin-bottom: 0.7rem;
+    }
+
+    .intro-line {
+      font-size: 0.93rem;
+      color: var(--fg-muted);
+      max-width: 48ch;
+      line-height: 1.64;
+    }
+
+    /* Two Truths, One Lie — Luxury Hairline Rows */
     .section-label-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .section-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--fg-muted);
+      letter-spacing: 0.14em;
+      color: var(--gold);
     }
 
     .ttol-actions {
@@ -256,7 +458,9 @@
       align-items: center;
       gap: 1rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--fg-muted);
     }
 
@@ -277,38 +481,40 @@
       width: 100%;
       text-align: left;
       display: grid;
-      grid-template-columns: 2.2rem 1fr auto;
+      grid-template-columns: 2.3rem 1fr auto;
       align-items: start;
       gap: 0.85rem;
-      padding: 0.75rem 0.25rem;
+      padding: 0.78rem 0.3rem;
       border-bottom: 1px solid var(--line);
-      transition: background 0.15s ease, padding-left 0.15s ease;
+      transition: background 0.2s ease, padding-left 0.2s var(--ease-out), border-color 0.2s ease;
     }
 
     .ttol-row:hover {
-      background: rgba(255, 255, 255, 0.03);
-      padding-left: 0.5rem;
+      background: rgba(217, 192, 148, 0.045);
+      padding-left: 0.6rem;
+      border-bottom-color: var(--line-strong);
     }
 
     .ttol-idx {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--fg-dim);
-      padding-top: 2px;
-      /* Explicitly square/plain text — no circles, no borders */
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      opacity: 0.7;
+      padding-top: 1px;
     }
 
     .ttol-text {
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       color: var(--fg);
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
     .ttol-note {
       display: block;
-      margin-top: 0.3rem;
+      margin-top: 0.32rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--fg-muted);
     }
 
@@ -318,8 +524,8 @@
 
     .ttol-verdict {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding-top: 3px;
       color: var(--fg-dim);
@@ -338,61 +544,74 @@
     }
 
     .ttol-status {
-      margin-top: 0.65rem;
+      margin-top: 0.55rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.71rem;
       color: var(--fg-muted);
       min-height: 1.2em;
     }
 
-    /* Other Fun Stuff — plain typographic key/value index, no circular chips */
+    /* Telemetry / Off the Clock — Luxury Editorial Index */
     .bits-list {
       border-top: 1px solid var(--line);
     }
 
     .bit-row {
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 118px 1fr;
       gap: 1rem;
-      padding: 0.58rem 0;
+      padding: 0.56rem 0;
       border-bottom: 1px solid var(--line);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .bit-key {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--fg-muted);
       padding-top: 2px;
     }
 
     .bit-val {
       color: var(--fg);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .landing-footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-top: 0.5rem;
+      padding-top: 0.55rem;
+    }
+
+    .footer-act-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.35rem;
     }
 
     .scroll-machine-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--fg);
-      padding: 0.55rem 0;
+      padding: 0.5rem 0;
       border-bottom: 1px solid var(--line-strong);
-      transition: opacity 0.15s ease, transform 0.2s var(--ease-out);
+      transition: color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-out);
     }
 
     .scroll-machine-btn:hover {
-      opacity: 0.75;
+      color: var(--gold);
+      border-color: var(--gold);
       transform: translateY(2px);
     }
 
@@ -400,21 +619,537 @@
       display: flex;
       gap: 1.2rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--fg-muted);
     }
 
     .landing-links a:hover {
-      color: var(--fg);
+      color: var(--gold);
     }
 
     /* ==========================================================================
-       3. PAGE 2 — LENOVO LEGION 5 PRO (UP VIEW -> SCROLL OPENS INTO FEDORA)
+       2B. ACT II — THE ETHER TRACE (SURREAL TIMELINE + KERNEL SIGNAL MINIGAME)
+       ========================================================================== */
+    .timeline-section {
+      position: relative;
+      z-index: 2;
+      padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4.5rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 24%, rgba(142, 214, 255, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 72%, rgba(217, 192, 148, 0.05) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(5, 5, 8, 0.96) 0%, rgba(7, 8, 13, 0.98) 100%);
+      overflow: hidden;
+    }
+
+    .timeline-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    .timeline-header {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.75rem;
+    }
+
+    .timeline-act-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+
+    .timeline-title em {
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(110deg, var(--gold) 0%, var(--ether-cyan) 65%, var(--ether-violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .timeline-lead {
+      font-size: 0.92rem;
+      color: var(--fg-muted);
+      line-height: 1.65;
+      max-width: 52ch;
+      justify-self: end;
+    }
+
+    /* Surreal Glass Stage for KERNEL_TRACE // SIGNAL RUNNER */
+    .trace-stage {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(180deg, rgba(14, 16, 24, 0.84) 0%, rgba(8, 9, 14, 0.94) 100%);
+      box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    /* Architectural Corner Reticles */
+    .trace-reticle {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .trace-reticle.tl { top: -1px; left: -1px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .trace-reticle.tr { top: -1px; right: -1px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .trace-reticle.bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .trace-reticle.br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+    .trace-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.78rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 14, 21, 0.72);
+    }
+
+    .trace-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.06em;
+    }
+
+    .tele-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .tele-label {
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      font-size: 0.64rem;
+    }
+
+    .tele-val {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .tele-val.is-gold { color: var(--gold); }
+    .tele-val.is-cyan { color: var(--ether-cyan); }
+    .tele-val.is-rose { color: var(--lie); }
+
+    .capacitor-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .capacitor-bar {
+      width: 68px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .capacitor-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--ether-cyan));
+      transition: width 0.14s ease;
+    }
+
+    .trace-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .trace-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.34rem 0.68rem;
+      border: 1px solid var(--line);
+      color: var(--fg-muted);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.16s ease;
+    }
+
+    .trace-btn:hover {
+      border-color: var(--gold);
+      color: var(--fg);
+    }
+
+    .trace-btn.is-primary {
+      border-color: var(--line-strong);
+      color: var(--gold);
+      background: rgba(217, 192, 148, 0.08);
+    }
+
+    .trace-btn.is-active {
+      border-color: var(--ether-cyan);
+      color: var(--ether-cyan);
+      background: rgba(142, 214, 255, 0.09);
+    }
+
+    .trace-btn.is-pulse-ready {
+      border-color: var(--ether-cyan);
+      color: #050508;
+      background: linear-gradient(90deg, var(--gold), var(--ether-cyan));
+      font-weight: 600;
+    }
+
+    /* Interactive 4-Bus Minigame Canvas */
+    .trace-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(270px, 34vw, 355px);
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .trace-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle Overlay Prompts (Start / Kernel Panic / Era Clear Toast) */
+    .trace-overlay-toast {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      background: rgba(5, 5, 8, 0.82);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .trace-overlay-toast.is-visible {
+      opacity: 1;
+    }
+
+    .trace-panic-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      background: rgba(5, 5, 8, 0.82);
+      backdrop-filter: blur(7px);
+      z-index: 4;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .trace-panic-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.22s ease, visibility 0s linear 0s;
+    }
+
+    .panic-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--lie);
+      line-height: 1;
+    }
+
+    .panic-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+      max-width: 44ch;
+    }
+
+    /* Bottom Canvas Controls & Keybind Hint */
+    .trace-hud-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.68rem 1.15rem;
+      border-top: 1px solid var(--line);
+      background: rgba(9, 10, 16, 0.82);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--fg-muted);
+    }
+
+    .trace-keybinds {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .keycap {
+      display: inline-block;
+      padding: 0.08rem 0.38rem;
+      border: 1px solid var(--line-strong);
+      color: var(--fg);
+      font-size: 0.63rem;
+      margin-right: 0.25rem;
+    }
+
+    .trace-touch-pad {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Timeline Era Scrubber Ruler */
+    .era-ruler {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--line);
+      border-top: none;
+      background: rgba(7, 8, 13, 0.9);
+    }
+
+    .era-ruler-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .era-ruler-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--ether-cyan), var(--ether-violet));
+      box-shadow: 0 0 12px rgba(142, 214, 255, 0.65);
+      transition: width 0.08s linear;
+    }
+
+    .era-node-btn {
+      position: relative;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-right: 1px solid var(--line);
+      display: grid;
+      gap: 0.22rem;
+      transition: background 0.18s ease;
+    }
+
+    .era-node-btn:last-child {
+      border-right: none;
+    }
+
+    .era-node-btn:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .era-node-btn.is-active {
+      background: rgba(217, 192, 148, 0.065);
+    }
+
+    .era-node-btn.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .era-node-hex {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .era-node-state {
+      font-size: 0.58rem;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+    }
+
+    .era-node-btn.is-unlocked .era-node-state {
+      color: var(--ether-cyan);
+    }
+
+    .era-node-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--fg);
+      line-height: 1.2;
+    }
+
+    /* 5 Surreal Editorial Chronicle Cards */
+    .chronicle-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .chronicle-card {
+      background: #07080d;
+      padding: 1.35rem 1.2rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      transition: background 0.24s ease, box-shadow 0.24s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .chronicle-card:hover {
+      background: #0c0e16;
+    }
+
+    .chronicle-card.is-active {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(217, 192, 148, 0.11) 0%, transparent 65%),
+        radial-gradient(circle at 85% 90%, rgba(142, 214, 255, 0.08) 0%, transparent 65%),
+        #0d0f18;
+      box-shadow: inset 0 2px 0 var(--gold);
+    }
+
+    .chronicle-card.is-unlocked:not(.is-active) {
+      box-shadow: inset 0 1px 0 rgba(142, 214, 255, 0.35);
+    }
+
+    .chronicle-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--fg-muted);
+    }
+
+    .chronicle-roman {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    .chronicle-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--fg);
+      margin-bottom: 0.45rem;
+    }
+
+    .chronicle-card-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ether-cyan);
+      margin-bottom: 0.6rem;
+    }
+
+    .chronicle-card-desc {
+      font-size: 0.82rem;
+      line-height: 1.56;
+      color: var(--fg-muted);
+    }
+
+    .chronicle-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .chronicle-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--fg-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .chronicle-card.is-active .chronicle-tag {
+      color: var(--gold);
+    }
+
+    .timeline-footer-cue {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--fg-muted);
+    }
+
+    /* ==========================================================================
+       3. ACT III — LENOVO LEGION 5 PRO (UP VIEW -> SCROLL OPENS INTO FEDORA)
        ========================================================================== */
     .page-laptop-section {
       position: relative;
+      z-index: 2;
       height: 360vh;
-      background: #000000;
+      background: var(--bg);
     }
 
     .laptop-sticky-viewport {
@@ -427,8 +1162,9 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(ellipse 65% 45% at 50% 56%, rgba(81, 162, 218, 0.06) 0%, transparent 70%),
-        #000000;
+        radial-gradient(ellipse 65% 45% at 50% 56%, rgba(142, 214, 255, 0.075) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 34% at 50% 42%, rgba(217, 192, 148, 0.045) 0%, transparent 65%),
+        var(--bg);
     }
 
     .desk-hud {
@@ -446,9 +1182,10 @@
 
     .desk-hud-label {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--fg-muted);
-      letter-spacing: 0.04em;
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .desk-hud-actions {
@@ -460,7 +1197,9 @@
 
     .desk-hud-btn {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--fg-muted);
       border-bottom: 1px solid transparent;
       padding-bottom: 2px;
@@ -468,8 +1207,8 @@
     }
 
     .desk-hud-btn:hover {
-      color: var(--fg);
-      border-color: var(--fg);
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
     .desk-bottom-hint {
@@ -1564,24 +2303,52 @@
     /* ==========================================================================
        6. RESPONSIVE & REDUCED MOTION
        ========================================================================== */
+    @media (max-width: 1100px) {
+      .timeline-header {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .timeline-lead {
+        justify-self: start;
+      }
+
+      .chronicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 900px) {
       .landing {
         grid-template-columns: 1fr;
       }
 
       .landing-photo-col {
-        min-height: 58vh;
+        min-height: 60vh;
         border-right: none;
         border-bottom: 1px solid var(--line);
-        padding-top: 1.5rem;
+        padding-top: 3.5rem;
       }
 
       .portrait-wrap {
-        height: 52vh;
+        height: 50vh;
       }
 
       .landing-info-col {
         min-height: auto;
+      }
+
+      .era-ruler {
+        grid-template-columns: 1fr;
+      }
+
+      .era-node-btn {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .era-node-btn:last-child {
+        border-bottom: none;
       }
     }
 
@@ -1589,6 +2356,14 @@
       .bit-row {
         grid-template-columns: 1fr;
         gap: 0.25rem;
+      }
+
+      .chronicle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trace-keybinds {
+        display: none;
       }
 
       .legion-rig {
@@ -1618,61 +2393,120 @@
       html {
         scroll-behavior: auto;
       }
+
+      .eclipse-corona,
+      .astro-ring-cw,
+      .astro-ring-ccw,
+      .astro-float {
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Ambient Surreal Ethereal Backdrop & Grain -->
+  <canvas id="ether-canvas" class="ether-canvas" aria-hidden="true"></canvas>
+  <div class="ether-grain" aria-hidden="true"></div>
+
   <!-- ========================================================================
-       PAGE 1: MINIMAL BLACK SPLIT (TRANSPARENT CUTOUT PIC + FUN STUFF)
+       ACT I: SURREAL EDITORIAL SPLIT (ASTROLABLE PORTRAIT + LUXURY TYPOGRAPHY)
        ======================================================================== -->
   <main id="page-about" class="landing">
-    <!-- Left half: Transparent-background cutout portrait directly on #000 -->
+    <!-- Left half: Surreal Eclipse Chamber + Transparent-background cutout portrait -->
     <div id="photo-col" class="landing-photo-col">
+      <div class="chamber-axis" aria-hidden="true"></div>
+      <div class="chamber-meta" aria-hidden="true">
+        <span>PLATE I // ECLIPSE CHAMBER</span>
+        <span class="chamber-meta-tag">PID 0x01 · RING 0</span>
+      </div>
+
+      <div class="surreal-astrolabe" aria-hidden="true">
+        <div class="eclipse-corona"></div>
+        <svg class="astrolabe-svg" viewBox="0 0 400 400" fill="none">
+          <defs>
+            <linearGradient id="astroGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d9c094" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#8ed6ff" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#b69eff" stop-opacity="0.65" />
+            </linearGradient>
+          </defs>
+          <g class="astro-ring-cw">
+            <circle cx="200" cy="200" r="184" stroke="url(#astroGold)" stroke-width="0.75" stroke-dasharray="3 9" />
+            <circle cx="200" cy="200" r="168" stroke="rgba(217,192,148,0.22)" stroke-width="0.6" />
+            <line x1="200" y1="6" x2="200" y2="26" stroke="#d9c094" stroke-width="0.9" opacity="0.65" />
+            <line x1="200" y1="374" x2="200" y2="394" stroke="#d9c094" stroke-width="0.9" opacity="0.65" />
+            <line x1="6" y1="200" x2="26" y2="200" stroke="#8ed6ff" stroke-width="0.9" opacity="0.55" />
+            <line x1="374" y1="200" x2="394" y2="200" stroke="#8ed6ff" stroke-width="0.9" opacity="0.55" />
+          </g>
+          <g class="astro-ring-ccw">
+            <ellipse cx="200" cy="200" rx="152" ry="64" transform="rotate(-24 200 200)" stroke="rgba(142,214,255,0.34)" stroke-width="0.8" />
+            <ellipse cx="200" cy="200" rx="152" ry="64" transform="rotate(24 200 200)" stroke="rgba(217,192,148,0.28)" stroke-width="0.8" />
+            <circle cx="332" cy="142" r="3" fill="#d9c094" opacity="0.85" />
+            <circle cx="68" cy="258" r="2.5" fill="#8ed6ff" opacity="0.85" />
+          </g>
+          <g class="astro-float">
+            <circle cx="200" cy="200" r="106" stroke="rgba(242,237,228,0.16)" stroke-width="0.7" />
+            <path d="M98 200 C138 182, 262 218, 302 200" stroke="rgba(142,214,255,0.28)" stroke-width="0.8" />
+          </g>
+        </svg>
+      </div>
+
       <div id="portrait-wrap" class="portrait-wrap">
         <!-- Populated by renderAboutPage() from PORTFOLIO_CONFIG.personal.photoUrl -->
       </div>
     </div>
 
-    <!-- Right half: Name, blunt intro, 2 Truths 1 Lie (unboxed), random fun lines -->
+    <!-- Right half: Luxury Typography, 2 Truths 1 Lie, Telemetry Index -->
     <div class="landing-info-col">
       <header class="landing-topbar">
-        <span id="hero-location" class="landing-location">Hyderabad / Fedora</span>
-        <button id="jump-to-laptop-btn" class="top-jump-link" type="button">skip to laptop &darr;</button>
+        <span id="hero-location" class="landing-location">Hyderabad / Fedora 41</span>
+        <div class="topbar-nav-group">
+          <button id="jump-to-timeline-btn" class="top-jump-link" type="button">II. trace &darr;</button>
+          <button id="jump-to-laptop-btn" class="top-jump-link" type="button">III. legion &darr;</button>
+        </div>
       </header>
 
       <section class="landing-main">
         <div class="intro-block">
-          <h1 id="hero-name">Jaideep</h1>
+          <div class="editorial-kicker">ACT I &middot; SILICON, PACKETS &amp; ETHER</div>
+          <h1 id="hero-name">Jai<span class="name-italic">deep</span></h1>
+          <p class="editorial-subhead" id="hero-subhead">Architect of low-level logic, hardened kernels &amp; surrealist interfaces.</p>
           <p id="hero-bio" class="intro-line"></p>
         </div>
 
-        <!-- Two Truths, One Lie — raw hairline rows, zero circular boxes -->
+        <!-- Two Truths, One Lie — sharp luxury hairline rows -->
         <section aria-label="Two truths and a lie">
           <div class="section-label-row">
-            <span class="section-label">2 truths, 1 lie — click the lie</span>
+            <span class="section-label">I. Verification &mdash; click the lie</span>
             <div class="ttol-actions">
               <button id="ttol-reset-btn" class="ttol-action-btn" type="button">reset</button>
-              <button id="ttol-next-btn" class="ttol-action-btn" type="button">next set &rarr;</button>
+              <button id="ttol-next-btn" class="ttol-action-btn" type="button">next dossier &rarr;</button>
             </div>
           </div>
           <div id="ttol-list" class="ttol-list"></div>
           <p id="ttol-status" class="ttol-status" aria-live="polite"></p>
         </section>
 
-        <!-- Other fun human bits (no rounded cards/circles) -->
+        <!-- Telemetry / Off the Clock -->
         <section aria-label="Quick notes">
           <div class="section-label-row">
-            <span class="section-label">off the clock</span>
+            <span class="section-label">II. Signal Telemetry</span>
           </div>
           <div id="bits-list" class="bits-list"></div>
         </section>
       </section>
 
       <footer class="landing-footer">
-        <button id="scroll-to-desk-btn" class="scroll-machine-btn" type="button">
-          <span>scroll down to open the legion 5 pro</span>
-          <span aria-hidden="true">&darr;</span>
-        </button>
+        <div class="footer-act-links">
+          <button id="scroll-to-timeline-btn" class="scroll-machine-btn" type="button">
+            <span>enter the ether trace</span>
+            <span aria-hidden="true">&darr;</span>
+          </button>
+          <button id="scroll-to-desk-btn" class="scroll-machine-btn" type="button">
+            <span>open legion 5 pro</span>
+            <span aria-hidden="true">&darr;</span>
+          </button>
+        </div>
 
         <div id="landing-links" class="landing-links"></div>
       </footer>
@@ -1680,14 +2514,120 @@
   </main>
 
   <!-- ========================================================================
-       PAGE 2: LENOVO LEGION 5 PRO (UP VIEW -> SCROLL OPENS INTO FEDORA)
+       ACT II: THE ETHER TRACE (SURREAL TIMELINE + KERNEL SIGNAL MINIGAME)
+       ======================================================================== -->
+  <section id="page-timeline" class="timeline-section" aria-label="Chronicle timeline and Linux signal minigame">
+    <div class="timeline-shell">
+      <header class="timeline-header">
+        <div>
+          <div class="timeline-act-eyebrow">ACT II &middot; INTERACTIVE CHRONICLE &amp; BUS ENGINE</div>
+          <h2 class="timeline-title">The Ether <em>Trace</em></h2>
+        </div>
+        <p class="timeline-lead">
+          No cars on a highway &mdash; pilot a luminous kernel interrupt (<code>PID 0x01</code>) across a 4-rail Linux, Verilog RTL, and packet bus. Evade <code>SIGSEGV</code> &amp; corrupted frames, harvest syscall pearls &amp; clock edges, and decrypt each era of the chronicle.
+        </p>
+      </header>
+
+      <div class="trace-stage" id="trace-stage">
+        <span class="trace-reticle tl" aria-hidden="true"></span>
+        <span class="trace-reticle tr" aria-hidden="true"></span>
+        <span class="trace-reticle bl" aria-hidden="true"></span>
+        <span class="trace-reticle br" aria-hidden="true"></span>
+
+        <!-- Top Telemetry & Controls -->
+        <div class="trace-hud-top">
+          <div class="trace-telemetry">
+            <div class="tele-stat">
+              <span class="tele-label">ERA</span>
+              <span class="tele-val is-gold" id="trace-hud-era">I &middot; SHELL</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">CLK</span>
+              <span class="tele-val is-cyan" id="trace-hud-clk">1.20 GHz</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">PKTS</span>
+              <span class="tele-val" id="trace-hud-score">0000</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">INT</span>
+              <span class="tele-val is-rose" id="trace-hud-hp">3/3</span>
+            </div>
+            <div class="capacitor-wrap" title="Collect orbs to charge ICMP / CLK Pulse (Space)">
+              <span class="tele-label">CAP</span>
+              <div class="capacitor-bar"><div class="capacitor-fill" id="trace-cap-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="trace-controls">
+            <button id="trace-play-btn" class="trace-btn is-primary" type="button">PAUSE</button>
+            <button id="trace-auto-btn" class="trace-btn" type="button">AUTO-PILOT: OFF</button>
+            <button id="trace-pulse-btn" class="trace-btn" type="button">ICMP PULSE</button>
+            <button id="trace-audio-btn" class="trace-btn" type="button">AUDIO: OFF</button>
+            <button id="trace-reset-btn" class="trace-btn" type="button">REBOOT</button>
+          </div>
+        </div>
+
+        <!-- 60fps 4-Bus Surreal Canvas -->
+        <div class="trace-canvas-wrap" id="trace-canvas-wrap" tabindex="0" aria-label="Linux signal runner minigame canvas. Use W/S or Arrow Up/Down to switch rails, Space to emit ICMP pulse.">
+          <canvas id="trace-canvas" class="trace-canvas"></canvas>
+          <div id="trace-toast" class="trace-overlay-toast">ERA I DECRYPTED</div>
+
+          <div id="trace-panic-overlay" class="trace-panic-overlay" aria-hidden="true">
+            <div class="panic-title">Kernel Panic &mdash; 0xDEAD</div>
+            <p class="panic-sub" id="trace-panic-msg">Three malformed interrupts breached ring 0. Reboot the trace or switch to Auto-Pilot to glide through the chronicle.</p>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:center;">
+              <button id="trace-panic-reboot-btn" class="trace-btn is-primary" type="button">REBOOT PID 0x01</button>
+              <button id="trace-panic-auto-btn" class="trace-btn is-active" type="button">ENABLE AUTO-PILOT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Keybinds & Touch Controls -->
+        <div class="trace-hud-bottom">
+          <div class="trace-keybinds">
+            <span><span class="keycap">&uarr;</span><span class="keycap">&darr;</span> / <span class="keycap">W</span><span class="keycap">S</span> switch bus rail (or click rail)</span>
+            <span><span class="keycap">&rarr;</span> overclock</span>
+            <span><span class="keycap">SPACE</span> ICMP shockwave (at 50% CAP)</span>
+          </div>
+          <div class="trace-touch-pad">
+            <button id="trace-up-btn" class="trace-btn" type="button" aria-label="Move signal up a rail">&uarr; RAIL</button>
+            <button id="trace-down-btn" class="trace-btn" type="button" aria-label="Move signal down a rail">&darr; RAIL</button>
+          </div>
+        </div>
+
+        <!-- Timeline Era Progress Ruler -->
+        <div class="era-ruler" id="era-ruler">
+          <div class="era-ruler-track"><div class="era-ruler-fill" id="era-ruler-fill"></div></div>
+          <!-- Populated dynamically by initTimelineEngine() -->
+        </div>
+      </div>
+
+      <!-- 5 Luxury Chronicle Cards -->
+      <div class="chronicle-grid" id="chronicle-grid" aria-label="Timeline eras">
+        <!-- Populated dynamically by initTimelineEngine() -->
+      </div>
+
+      <div class="timeline-footer-cue">
+        <span>Click any Era node or card to warp the signal directly &mdash; or continue to the hardware below.</span>
+        <button id="timeline-to-desk-btn" class="scroll-machine-btn" type="button">
+          <span>proceed to act III &middot; legion 5 pro</span>
+          <span aria-hidden="true">&darr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ACT III: LENOVO LEGION 5 PRO (UP VIEW -> SCROLL OPENS INTO FEDORA)
        ======================================================================== -->
   <section id="page-desk" class="page-laptop-section" aria-label="Lenovo Legion 5 Pro running Fedora">
     <div class="laptop-sticky-viewport">
       <div id="desk-hud" class="desk-hud">
-        <span class="desk-hud-label">lenovo legion 5 pro &middot; fedora workstation</span>
+        <span class="desk-hud-label">ACT III &middot; LENOVO LEGION 5 PRO &middot; FEDORA WORKSTATION</span>
         <div class="desk-hud-actions">
-          <button id="back-to-bio-btn" class="desk-hud-btn" type="button">&uarr; back</button>
+          <button id="back-to-timeline-btn" class="desk-hud-btn" type="button">&uarr; timeline</button>
+          <button id="back-to-bio-btn" class="desk-hud-btn" type="button">&uarr; top</button>
           <button id="enter-laptop-btn" class="desk-hud-btn" type="button">open fedora &rarr;</button>
         </div>
       </div>
@@ -1904,28 +2844,29 @@
         location: "Hyderabad / Fedora 41",
         // Put your transparent-background cutout PNG path here (e.g. "./assets/me.png")
         photoUrl: "",
-        bio: "CS undergrad who spends too much time ricing Fedora, breaking things on Linux, and pretending my sleep schedule is intentional.",
+        subhead: "Architect of low-level logic, hardened kernels & surrealist interfaces.",
+        bio: "Exploring the strange border where bare-metal interrupts, Verilog clock edges, offensive security, and ethereal UI/UX collide—usually at 3 AM on a Fedora Legion 5 Pro.",
         githubProfile: "https://github.com/example",
         email: "hello@example.com",
 
         twoTruthsOneLie: [
           [
-            { text: "I switched to Fedora on a Lenovo Legion 5 Pro and spent an entire weekend tweaking GNOME extensions before writing a line of code.", isLie: false, note: "Way too accurate." },
-            { text: "I once deleted my own /boot partition five minutes before a lab demo.", isLie: false, note: "Live USB saved my life." },
-            { text: "I genuinely enjoy waking up at 5:30 AM for morning jogs.", isLie: true, note: "Caught it. I'm barely conscious before 10 AM." },
+            { text: "I switched to Fedora on a Lenovo Legion 5 Pro and spent an entire weekend tweaking GNOME & Wayland shaders before opening a single assignment.", isLie: false, note: "Way too accurate." },
+            { text: "I once wiped my own /boot partition five minutes before a hardware lab demo.", isLie: false, note: "A Fedora live USB saved my life." },
+            { text: "I genuinely enjoy waking up at 5:30 AM for morning jogs.", isLie: true, note: "Caught it. Barely conscious before 10 AM." },
           ],
           [
-            { text: "I keep a 30:00 Pomodoro timer pinned in my top bar mostly so I feel productive while listening to Spotify.", isLie: false, note: "Guilty." },
-            { text: "I've never used a dark theme in my terminal — light mode only.", isLie: true, note: "Lie. My retinas would evaporate." },
-            { text: "I have more Obsidian notes about project ideas than finished side projects.", isLie: false, note: "Uncomfortably true." },
+            { text: "I've debugged a Verilog UART state machine longer than I've slept in a single week.", isLie: false, note: "One missing non-blocking <= ruins everything." },
+            { text: "I refuse to use dark themes anywhere—bright white terminal and light-mode Wireshark only.", isLie: true, note: "Lie. My retinas would evaporate." },
+            { text: "I keep a 30:00 Pomodoro timer pinned in my GNOME top bar while tearing apart ELF binaries.", isLie: false, note: "Guilty." },
           ],
         ],
 
         bits: [
-          { key: "daily driver", value: "Lenovo Legion 5 Pro · Fedora Workstation · GNOME" },
-          { key: "on repeat", value: "Late-night lo-fi, Daft Punk, synthwave & rain sounds" },
-          { key: "hot take", value: "16:10 screens ruined every 16:9 laptop for me forever" },
-          { key: "off-screen", value: "Badminton, late chai runs, tinkering with hardware" },
+          { key: "daily driver", value: "Lenovo Legion 5 Pro · Fedora 41 · GNOME Wayland" },
+          { key: "domains", value: "Cybersecurity · Verilog RTL · Embedded · UI/UX" },
+          { key: "on repeat", value: "Daft Punk, Nujabes, HOME & late-night rain" },
+          { key: "hot take", value: "Timing diagrams & 16:10 displays are peak art forms" },
         ],
 
         spotifyTracks: [
@@ -1935,59 +2876,122 @@
           { title: "Resonance", artist: "HOME", duration: "3:32" },
         ],
 
-        obsidianNote: `# ~/notes/currently.md\n\n- Running Fedora on the Legion 5 Pro (16:10 is undefeated)\n- Trying to ship projects instead of tweaking dotfiles for 6 hours\n- Always down to talk Linux, systems, or weirdly specific UI animations\n\n## Stack I reach for\nTypeScript, Python, Rust, C++, Linux CLI tools`,
+        obsidianNote: `# ~/notes/currently.md\n\n- Running Fedora 41 on the Legion 5 Pro (16:10 is undefeated)\n- Writing clean Verilog RTL & probing UART/SPI waveforms\n- Packet inspection, ELF reversing & Linux kernel hardening\n- Crafting surreal, editorial UI/UX that doesn't look like every SaaS template\n\n## Stack I reach for\nVerilog/SV, C, Rust, Python, Linux CLI, Wireshark, TypeScript`,
+
+        timelineEras: [
+          {
+            id: "era-1",
+            roman: "I",
+            hex: "0x00",
+            shortName: "Shell Craft",
+            title: "First Boot & Linux",
+            subtitle: "Fedora · Kernel · Wayland",
+            desc: "Broke dual-boot, deleted /boot, learned to live in bash and systemd, and sculpted Fedora GNOME on a Legion 5 Pro into an obsidian daily driver.",
+            tags: ["Fedora 41", "Bash / Zsh", "Dotfiles", "Wayland"],
+            accent: "#d9c094",
+            startProgress: 0.0,
+          },
+          {
+            id: "era-2",
+            roman: "II",
+            hex: "0x01",
+            shortName: "Bare Metal",
+            title: "Embedded Interrupts",
+            subtitle: "MCU · UART / SPI · Timers",
+            desc: "Dropped beneath the OS into memory-mapped registers, deterministic ISR handlers, DMA ring buffers, and real-time sensor telemetry.",
+            tags: ["Embedded C", "UART / SPI / I2C", "ISRs", "RTOS"],
+            accent: "#8ed6ff",
+            startProgress: 0.2,
+          },
+          {
+            id: "era-3",
+            roman: "III",
+            hex: "0x02",
+            shortName: "Silicon RTL",
+            title: "Verilog & Clock Edges",
+            subtitle: "FPGA · FSMs · Timing",
+            desc: "Shifted from sequential code to parallel hardware: synchronous finite-state machines, pipelined datapaths, testbenches, and waveform synthesis.",
+            tags: ["Verilog", "SystemVerilog", "FSMs", "GTKWave"],
+            accent: "#f3c677",
+            startProgress: 0.4,
+          },
+          {
+            id: "era-4",
+            roman: "IV",
+            hex: "0x03",
+            shortName: "Packet Craft",
+            title: "Cybersecurity",
+            subtitle: "NetSec · ELF · Hardening",
+            desc: "Dissecting packets on the wire, auditing memory boundaries, building lightweight intrusion monitors, and breaking systems to understand how to defend them.",
+            tags: ["Packet Analysis", "Linux Hardening", "CTF", "Memory Safety"],
+            accent: "#ff8c9a",
+            startProgress: 0.6,
+          },
+          {
+            id: "era-5",
+            roman: "V",
+            hex: "0x04",
+            shortName: "Ether UI/UX",
+            title: "Surreal Interfaces",
+            subtitle: "Editorial · Motion · Systems",
+            desc: "Fusing systems engineering with surrealist art direction, luxury serif typography, and tactile micro-interactions that make cold hardware feel alive.",
+            tags: ["UI / UX", "Canvas 2D", "Luxury Type", "Motion"],
+            accent: "#b69eff",
+            startProgress: 0.8,
+          },
+        ],
       },
 
       projects: [
         {
-          id: "pulseboard",
-          folderName: "pulseboard",
-          name: "PulseBoard",
-          oneLiner: "Real-time server telemetry & log viewer built with zero client dependencies.",
-          techStack: ["TypeScript", "WebSockets", "Canvas API", "Node.js"],
-          githubUrl: "https://github.com/example/pulseboard",
-          liveUrl: "https://example.com/pulseboard",
-          accent: "#51a2da",
-          readme: `# PulseBoard\n\nA lightweight real-time observability dashboard that streams CPU, memory, and tailing logs over WebSockets at 60fps using an HTML5 Canvas sparkline renderer.\n\nHighlights:\n- Handles 10,000+ log lines per second via virtualized scroll buffers\n- Zero charting libraries — custom Canvas 2D graphs\n- Single binary daemon with < 18MB RAM footprint`,
+          id: "packet-wraith",
+          folderName: "packet-wraith",
+          name: "PacketWraith",
+          oneLiner: "Zero-dependency Linux raw-socket anomaly sniffer & ethereal waveform visualizer.",
+          techStack: ["Rust", "AF_PACKET", "Linux", "Canvas API"],
+          githubUrl: "https://github.com/example/packet-wraith",
+          liveUrl: "https://example.com/packet-wraith",
+          accent: "#8ed6ff",
+          readme: `# PacketWraith\n\nA lightweight Linux raw-socket inspector that classifies anomalous SYN bursts, malformed headers, and covert beacons in real time.\n\nHighlights:\n- Captures directly via AF_PACKET ring buffers at wire speed\n- Entropy scoring for encrypted vs. tunneled payloads\n- Minimalist telemetry UI with < 14MB RSS footprint`,
         },
         {
-          id: "trailmap-offline",
-          folderName: "trailmap-offline",
-          name: "TrailMap Offline",
-          oneLiner: "Offline-first topographic route planner using Service Workers & IndexedDB.",
-          techStack: ["Vanilla JS", "IndexedDB", "Service Workers", "WebGL"],
-          githubUrl: "https://github.com/example/trailmap-offline",
-          liveUrl: "https://example.com/trailmap",
-          accent: "#73d216",
-          readme: `# TrailMap Offline\n\nBuilt after losing cell signal one too many times in the hills. Downloads vector elevation tiles locally.\n\nHighlights:\n- Works 100% offline in airplane mode\n- GPX import/export with elevation scrubber\n- Low-refresh battery-saver GPS tracking mode`,
+          id: "verilog-uart-core",
+          folderName: "verilog-uart-core",
+          name: "Verilog UART + FIFO Core",
+          oneLiner: "Synthesizable parameterized UART transceiver with dual-clock FIFO & AXI-lite wrapper.",
+          techStack: ["Verilog", "SystemVerilog", "GTKWave", "FPGA"],
+          githubUrl: "https://github.com/example/verilog-uart-core",
+          liveUrl: "https://example.com/verilog-uart",
+          accent: "#d9c094",
+          readme: `# Verilog UART + FIFO Core\n\nClean synchronous RTL UART transmitter/receiver built with 16x oversampling, parity checking, and metastability-hardened dual-flip-flop synchronizers.\n\nHighlights:\n- Zero-latch clean synthesis across FPGA toolchains\n- Self-checking SystemVerilog testbench with randomized framing faults\n- Configurable baud divisor & AXI4-Lite register map`,
         },
         {
-          id: "dotfiles-tui",
-          folderName: "dotfiles-tui",
-          name: "Dotfiles TUI",
-          oneLiner: "Interactive terminal manager to symlink, diff, and snapshot Linux dotfiles.",
-          techStack: ["Rust", "Ratatui", "Fedora", "Git"],
-          githubUrl: "https://github.com/example/dotfiles-tui",
-          liveUrl: "https://example.com/dotfiles-tui",
-          accent: "#a78bfa",
-          readme: `# Dotfiles TUI\n\nKeyboard-driven TUI for managing Neovim, Zsh, GNOME, and Kitty configs across Fedora installs without fragile bash scripts.\n\nHighlights:\n- Side-by-side diff preview before applying symlinks\n- Automatic timestamped snapshots\n- Single static musl binary`,
+          id: "rtos-watchdog",
+          folderName: "rtos-watchdog",
+          name: "RTOS Interrupt Watchdog",
+          oneLiner: "Deterministic bare-metal task profiler & SPI/UART fault-injection logger.",
+          techStack: ["Embedded C", "ARM Cortex-M", "SPI / UART", "GDB"],
+          githubUrl: "https://github.com/example/rtos-watchdog",
+          liveUrl: "https://example.com/rtos-watchdog",
+          accent: "#7ee2a8",
+          readme: `# RTOS Interrupt Watchdog\n\nMicrosecond-resolution hardware timer profiler that detects priority inversion, stack watermarks, and missed deadlines on resource-constrained MCUs.\n\nHighlights:\n- Lock-free ring buffer dumped over DMA UART\n- Sub-2% CPU overhead during continuous tracing\n- Built-in fault injection hooks for resilience testing`,
         },
         {
-          id: "cassette-synth",
-          folderName: "cassette-synth",
-          name: "Cassette Synth",
-          oneLiner: "Lo-fi browser step sequencer powered by the Web Audio API.",
-          techStack: ["Web Audio API", "HTML/CSS", "SVG", "JavaScript"],
-          githubUrl: "https://github.com/example/cassette-synth",
-          liveUrl: "https://example.com/cassette-synth",
-          accent: "#f59e0b",
-          readme: `# Cassette Synth\n\n16-step polyphonic drum & tape-wobble synthesizer running in the browser with simulated vinyl crackle.\n\nHighlights:\n- Sample-accurate lookahead Web Audio clock\n- Tape saturation & pitch-flutter DSP nodes\n- Shareable 8-bar patterns encoded in the URL hash`,
+          id: "ether-dotfiles",
+          folderName: "ether-dotfiles",
+          name: "Ether Dotfiles & Rice",
+          oneLiner: "Surreal obsidian Fedora GNOME, Neovim & Kitty configuration managed via declarative symlinks.",
+          techStack: ["Fedora 41", "GNOME", "Lua", "Shell"],
+          githubUrl: "https://github.com/example/ether-dotfiles",
+          liveUrl: "https://example.com/ether-dotfiles",
+          accent: "#b69eff",
+          readme: `# Ether Dotfiles & Rice\n\nDeclarative Fedora Workstation setup tuned for the 16:10 Lenovo Legion 5 Pro — pairing low-glare obsidian palettes with instant keyboard ergonomics.\n\nHighlights:\n- Atomic symlink deployment with instant rollback\n- Custom Wayland blur & Kitty monochrome typography\n- Integrated Pomodoro & system telemetry scripts`,
         },
       ],
     };
 
     /* ==========================================================================
-       8. PAGE 1 RENDERING (CUTOUT PORTRAIT + 2 TRUTHS 1 LIE + BITS)
+       8. ACT I RENDERING (SURREAL PORTRAIT + LUXURY NAME + 2 TRUTHS 1 LIE)
        ========================================================================== */
     let ttolRound = 0;
     let ttolSolved = false;
@@ -2001,13 +3005,35 @@
         return;
       }
 
-      // Minimal monochrome transparent-background silhouette placeholder + drag-drop preview
+      // Surrealist obsidian sculpture bust with celestial eclipse visor & floating monoliths
       wrap.innerHTML = `
         <div class="portrait-placeholder">
-          <svg viewBox="0 0 360 440" fill="none" aria-label="Portrait cutout placeholder">
-            <path d="M180 56c34 0 58 26 58 62 0 34-21 66-58 66s-58-32-58-66c0-36 24-62 58-62z" fill="#121212" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" />
-            <path d="M44 440c14-108 62-172 136-172s122 64 136 172" fill="#0d0d0d" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" />
-            <path d="M138 272c18 16 66 16 84 0" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+          <svg viewBox="0 0 360 440" fill="none" aria-label="Surrealist portrait sculpture placeholder">
+            <defs>
+              <linearGradient id="bustStone" x1="180" y1="54" x2="180" y2="440" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#191b24" />
+                <stop offset="48%" stop-color="#0d0e14" />
+                <stop offset="100%" stop-color="#050508" />
+              </linearGradient>
+              <linearGradient id="bustRim" x1="60" y1="60" x2="300" y2="420" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d9c094" stop-opacity="0.62" />
+                <stop offset="50%" stop-color="#8ed6ff" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#b69eff" stop-opacity="0.18" />
+              </linearGradient>
+            </defs>
+            <!-- Floating surreal monolith shards -->
+            <polygon points="62,144 76,118 88,152" fill="rgba(217,192,148,0.12)" stroke="rgba(217,192,148,0.45)" stroke-width="0.9" />
+            <polygon points="282,112 298,142 274,148" fill="rgba(142,214,255,0.12)" stroke="rgba(142,214,255,0.45)" stroke-width="0.9" />
+            <!-- Bust silhouette -->
+            <path d="M180 58c36 0 60 28 60 66 0 36-22 70-60 70s-60-34-60-70c0-38 24-66 60-66z" fill="url(#bustStone)" stroke="url(#bustRim)" stroke-width="1.2" />
+            <path d="M156 186 L156 242 L204 242 L204 186" fill="#0b0c12" stroke="rgba(217,192,148,0.22)" stroke-width="1" />
+            <path d="M46 440c14-112 64-178 134-178s120 66 134 178" fill="url(#bustStone)" stroke="url(#bustRim)" stroke-width="1.2" />
+            <!-- Surreal oscilloscope horizon across the visage -->
+            <path d="M118 118 L148 118 L158 102 L170 132 L182 96 L194 128 L204 118 L242 118" stroke="#8ed6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+            <circle cx="180" cy="118" r="2.6" fill="#d9c094" />
+            <!-- Chest architectural meridian -->
+            <path d="M134 286c18 18 74 18 92 0" stroke="rgba(217,192,148,0.25)" stroke-width="1" />
+            <line x1="180" y1="262" x2="180" y2="430" stroke="rgba(142,214,255,0.18)" stroke-width="0.8" stroke-dasharray="3 6" />
           </svg>
           <span class="portrait-drop-note">drop transparent png here or set photoUrl in config</span>
         </div>
@@ -2046,13 +3072,14 @@
       const listEl = document.getElementById("ttol-list");
       const statusEl = document.getElementById("ttol-status");
       ttolSolved = false;
-      statusEl.textContent = "pick the statement you think is made up.";
+      statusEl.textContent = "inspect the statements — click the fabrication.";
 
+      const numerals = ["I", "II", "III"];
       listEl.innerHTML = round
         .map(
           (item, i) => `
           <button class="ttol-row" data-idx="${i}" type="button">
-            <span class="ttol-idx">0${i + 1}</span>
+            <span class="ttol-idx">${numerals[i] || `0${i + 1}`}</span>
             <span class="ttol-text">
               ${escapeHtml(item.text)}
               <span class="ttol-note" hidden>${escapeHtml(item.note)}</span>
@@ -2082,7 +3109,6 @@
 
           if (pickedItem.isLie) {
             ttolSolved = true;
-            // Reveal all rows cleanly once the lie is found
             listEl.querySelectorAll(".ttol-row").forEach((rowEl, idx) => {
               const entry = round[idx];
               rowEl.classList.add(entry.isLie ? "is-lie" : "is-truth");
@@ -2090,9 +3116,9 @@
               rowEl.querySelector(".ttol-verdict").textContent = entry.isLie ? "lie" : "truth";
               rowEl.querySelector(".ttol-note").hidden = false;
             });
-            statusEl.textContent = "spot on — that one was the lie.";
+            statusEl.textContent = "verified — anomaly isolated.";
           } else {
-            statusEl.textContent = "nope, that actually happened. try another.";
+            statusEl.textContent = "authentic memory — try another line.";
           }
         });
       });
@@ -2100,9 +3126,17 @@
 
     function renderAboutPage() {
       const p = PORTFOLIO_CONFIG.personal;
-      document.title = `${p.name} — Portfolio`;
-      document.getElementById("hero-name").textContent = p.name;
+      document.title = `${p.name} — Silicon, Packets & Surreal Machines`;
+
+      const heroNameEl = document.getElementById("hero-name");
+      if (p.name === "Jaideep") {
+        heroNameEl.innerHTML = `Jai<span class="name-italic">deep</span>`;
+      } else {
+        heroNameEl.textContent = p.name;
+      }
+
       document.getElementById("hero-location").textContent = p.location;
+      document.getElementById("hero-subhead").textContent = p.subhead;
       document.getElementById("hero-bio").textContent = p.bio;
 
       renderPortrait();
@@ -2128,6 +3162,902 @@
         <a href="${escapeHtml(p.githubProfile)}" target="_blank" rel="noopener noreferrer">github</a>
         <a href="mailto:${escapeHtml(p.email)}">email</a>
       `;
+    }
+
+    /* ==========================================================================
+       8B. AMBIENT ETHEREAL BACKDROP (SURREAL STARDUST & CAUSTIC HALOS)
+       ========================================================================== */
+    function initEtherBackdrop() {
+      const canvas = document.getElementById("ether-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      let mouseX = 0.5;
+      let mouseY = 0.35;
+      let targetMX = 0.5;
+      let targetMY = 0.35;
+
+      const motes = Array.from({ length: 58 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + (i % 4) * 0.45,
+        vy: -0.00018 - Math.random() * 0.00028,
+        vx: (Math.random() - 0.5) * 0.00014,
+        phase: Math.random() * Math.PI * 2,
+        hue: i % 3 === 0 ? "217,192,148" : i % 3 === 1 ? "142,214,255" : "182,158,255",
+      }));
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        targetMX = e.clientX / Math.max(1, w);
+        targetMY = e.clientY / Math.max(1, h);
+      }, { passive: true });
+
+      window.addEventListener("resize", resize, { passive: true });
+      resize();
+
+      function draw(now) {
+        if (!isInDesktop) {
+          mouseX += (targetMX - mouseX) * 0.04;
+          mouseY += (targetMY - mouseY) * 0.04;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Ethereal cursor-drifted mist halo
+          const gx = mouseX * w;
+          const gy = mouseY * h;
+          const aura = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.42);
+          aura.addColorStop(0, "rgba(142, 214, 255, 0.055)");
+          aura.addColorStop(0.45, "rgba(182, 158, 255, 0.03)");
+          aura.addColorStop(1, "rgba(5, 5, 8, 0)");
+          ctx.fillStyle = aura;
+          ctx.fillRect(0, 0, w, h);
+
+          // Surreal fine floating spores
+          const t = now * 0.001;
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            if (!reduced) {
+              m.y += m.vy;
+              m.x += m.vx + Math.sin(t * 0.6 + m.phase) * 0.00008;
+              if (m.y < -0.02) m.y = 1.02;
+              if (m.x < -0.02) m.x = 1.02;
+              if (m.x > 1.02) m.x = -0.02;
+            }
+            const px = m.x * w + (mouseX - 0.5) * 18 * m.r;
+            const py = m.y * h + (mouseY - 0.5) * 12 * m.r;
+            const alpha = 0.16 + 0.28 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.phase));
+            ctx.beginPath();
+            ctx.arc(px, py, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${m.hue}, ${alpha.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+        if (!reduced) requestAnimationFrame(draw);
+      }
+
+      if (reduced) {
+        draw(0);
+      } else {
+        requestAnimationFrame(draw);
+      }
+    }
+
+    /* ==========================================================================
+       8C. ACT II — THE ETHER TRACE (TIMELINE + KERNEL_TRACE SIGNAL MINIGAME)
+       ========================================================================== */
+    function initTimelineEngine() {
+      const eras = PORTFOLIO_CONFIG.personal.timelineEras;
+      const canvas = document.getElementById("trace-canvas");
+      const canvasWrap = document.getElementById("trace-canvas-wrap");
+      if (!canvas || !canvasWrap) return;
+      const ctx = canvas.getContext("2d");
+
+      const hudEra = document.getElementById("trace-hud-era");
+      const hudClk = document.getElementById("trace-hud-clk");
+      const hudScore = document.getElementById("trace-hud-score");
+      const hudHp = document.getElementById("trace-hud-hp");
+      const capFill = document.getElementById("trace-cap-fill");
+      const rulerFill = document.getElementById("era-ruler-fill");
+      const toastEl = document.getElementById("trace-toast");
+      const panicOverlay = document.getElementById("trace-panic-overlay");
+
+      const playBtn = document.getElementById("trace-play-btn");
+      const autoBtn = document.getElementById("trace-auto-btn");
+      const pulseBtn = document.getElementById("trace-pulse-btn");
+      const audioBtn = document.getElementById("trace-audio-btn");
+      const resetBtn = document.getElementById("trace-reset-btn");
+      const upBtn = document.getElementById("trace-up-btn");
+      const downBtn = document.getElementById("trace-down-btn");
+      const panicRebootBtn = document.getElementById("trace-panic-reboot-btn");
+      const panicAutoBtn = document.getElementById("trace-panic-auto-btn");
+
+      const rulerEl = document.getElementById("era-ruler");
+      const gridEl = document.getElementById("chronicle-grid");
+
+      // Render Era Ruler Nodes & Chronicle Cards
+      const trackHtml = rulerEl.querySelector(".era-ruler-track").outerHTML;
+      rulerEl.innerHTML =
+        trackHtml +
+        eras
+          .map(
+            (era, idx) => `
+          <button class="era-node-btn" data-era-idx="${idx}" type="button">
+            <div class="era-node-hex">
+              <span>${escapeHtml(era.roman)} &middot; ${escapeHtml(era.hex)}</span>
+              <span class="era-node-state">${idx === 0 ? "ACTIVE" : "LOCKED"}</span>
+            </div>
+            <div class="era-node-name">${escapeHtml(era.shortName)}</div>
+          </button>`
+          )
+          .join("");
+
+      gridEl.innerHTML = eras
+        .map(
+          (era, idx) => `
+          <article class="chronicle-card" data-era-card="${idx}" tabindex="0" role="button" aria-label="Jump to ${escapeHtml(era.title)}">
+            <div>
+              <div class="chronicle-top">
+                <span class="chronicle-roman">${escapeHtml(era.roman)}</span>
+                <span>${escapeHtml(era.hex)}</span>
+              </div>
+              <h3 class="chronicle-card-title">${escapeHtml(era.title)}</h3>
+              <div class="chronicle-card-sub">${escapeHtml(era.subtitle)}</div>
+              <p class="chronicle-card-desc">${escapeHtml(era.desc)}</p>
+            </div>
+            <div class="chronicle-tags">
+              ${era.tags.map((t) => `<span class="chronicle-tag">${escapeHtml(t)}</span>`).join(" &middot; ")}
+            </div>
+          </article>`
+        )
+        .join("");
+
+      const nodeBtns = Array.from(rulerEl.querySelectorAll(".era-node-btn"));
+      const cardEls = Array.from(gridEl.querySelectorAll(".chronicle-card"));
+      const rulerFillEl = document.getElementById("era-ruler-fill");
+
+      // Subtle Web Audio API Ethereal Sound Synth
+      let audioCtx = null;
+      let audioEnabled = false;
+      function playTone(freq, dur = 0.14, type = "sine", vol = 0.045) {
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.12, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      const LANE_LABELS = ["USER // 0x00", "KERN // 0x01", "RTL  // CLK↑", "NET  // ETH0"];
+      const ORB_TOKENS = ["chmod", "IRQ", "0xCA", "sudo", "fork", "ACK", "CLK↑"];
+      const GATE_TOKENS = ["XOR", "NAND", "RING0", "0xFF"];
+      const HAZARD_TOKENS = ["SIGSEGV", "BAD_CRC", "DROP_PKT", "LATCH!"];
+
+      const state = {
+        w: 900,
+        h: 310,
+        dpr: 1,
+        running: true,
+        autoPilot: false,
+        overclockKey: false,
+        endlessOverclock: false,
+        panic: false,
+        progress: 0.01,
+        activeEraIdx: 0,
+        unlockedMaxEra: 0,
+        lane: 1,
+        laneY: 1,
+        score: 0,
+        hp: 3,
+        maxHp: 3,
+        capacitor: 55,
+        phaseShiftTimer: 0,
+        invulnTimer: 0,
+        glitchTimer: 0,
+        spawnTimer: 0,
+        toastTimer: 0,
+        entities: [],
+        particles: [],
+        shockwaves: [],
+        trail: [],
+      };
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        state.toastTimer = 2.1;
+      }
+
+      function syncEraUI() {
+        const era = eras[state.activeEraIdx];
+        hudEra.textContent = `${era.roman} · ${era.shortName.toUpperCase()}`;
+
+        const ghz = 1.2 + state.progress * 2.4 + (state.endlessOverclock ? 1.1 : 0) + (state.overclockKey ? 0.6 : 0);
+        hudClk.textContent = `${ghz.toFixed(2)} GHz`;
+        hudScore.textContent = String(Math.floor(state.score)).padStart(4, "0");
+        hudHp.textContent = `${state.hp}/${state.maxHp}`;
+        capFill.style.width = `${Math.min(100, Math.max(0, state.capacitor))}%`;
+        pulseBtn.classList.toggle("is-pulse-ready", state.capacitor >= 50 && !state.panic);
+
+        const pct = Math.min(100, Math.max(0, state.progress * 100));
+        rulerFillEl.style.width = `${pct.toFixed(2)}%`;
+
+        nodeBtns.forEach((btn, idx) => {
+          const unlocked = idx <= state.unlockedMaxEra;
+          btn.classList.toggle("is-active", idx === state.activeEraIdx);
+          btn.classList.toggle("is-unlocked", unlocked);
+          btn.querySelector(".era-node-state").textContent =
+            idx === state.activeEraIdx ? "ACTIVE" : unlocked ? "DECRYPTED" : "LOCKED";
+        });
+
+        cardEls.forEach((card, idx) => {
+          card.classList.toggle("is-active", idx === state.activeEraIdx);
+          card.classList.toggle("is-unlocked", idx <= state.unlockedMaxEra);
+        });
+      }
+
+      function warpToEra(idx) {
+        const clamped = Math.max(0, Math.min(eras.length - 1, idx));
+        state.panic = false;
+        panicOverlay.classList.remove("is-open");
+        panicOverlay.setAttribute("aria-hidden", "true");
+        if (state.hp <= 0) state.hp = state.maxHp;
+
+        state.progress = eras[clamped].startProgress + 0.02;
+        state.activeEraIdx = clamped;
+        state.unlockedMaxEra = Math.max(state.unlockedMaxEra, clamped);
+        state.entities = [];
+        state.shockwaves.push({ x: state.w * 0.16, y: getLaneCenterY(state.laneY), r: 10, maxR: 220, color: eras[clamped].accent });
+        playTone(528 + clamped * 66, 0.18, "triangle", 0.045);
+        showToast(`WARPED TO ERA ${eras[clamped].roman} · ${eras[clamped].shortName.toUpperCase()}`);
+        syncEraUI();
+      }
+
+      function rebootTrace() {
+        state.panic = false;
+        panicOverlay.classList.remove("is-open");
+        panicOverlay.setAttribute("aria-hidden", "true");
+        state.hp = state.maxHp;
+        state.score = 0;
+        state.capacitor = 55;
+        state.progress = 0.01;
+        state.activeEraIdx = 0;
+        state.endlessOverclock = false;
+        state.phaseShiftTimer = 0;
+        state.invulnTimer = 1.0;
+        state.entities = [];
+        state.particles = [];
+        state.shockwaves = [];
+        state.running = true;
+        playBtn.textContent = "PAUSE";
+        showToast("PID 0x01 REBOOTED");
+        syncEraUI();
+      }
+
+      function triggerIcmpPulse() {
+        if (state.panic || state.capacitor < 50) return;
+        state.capacitor = Math.max(0, state.capacitor - 50);
+        const px = state.w * 0.16;
+        const py = getLaneCenterY(state.laneY);
+        state.shockwaves.push({ x: px, y: py, r: 14, maxR: state.w * 0.72, color: "#8ed6ff" });
+        playTone(210, 0.25, "sine", 0.07);
+
+        let cleared = 0;
+        state.entities = state.entities.filter((ent) => {
+          if (ent.kind === "hazard" && ent.x > px - 40 && ent.x < px + state.w * 0.65) {
+            cleared += 1;
+            spawnBurst(ent.x, getLaneCenterY(ent.lane), "#ff7e8b", 12);
+            return false;
+          }
+          return true;
+        });
+
+        if (cleared > 0) {
+          state.score += cleared * 75;
+          showToast(`ICMP PULSE SHATTERED ${cleared} FAULT${cleared > 1 ? "S" : ""}`);
+        } else {
+          showToast("ICMP PULSE EMITTED");
+        }
+        syncEraUI();
+      }
+
+      function getLaneCenterY(laneFloat) {
+        const padTop = 36;
+        const padBot = 28;
+        const usable = state.h - padTop - padBot;
+        const step = usable / 4;
+        return padTop + step * (laneFloat + 0.5);
+      }
+
+      function spawnBurst(x, y, color, count = 10) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 45 + Math.random() * 140;
+          state.particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 0.45 + Math.random() * 0.3,
+            maxLife: 0.75,
+            r: 1.5 + Math.random() * 2.2,
+            color,
+          });
+        }
+      }
+
+      function spawnEntity() {
+        const lane = Math.floor(Math.random() * 4);
+        const roll = Math.random();
+        let kind = "orb";
+        let label = ORB_TOKENS[Math.floor(Math.random() * ORB_TOKENS.length)];
+        if (roll < 0.46) {
+          kind = "hazard";
+          label = HAZARD_TOKENS[Math.floor(Math.random() * HAZARD_TOKENS.length)];
+        } else if (roll > 0.86) {
+          kind = "gate";
+          label = GATE_TOKENS[Math.floor(Math.random() * GATE_TOKENS.length)];
+        }
+
+        // Prevent impossible simultaneous 4-lane wall of hazards
+        if (kind === "hazard") {
+          const nearbyHazards = state.entities.filter(
+            (e) => e.kind === "hazard" && e.x > state.w - 150
+          );
+          const blockedLanes = new Set(nearbyHazards.map((e) => e.lane));
+          if (blockedLanes.size >= 3 && !blockedLanes.has(lane)) return;
+        }
+
+        state.entities.push({
+          kind,
+          lane,
+          label,
+          x: state.w + 48,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function switchLane(delta) {
+        if (state.panic) return;
+        const next = Math.max(0, Math.min(3, state.lane + delta));
+        if (next !== state.lane) {
+          state.lane = next;
+          playTone(340 + (3 - next) * 55, 0.07, "triangle", 0.025);
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvasWrap.getBoundingClientRect();
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        state.w = Math.max(320, rect.width);
+        state.h = Math.max(240, rect.height);
+        canvas.width = Math.floor(state.w * state.dpr);
+        canvas.height = Math.floor(state.h * state.dpr);
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+      }
+
+      // Wire UI Events
+      nodeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => warpToEra(Number(btn.dataset.eraIdx)));
+      });
+      cardEls.forEach((card) => {
+        card.addEventListener("click", () => warpToEra(Number(card.dataset.eraCard)));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            warpToEra(Number(card.dataset.eraCard));
+          }
+        });
+      });
+
+      playBtn.addEventListener("click", () => {
+        state.running = !state.running;
+        playBtn.textContent = state.running ? "PAUSE" : "RESUME";
+      });
+
+      autoBtn.addEventListener("click", () => {
+        state.autoPilot = !state.autoPilot;
+        autoBtn.textContent = `AUTO-PILOT: ${state.autoPilot ? "ON" : "OFF"}`;
+        autoBtn.classList.toggle("is-active", state.autoPilot);
+        if (state.autoPilot && state.panic) rebootTrace();
+        showToast(state.autoPilot ? "AUTO-PILOT ENGAGED" : "MANUAL SIGNAL CONTROL");
+      });
+
+      pulseBtn.addEventListener("click", triggerIcmpPulse);
+
+      audioBtn.addEventListener("click", () => {
+        audioEnabled = !audioEnabled;
+        audioBtn.textContent = `AUDIO: ${audioEnabled ? "ON" : "OFF"}`;
+        audioBtn.classList.toggle("is-active", audioEnabled);
+        if (audioEnabled) playTone(528, 0.14, "sine", 0.04);
+      });
+
+      resetBtn.addEventListener("click", rebootTrace);
+      panicRebootBtn.addEventListener("click", rebootTrace);
+      panicAutoBtn.addEventListener("click", () => {
+        state.autoPilot = true;
+        autoBtn.textContent = "AUTO-PILOT: ON";
+        autoBtn.classList.add("is-active");
+        rebootTrace();
+      });
+
+      upBtn.addEventListener("click", () => switchLane(-1));
+      downBtn.addEventListener("click", () => switchLane(1));
+
+      canvasWrap.addEventListener("pointerdown", (e) => {
+        canvasWrap.focus({ preventScroll: true });
+        const rect = canvasWrap.getBoundingClientRect();
+        const relY = e.clientY - rect.top;
+        // Snap to nearest of the 4 bus rails
+        let bestLane = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < 4; i++) {
+          const d = Math.abs(relY - getLaneCenterY(i));
+          if (d < bestDist) {
+            bestDist = d;
+            bestLane = i;
+          }
+        }
+        if (bestLane !== state.lane) {
+          state.lane = bestLane;
+          playTone(340 + (3 - bestLane) * 55, 0.07, "triangle", 0.025);
+        }
+      });
+
+      function isTimelineInView() {
+        const rect = document.getElementById("page-timeline").getBoundingClientRect();
+        return rect.bottom > 80 && rect.top < window.innerHeight - 80;
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (isInDesktop) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        const focusedOnGame =
+          document.activeElement === canvasWrap ||
+          document.getElementById("trace-stage").contains(document.activeElement);
+
+        if (!focusedOnGame && !isTimelineInView()) return;
+
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+          if (focusedOnGame || e.key === "w" || e.key === "W") {
+            e.preventDefault();
+            switchLane(-1);
+          }
+        } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+          if (focusedOnGame || e.key === "s" || e.key === "S") {
+            e.preventDefault();
+            switchLane(1);
+          }
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+          state.overclockKey = true;
+        } else if (e.key === " " && focusedOnGame) {
+          e.preventDefault();
+          triggerIcmpPulse();
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+          state.overclockKey = false;
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+      syncEraUI();
+
+      // Main 60fps Trace Loop
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (!isInDesktop) {
+          update(dt, now * 0.001);
+          render(now * 0.001);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function update(dt, t) {
+        if (state.toastTimer > 0) {
+          state.toastTimer -= dt;
+          if (state.toastTimer <= 0) toastEl.classList.remove("is-visible");
+        }
+
+        if (!state.running || state.panic) return;
+
+        if (state.phaseShiftTimer > 0) state.phaseShiftTimer -= dt;
+        if (state.invulnTimer > 0) state.invulnTimer -= dt;
+        if (state.glitchTimer > 0) state.glitchTimer -= dt;
+
+        // Smooth vertical rail interpolation
+        state.laneY += (state.lane - state.laneY) * Math.min(1, dt * 16);
+
+        const speedMult =
+          (state.endlessOverclock ? 1.32 : 1.0) *
+          (state.overclockKey ? 1.45 : 1.0) *
+          (state.phaseShiftTimer > 0 ? 1.25 : 1.0);
+        const scrollSpeed = (225 + state.progress * 110) * speedMult;
+
+        // Advance timeline progress (~42 seconds per full 5-era run)
+        state.progress += dt * 0.024 * speedMult;
+        if (state.progress >= 1.0) {
+          state.progress = 0.0;
+          if (!state.endlessOverclock) {
+            state.endlessOverclock = true;
+            showToast("CHRONICLE COMPLETE // OVERCLOCK LOOP ENGAGED");
+            playTone(784, 0.28, "triangle", 0.06);
+          }
+        }
+
+        // Check Era transitions
+        let computedEra = 0;
+        for (let i = eras.length - 1; i >= 0; i--) {
+          if (state.progress >= eras[i].startProgress) {
+            computedEra = i;
+            break;
+          }
+        }
+        if (computedEra !== state.activeEraIdx) {
+          state.activeEraIdx = computedEra;
+          if (computedEra > state.unlockedMaxEra) {
+            state.unlockedMaxEra = computedEra;
+            showToast(`ERA ${eras[computedEra].roman} DECRYPTED · ${eras[computedEra].title.toUpperCase()}`);
+            playTone(620 + computedEra * 45, 0.18, "sine", 0.045);
+          }
+        }
+
+        // Smart Auto-Pilot lane planner
+        const playerX = state.w * 0.16;
+        if (state.autoPilot) {
+          const laneScore = [0, 0, 0, 0];
+          for (let i = 0; i < state.entities.length; i++) {
+            const e = state.entities[i];
+            const dist = e.x - playerX;
+            if (dist < -20 || dist > 260) continue;
+            if (e.kind === "hazard") {
+              laneScore[e.lane] -= (280 - dist) * 2.4;
+            } else {
+              laneScore[e.lane] += (260 - dist) * 0.7;
+            }
+          }
+          // Slight preference for staying steady unless danger
+          laneScore[state.lane] += 22;
+          let best = 0;
+          for (let l = 1; l < 4; l++) {
+            if (laneScore[l] > laneScore[best]) best = l;
+          }
+          state.lane = best;
+        }
+
+        // Spawn entities
+        state.spawnTimer -= dt * speedMult;
+        if (state.spawnTimer <= 0) {
+          spawnEntity();
+          state.spawnTimer = 0.42 + Math.random() * 0.36;
+        }
+
+        // Update entities & collisions
+        const py = getLaneCenterY(state.laneY);
+        const nextEntities = [];
+        for (let i = 0; i < state.entities.length; i++) {
+          const ent = state.entities[i];
+          ent.x -= scrollSpeed * dt;
+          if (ent.x < -70) continue;
+
+          const ey = getLaneCenterY(ent.lane);
+          const dx = Math.abs(ent.x - playerX);
+          const dy = Math.abs(ey - py);
+
+          if (dx < 24 && dy < 22) {
+            if (ent.kind === "orb") {
+              state.score += state.phaseShiftTimer > 0 ? 200 : 100;
+              state.capacitor = Math.min(100, state.capacitor + 18);
+              spawnBurst(ent.x, ey, "#8ed6ff", 10);
+              playTone(660, 0.11, "sine", 0.04);
+              continue;
+            } else if (ent.kind === "gate") {
+              state.score += 250;
+              state.capacitor = Math.min(100, state.capacitor + 30);
+              state.phaseShiftTimer = 3.2;
+              spawnBurst(ent.x, ey, "#d9c094", 14);
+              showToast(`LOGIC GATE ${ent.label} // PHASE SHIFT`);
+              playTone(880, 0.18, "triangle", 0.05);
+              continue;
+            } else if (ent.kind === "hazard") {
+              if (state.phaseShiftTimer > 0) {
+                state.score += 120;
+                spawnBurst(ent.x, ey, "#d9c094", 12);
+                playTone(440, 0.09, "sine", 0.03);
+                continue;
+              } else if (state.invulnTimer <= 0) {
+                state.hp -= 1;
+                state.invulnTimer = 1.15;
+                state.glitchTimer = 0.32;
+                spawnBurst(ent.x, ey, "#ff7e8b", 16);
+                playTone(130, 0.22, "sawtooth", 0.045);
+                if (state.hp <= 0) {
+                  state.hp = 0;
+                  state.panic = true;
+                  panicOverlay.classList.add("is-open");
+                  panicOverlay.setAttribute("aria-hidden", "false");
+                } else {
+                  showToast(`${ent.label} INTERRUPT // INTEGRITY ${state.hp}/${state.maxHp}`);
+                }
+                continue;
+              }
+            }
+          }
+          nextEntities.push(ent);
+        }
+        state.entities = nextEntities;
+
+        // Trail & particles
+        state.trail.unshift({ x: playerX, y: py });
+        if (state.trail.length > 26) state.trail.pop();
+        for (let i = 0; i < state.trail.length; i++) {
+          state.trail[i].x -= scrollSpeed * dt * 0.65;
+        }
+
+        state.particles = state.particles.filter((p) => {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        state.shockwaves = state.shockwaves.filter((sw) => {
+          sw.r += 540 * dt;
+          return sw.r < sw.maxR;
+        });
+
+        state.score += dt * 18 * speedMult;
+        syncEraUI();
+      }
+
+      function render(t) {
+        const w = state.w;
+        const h = state.h;
+        const era = eras[state.activeEraIdx];
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Surreal ambient oscilloscope wave behind bus
+        ctx.save();
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 12) {
+          const y =
+            h * 0.5 +
+            Math.sin(x * 0.014 - t * 2.4) * 34 +
+            Math.cos(x * 0.031 + t * 1.3) * 14;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(182, 158, 255, 0.11)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Verilog clock square wave subtly etched near top
+        ctx.beginPath();
+        const clkW = 48;
+        const offset = (t * 60) % (clkW * 2);
+        for (let x = -clkW * 2; x < w + clkW * 2; x += clkW) {
+          const sx = x - offset;
+          const high = Math.floor(x / clkW) % 2 === 0;
+          const cy = high ? 16 : 24;
+          if (x === -clkW * 2) ctx.moveTo(sx, cy);
+          else {
+            ctx.lineTo(sx, cy);
+            ctx.lineTo(sx + clkW, cy);
+          }
+        }
+        ctx.strokeStyle = "rgba(217, 192, 148, 0.13)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw 4 Parallel Bus Rails
+        ctx.save();
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        for (let l = 0; l < 4; l++) {
+          const y = getLaneCenterY(l);
+          const isCurrent = l === state.lane;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.strokeStyle = isCurrent ? "rgba(217, 192, 148, 0.34)" : "rgba(242, 237, 228, 0.09)";
+          ctx.lineWidth = isCurrent ? 1.25 : 0.8;
+          ctx.setLineDash(isCurrent ? [] : [5, 7]);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = isCurrent ? "rgba(217, 192, 148, 0.88)" : "rgba(152, 146, 136, 0.52)";
+          ctx.fillText(LANE_LABELS[l], 14, y - 8);
+        }
+        ctx.restore();
+
+        // Shockwaves
+        for (let i = 0; i < state.shockwaves.length; i++) {
+          const sw = state.shockwaves[i];
+          const alpha = Math.max(0, 1 - sw.r / sw.maxR) * 0.65;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // Draw Entities (Orbs, Logic Gates, Fault Shards)
+        ctx.save();
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        for (let i = 0; i < state.entities.length; i++) {
+          const ent = state.entities[i];
+          const ey = getLaneCenterY(ent.lane) + Math.sin(t * 4 + ent.phase) * 2.5;
+
+          if (ent.kind === "orb") {
+            const g = ctx.createRadialGradient(ent.x, ey, 1, ent.x, ey, 18);
+            g.addColorStop(0, "rgba(142, 214, 255, 0.85)");
+            g.addColorStop(1, "rgba(142, 214, 255, 0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(ent.x, ey, 18, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ent.x, ey, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#f2ede4";
+            ctx.fill();
+            ctx.fillStyle = "rgba(142, 214, 255, 0.85)";
+            ctx.fillText(ent.label, ent.x, ey - 11);
+          } else if (ent.kind === "gate") {
+            ctx.save();
+            ctx.translate(ent.x, ey);
+            ctx.rotate(t * 1.8);
+            ctx.strokeStyle = "#d9c094";
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(-9, -9, 18, 18);
+            ctx.fillStyle = "rgba(217, 192, 148, 0.22)";
+            ctx.fillRect(-9, -9, 18, 18);
+            ctx.restore();
+            ctx.fillStyle = "#d9c094";
+            ctx.fillText(ent.label, ent.x, ey - 15);
+          } else {
+            // Surreal crimson glitch shard
+            ctx.save();
+            ctx.translate(ent.x, ey);
+            ctx.beginPath();
+            ctx.moveTo(0, -12);
+            ctx.lineTo(13, 0);
+            ctx.lineTo(0, 12);
+            ctx.lineTo(-13, 0);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(255, 126, 139, 0.22)";
+            ctx.strokeStyle = "#ff7e8b";
+            ctx.lineWidth = 1.5;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = "rgba(255, 126, 139, 0.9)";
+            ctx.fillText(ent.label, ent.x, ey - 16);
+          }
+        }
+        ctx.restore();
+
+        // Draw Signal Wake Trail
+        if (state.trail.length > 1) {
+          ctx.save();
+          for (let i = 0; i < state.trail.length - 1; i++) {
+            const p0 = state.trail[i];
+            const p1 = state.trail[i + 1];
+            const alpha = (1 - i / state.trail.length) * 0.65;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = state.phaseShiftTimer > 0
+              ? `rgba(217, 192, 148, ${alpha.toFixed(3)})`
+              : `rgba(142, 214, 255, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 3.2 * (1 - i / state.trail.length);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Draw Player Kernel Prism (PID 0x01)
+        const px = w * 0.16;
+        const py = getLaneCenterY(state.laneY);
+        const blinkSkip = state.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0;
+        if (!blinkSkip) {
+          ctx.save();
+          ctx.translate(px, py);
+
+          const haloColor = state.phaseShiftTimer > 0 ? "217,192,148" : "142,214,255";
+          const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 32);
+          aura.addColorStop(0, `rgba(${haloColor}, 0.55)`);
+          aura.addColorStop(1, `rgba(${haloColor}, 0)`);
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(0, 0, 32, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Phase-shift astrolabe shield ring
+          if (state.phaseShiftTimer > 0) {
+            ctx.save();
+            ctx.rotate(t * 3.5);
+            ctx.beginPath();
+            ctx.arc(0, 0, 19, 0, Math.PI * 2);
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = "#d9c094";
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Surreal Cyber-Moth / Kernel Prism geometry
+          ctx.beginPath();
+          ctx.moveTo(15, 0);
+          ctx.lineTo(-9, -10);
+          ctx.lineTo(-4, 0);
+          ctx.lineTo(-9, 10);
+          ctx.closePath();
+          ctx.fillStyle = "#f2ede4";
+          ctx.strokeStyle = era.accent;
+          ctx.lineWidth = 1.6;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.fillStyle = "rgba(242, 237, 228, 0.85)";
+          ctx.fillText("0x01", -12, -16);
+          ctx.restore();
+        }
+
+        // Particles
+        for (let i = 0; i < state.particles.length; i++) {
+          const p = state.particles[i];
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle glitch flash on damage
+        if (state.glitchTimer > 0) {
+          ctx.fillStyle = `rgba(255, 126, 139, ${(state.glitchTimer * 0.45).toFixed(2)})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      requestAnimationFrame(tick);
     }
 
     /* ==========================================================================
@@ -2284,12 +4214,30 @@
     }
 
     function initScrollAndTriggers() {
+      const timelineSection = document.getElementById("page-timeline");
+
+      document.getElementById("jump-to-timeline-btn").addEventListener("click", () => {
+        timelineSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("scroll-to-timeline-btn").addEventListener("click", () => {
+        timelineSection.scrollIntoView({ behavior: "smooth" });
+      });
+
       document.getElementById("jump-to-laptop-btn").addEventListener("click", () => {
         deskSection.scrollIntoView({ behavior: "smooth" });
       });
 
       document.getElementById("scroll-to-desk-btn").addEventListener("click", () => {
         deskSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("timeline-to-desk-btn").addEventListener("click", () => {
+        deskSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("back-to-timeline-btn").addEventListener("click", () => {
+        timelineSection.scrollIntoView({ behavior: "smooth" });
       });
 
       document.getElementById("back-to-bio-btn").addEventListener("click", () => {
@@ -2946,12 +4894,30 @@
                     `  cd [folder]     Enter folder ('cd ..' to go back)`,
                     `  cat README.md   Read project README`,
                     `  open [folder]   Open project GUI window`,
+                    `  eras            Print timeline chronicle eras`,
+                    `  trace           Jump back to Ether Trace minigame`,
                     `  neofetch        Show Fedora + Legion 5 Pro specs`,
                     `  whoami          Show user info`,
                     `  clear           Clear terminal`,
                     `  exit            Close laptop view`,
                   ].join("\n")
                 );
+                break;
+
+              case "eras":
+                printLine(
+                  PORTFOLIO_CONFIG.personal.timelineEras
+                    .map((e) => `<span class="term-accent">[${escapeHtml(e.hex)}] ${escapeHtml(e.roman)}. ${escapeHtml(e.title)}</span> — ${escapeHtml(e.subtitle)}`)
+                    .join("\n")
+                );
+                break;
+
+              case "trace":
+                printLine(`<span class="term-muted">Warping to Act II — The Ether Trace...</span>`);
+                setTimeout(() => {
+                  deactivateFedoraDesktop(false);
+                  document.getElementById("page-timeline").scrollIntoView({ behavior: "smooth" });
+                }, 220);
                 break;
 
               case "ls": {
@@ -3121,6 +5087,8 @@
        ========================================================================== */
     renderAboutPage();
     initPortraitDrop();
+    initEtherBackdrop();
+    initTimelineEngine();
     buildLegionKeyboard();
     renderDesktopFolders();
     initDockAndTopbar();
