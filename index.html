@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jaideep — Silicon, Packets &amp; Surreal Machines</title>
+  <meta name="description" content="Portfolio of Jaideep — Verilog RTL, embedded systems, cybersecurity and surreal interfaces. Play the signal runner, then boot a Fedora desktop running on a Legion 5 Pro." />
+  <meta name="theme-color" content="#050805" />
+  <script>try{var t=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=['volt','neon','ember','gilt'].indexOf(t)>-1?t:'volt';}catch(e){document.documentElement.dataset.theme='volt';}</script>
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Jaideep — Silicon, Packets &amp; Surreal Machines" />
+  <meta property="og:description" content="Verilog RTL, embedded, security and surreal interfaces — with a playable timeline and a Fedora desktop you can poke around in." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050508'/%3E%3Cpath d='M8 9l8 9 8-9M16 18v8' stroke='%23d9c094' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,14 +31,24 @@
       --bg-elevated: #0b0c12;
       --fg: #f2ede4;
       --fg-muted: #989288;
-      --fg-dim: #57524b;
+      --fg-dim: #7b756c;
       --gold: #d9c094;
-      --gold-soft: rgba(217, 192, 148, 0.22);
+      --gold-rgb: 217, 192, 148;
+      --cyan-rgb: 142, 214, 255;
+      --violet-rgb: 182, 158, 255;
+      --fg-rgb: 242, 237, 228;
+      --bg-rgb: 5, 5, 8;
+      --surf-rgb: 11, 13, 19;
+      --card: #07080d;
+      --card-hover: #0c0e16;
+      --card-active: #0d0f18;
+      --a1: #d9c094; --a2: #8ed6ff; --a3: #f3c677; --a4: #ff8c9a; --a5: #b69eff;
+      --gold-soft: rgba(var(--gold-rgb), 0.22);
       --ether-cyan: #8ed6ff;
       --ether-violet: #b69eff;
       --ether-rose: #e3b2c6;
-      --line: rgba(242, 237, 228, 0.11);
-      --line-strong: rgba(217, 192, 148, 0.38);
+      --line: rgba(var(--fg-rgb), 0.11);
+      --line-strong: rgba(var(--gold-rgb), 0.38);
       --truth: #7ee2a8;
       --lie: #ff7e8b;
 
@@ -52,12 +71,54 @@
       --fedora-muted: #9ca3af;
       --fedora-accent: #51a2da;
       --fedora-green: #73d216;
+      /* Painted under the wallpaper image so the desktop never looks empty if the asset is missing */
+      --wallpaper-fallback:
+        radial-gradient(ellipse 60% 50% at 18% 12%, rgba(115, 210, 22, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 55% at 85% 90%, rgba(81, 162, 218, 0.2) 0%, transparent 62%),
+        linear-gradient(160deg, #10291f 0%, #0b1a1a 55%, #07100f 100%);
 
       --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
       --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    /* ==========================================================================
+       1B. THEMES — all colour in the page flows from these tokens ("gilt" = :root)
+       ========================================================================== */
+    :root[data-theme="volt"] {
+      --bg: #050805; --bg-deep: #020402; --bg-elevated: #0a0f0a;
+      --bg-rgb: 5, 8, 5; --surf-rgb: 10, 15, 10;
+      --card: #070b07; --card-hover: #0c130c; --card-active: #0f1a0f;
+      --fg: #eef4e8; --fg-rgb: 238, 244, 232; --fg-muted: #93a08b; --fg-dim: #78856f;
+      --gold: #c6ff3d; --gold-rgb: 198, 255, 61;
+      --ether-cyan: #3de0c0; --cyan-rgb: 61, 224, 192;
+      --ether-violet: #9be564; --violet-rgb: 155, 229, 100;
+      --a1: #c6ff3d; --a2: #3de0c0; --a3: #f0ff7a; --a4: #ff8c6a; --a5: #9be564;
+    }
+
+    :root[data-theme="neon"] {
+      --bg: #07040f; --bg-deep: #030208; --bg-elevated: #0e0820;
+      --bg-rgb: 7, 4, 15; --surf-rgb: 15, 9, 30;
+      --card: #0a0616; --card-hover: #110a24; --card-active: #170d30;
+      --fg: #f6efff; --fg-rgb: 246, 239, 255; --fg-muted: #a496bd; --fg-dim: #8576a3;
+      --gold: #ff4fd8; --gold-rgb: 255, 79, 216;
+      --ether-cyan: #4de1ff; --cyan-rgb: 77, 225, 255;
+      --ether-violet: #9b7bff; --violet-rgb: 155, 123, 255;
+      --a1: #ff4fd8; --a2: #4de1ff; --a3: #ffd24d; --a4: #ff6b8b; --a5: #9b7bff;
+    }
+
+    :root[data-theme="ember"] {
+      --bg: #0b0605; --bg-deep: #050202; --bg-elevated: #140b08;
+      --bg-rgb: 11, 6, 5; --surf-rgb: 20, 11, 8;
+      --card: #0e0806; --card-hover: #170d0a; --card-active: #1e110c;
+      --fg: #f8eee6; --fg-rgb: 248, 238, 230; --fg-muted: #ab9a8e; --fg-dim: #8a7a6e;
+      --gold: #ff6a2b; --gold-rgb: 255, 106, 43;
+      --ether-cyan: #ffb347; --cyan-rgb: 255, 179, 71;
+      --ether-violet: #ff4d6d; --violet-rgb: 255, 77, 109;
+      --a1: #ff6a2b; --a2: #ffb347; --a3: #ffd27a; --a4: #ff4d6d; --a5: #ff8a5c;
     }
 
     *,
@@ -89,7 +150,7 @@
     }
 
     ::selection {
-      background: rgba(217, 192, 148, 0.25);
+      background: rgba(var(--gold-rgb), 0.25);
       color: var(--fg);
     }
 
@@ -141,9 +202,9 @@
       grid-template-columns: 1.02fr 1fr;
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(ellipse 68% 58% at 22% 45%, rgba(142, 214, 255, 0.065) 0%, transparent 65%),
-        radial-gradient(ellipse 52% 48% at 84% 20%, rgba(182, 158, 255, 0.065) 0%, transparent 62%),
-        radial-gradient(ellipse 46% 40% at 62% 88%, rgba(217, 192, 148, 0.045) 0%, transparent 70%);
+        radial-gradient(ellipse 68% 58% at 22% 45%, rgba(var(--cyan-rgb), 0.065) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 48% at 84% 20%, rgba(var(--violet-rgb), 0.065) 0%, transparent 62%),
+        radial-gradient(ellipse 46% 40% at 62% 88%, rgba(var(--gold-rgb), 0.045) 0%, transparent 70%);
     }
 
     /* Left Half: Surreal Celestial Eclipse Chamber + Cutout Portrait */
@@ -165,7 +226,7 @@
       bottom: 0;
       left: 50%;
       width: 1px;
-      background: linear-gradient(180deg, transparent 0%, rgba(217, 192, 148, 0.22) 28%, rgba(142, 214, 255, 0.16) 72%, transparent 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(var(--gold-rgb), 0.22) 28%, rgba(var(--cyan-rgb), 0.16) 72%, transparent 100%);
       pointer-events: none;
     }
 
@@ -208,7 +269,7 @@
       inset: 14%;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 42% 38%, rgba(242, 237, 228, 0.14) 0%, rgba(142, 214, 255, 0.1) 34%, rgba(182, 158, 255, 0.08) 58%, transparent 74%);
+        radial-gradient(circle at 42% 38%, rgba(var(--fg-rgb), 0.14) 0%, rgba(var(--cyan-rgb), 0.1) 34%, rgba(var(--violet-rgb), 0.08) 58%, transparent 74%);
       filter: blur(26px);
       animation: breatheCorona 9s ease-in-out infinite;
     }
@@ -275,7 +336,7 @@
       object-position: bottom center;
       user-select: none;
       -webkit-user-drag: none;
-      filter: drop-shadow(0 0 42px rgba(142, 214, 255, 0.14));
+      filter: drop-shadow(0 0 42px rgba(var(--cyan-rgb), 0.14));
     }
 
     .portrait-placeholder {
@@ -308,7 +369,7 @@
     }
 
     .landing-photo-col.is-dragover {
-      background: rgba(217, 192, 148, 0.04);
+      background: rgba(var(--gold-rgb), 0.04);
       outline: 1px dashed var(--line-strong);
       outline-offset: -14px;
     }
@@ -490,7 +551,7 @@
     }
 
     .ttol-row:hover {
-      background: rgba(217, 192, 148, 0.045);
+      background: rgba(var(--gold-rgb), 0.045);
       padding-left: 0.6rem;
       border-bottom-color: var(--line-strong);
     }
@@ -638,9 +699,9 @@
       padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4.5rem, 8vw, 7rem);
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(ellipse 75% 42% at 50% 24%, rgba(142, 214, 255, 0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 80% 72%, rgba(217, 192, 148, 0.05) 0%, transparent 65%),
-        linear-gradient(180deg, rgba(5, 5, 8, 0.96) 0%, rgba(7, 8, 13, 0.98) 100%);
+        radial-gradient(ellipse 75% 42% at 50% 24%, rgba(var(--cyan-rgb), 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 72%, rgba(var(--gold-rgb), 0.05) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(var(--bg-rgb), 0.96) 0%, rgba(var(--surf-rgb), 0.98) 100%);
       overflow: hidden;
     }
 
@@ -700,7 +761,7 @@
       position: relative;
       border: 1px solid var(--line-strong);
       background:
-        linear-gradient(180deg, rgba(14, 16, 24, 0.84) 0%, rgba(8, 9, 14, 0.94) 100%);
+        linear-gradient(180deg, rgba(var(--surf-rgb), 0.84) 0%, rgba(var(--surf-rgb), 0.94) 100%);
       box-shadow:
         0 35px 90px rgba(0, 0, 0, 0.65),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -728,7 +789,7 @@
       gap: 0.85rem;
       padding: 0.78rem 1.15rem;
       border-bottom: 1px solid var(--line);
-      background: rgba(12, 14, 21, 0.72);
+      background: rgba(var(--surf-rgb), 0.72);
     }
 
     .trace-telemetry {
@@ -810,18 +871,18 @@
     .trace-btn.is-primary {
       border-color: var(--line-strong);
       color: var(--gold);
-      background: rgba(217, 192, 148, 0.08);
+      background: rgba(var(--gold-rgb), 0.08);
     }
 
     .trace-btn.is-active {
       border-color: var(--ether-cyan);
       color: var(--ether-cyan);
-      background: rgba(142, 214, 255, 0.09);
+      background: rgba(var(--cyan-rgb), 0.09);
     }
 
     .trace-btn.is-pulse-ready {
       border-color: var(--ether-cyan);
-      color: #050508;
+      color: var(--bg);
       background: linear-gradient(90deg, var(--gold), var(--ether-cyan));
       font-weight: 600;
     }
@@ -850,7 +911,7 @@
       transform: translateX(-50%);
       padding: 0.3rem 0.85rem;
       border: 1px solid var(--line-strong);
-      background: rgba(5, 5, 8, 0.82);
+      background: rgba(var(--bg-rgb), 0.82);
       backdrop-filter: blur(8px);
       font-family: var(--font-mono);
       font-size: 0.69rem;
@@ -876,7 +937,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.85rem;
-      background: rgba(5, 5, 8, 0.82);
+      background: rgba(var(--bg-rgb), 0.82);
       backdrop-filter: blur(7px);
       z-index: 4;
       opacity: 0;
@@ -916,7 +977,7 @@
       gap: 0.75rem;
       padding: 0.68rem 1.15rem;
       border-top: 1px solid var(--line);
-      background: rgba(9, 10, 16, 0.82);
+      background: rgba(var(--surf-rgb), 0.82);
       font-family: var(--font-mono);
       font-size: 0.67rem;
       color: var(--fg-muted);
@@ -951,7 +1012,7 @@
       grid-template-columns: repeat(5, 1fr);
       border: 1px solid var(--line);
       border-top: none;
-      background: rgba(7, 8, 13, 0.9);
+      background: rgba(var(--surf-rgb), 0.9);
     }
 
     .era-ruler-track {
@@ -968,7 +1029,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--gold), var(--ether-cyan), var(--ether-violet));
-      box-shadow: 0 0 12px rgba(142, 214, 255, 0.65);
+      box-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.65);
       transition: width 0.08s linear;
     }
 
@@ -991,7 +1052,7 @@
     }
 
     .era-node-btn.is-active {
-      background: rgba(217, 192, 148, 0.065);
+      background: rgba(var(--gold-rgb), 0.065);
     }
 
     .era-node-btn.is-active::before {
@@ -1042,7 +1103,7 @@
     }
 
     .chronicle-card {
-      background: #07080d;
+      background: var(--card);
       padding: 1.35rem 1.2rem 1.45rem;
       display: flex;
       flex-direction: column;
@@ -1055,19 +1116,19 @@
     }
 
     .chronicle-card:hover {
-      background: #0c0e16;
+      background: var(--card-hover);
     }
 
     .chronicle-card.is-active {
       background:
-        radial-gradient(circle at 18% 12%, rgba(217, 192, 148, 0.11) 0%, transparent 65%),
-        radial-gradient(circle at 85% 90%, rgba(142, 214, 255, 0.08) 0%, transparent 65%),
-        #0d0f18;
+        radial-gradient(circle at 18% 12%, rgba(var(--gold-rgb), 0.11) 0%, transparent 65%),
+        radial-gradient(circle at 85% 90%, rgba(var(--cyan-rgb), 0.08) 0%, transparent 65%),
+        var(--card-active);
       box-shadow: inset 0 2px 0 var(--gold);
     }
 
     .chronicle-card.is-unlocked:not(.is-active) {
-      box-shadow: inset 0 1px 0 rgba(142, 214, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(var(--cyan-rgb), 0.35);
     }
 
     .chronicle-top {
@@ -1162,8 +1223,8 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(ellipse 65% 45% at 50% 56%, rgba(142, 214, 255, 0.075) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 34% at 50% 42%, rgba(217, 192, 148, 0.045) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 56%, rgba(var(--cyan-rgb), 0.075) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 34% at 50% 42%, rgba(var(--gold-rgb), 0.045) 0%, transparent 65%),
         var(--bg);
     }
 
@@ -1538,7 +1599,7 @@
     .screen-wallpaper-layer {
       position: absolute;
       inset: 0;
-      background: url("./assets/fedora-wallpaper.jpg") center / cover no-repeat;
+      background: url("./assets/fedora-wallpaper.jpg") center / cover no-repeat, var(--wallpaper-fallback);
       opacity: var(--screen-power, 0);
       transition: opacity 0.12s linear;
       display: flex;
@@ -1605,7 +1666,7 @@
       z-index: 60;
       display: grid;
       grid-template-rows: 30px 1fr;
-      background: url("./assets/fedora-wallpaper.jpg") center / cover no-repeat;
+      background: url("./assets/fedora-wallpaper.jpg") center / cover no-repeat, var(--wallpaper-fallback);
       color: var(--fedora-text);
       opacity: 0;
       visibility: hidden;
@@ -2303,6 +2364,328 @@
     /* ==========================================================================
        6. RESPONSIVE & REDUCED MOTION
        ========================================================================== */
+    /* ==========================================================================
+       5B. POLISH LAYER — focus, progress, act nav, entrance & reveal motion
+       ========================================================================== */
+    :focus-visible {
+      outline: 1.5px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .trace-canvas-wrap:focus-visible {
+      outline-offset: -3px;
+    }
+
+    .linux-desktop :focus-visible {
+      outline-color: var(--fedora-accent);
+    }
+
+    .terminal-input:focus-visible {
+      outline: none;
+    }
+
+    .term-line a:hover {
+      text-decoration: underline;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 2px;
+      z-index: 40;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--gold), var(--ether-cyan), var(--ether-violet));
+      transform: scaleX(var(--scroll-p, 0));
+      transform-origin: left center;
+      transition: opacity 0.2s ease;
+    }
+
+    .act-nav {
+      position: fixed;
+      right: clamp(0.8rem, 1.6vw, 1.4rem);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: opacity 0.25s ease;
+    }
+
+    .act-nav .act-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      padding: 0.4rem 0.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      transition: color 0.2s ease;
+    }
+
+    .act-nav .act-btn::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .act-nav .act-label {
+      opacity: 0;
+      transform: translateX(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .act-nav .act-btn:hover .act-label,
+    .act-nav .act-btn:focus-visible .act-label {
+      opacity: 1;
+      transform: none;
+    }
+
+    .act-nav .act-btn:hover,
+    .act-nav .act-btn.is-active {
+      color: var(--gold);
+    }
+
+    .act-nav .act-btn.is-active::after {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    body.desktop-active .scroll-progress,
+    body.desktop-active .act-nav {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tele-val.is-violet {
+      color: var(--ether-violet);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.8s var(--ease-out) var(--d, 0s),
+        transform 0.8s var(--ease-out) var(--d, 0s),
+        background 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .landing-topbar { animation: riseIn 0.9s var(--ease-out) 0.05s both; }
+      .editorial-kicker { animation: riseIn 0.9s var(--ease-out) 0.12s both; }
+      .intro-block h1 { animation: riseIn 1s var(--ease-out) 0.2s both; }
+      .editorial-subhead { animation: riseIn 0.9s var(--ease-out) 0.32s both; }
+      .intro-line { animation: riseIn 0.9s var(--ease-out) 0.4s both; }
+      .landing-main > section { animation: riseIn 0.9s var(--ease-out) 0.5s both; }
+      .landing-main > section + section { animation-delay: 0.62s; }
+      .landing-footer { animation: riseIn 0.9s var(--ease-out) 0.75s both; }
+      .portrait-wrap { animation: fadeIn 1.4s ease 0.15s both; }
+      .chamber-meta { animation: fadeIn 1.2s ease 0.5s both; }
+    }
+
+    @media (max-width: 1100px) {
+      .act-nav {
+        top: auto;
+        bottom: 0.8rem;
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: row;
+        align-items: center;
+        padding: 0.45rem 0.8rem;
+        background: rgba(var(--bg-rgb), 0.72);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+
+      .act-nav .act-btn,
+      .act-nav .act-sep {
+        display: none;
+      }
+
+      .theme-swatches {
+        flex-direction: row !important;
+      }
+    }
+
+    /* ==========================================================================
+       5C. TARGET-LOCK CURSOR + THEME SWATCHES
+       ========================================================================== */
+    .theme-swatches {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      padding-right: 0.15rem;
+    }
+
+    .act-sep {
+      align-self: flex-end;
+      width: 14px;
+      height: 1px;
+      margin: 0.4rem 0.2rem;
+      background: var(--line);
+    }
+
+    .theme-swatch {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--sw);
+      opacity: 0.65;
+      outline: 1px solid transparent;
+      outline-offset: 3px;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-out), outline-color 0.2s ease;
+    }
+
+    .theme-swatch::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+    }
+
+    .theme-swatch:hover {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+    .theme-swatch[aria-pressed="true"] {
+      opacity: 1;
+      outline-color: var(--sw);
+    }
+
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+
+    html.has-cursor input,
+    html.has-cursor textarea {
+      cursor: text !important;
+    }
+
+    .cursor {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .cursor.is-visible {
+      opacity: 1;
+    }
+
+    .cursor.is-text {
+      opacity: 0;
+    }
+
+    .cursor-dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      transition: width 0.18s var(--ease-out), height 0.18s var(--ease-out), margin 0.18s var(--ease-out), opacity 0.18s ease;
+    }
+
+    .cursor.is-locked .cursor-dot {
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+    }
+
+    .cursor.is-down .cursor-dot {
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+    }
+
+    .cursor-frame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      will-change: transform, width, height;
+    }
+
+    .cursor-frame-inner {
+      position: absolute;
+      inset: 0;
+      transform: rotate(45deg);
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .cursor.is-locked .cursor-frame-inner {
+      transform: rotate(0deg);
+    }
+
+    .cursor.is-down .cursor-frame-inner {
+      transform: rotate(45deg) scale(0.78);
+    }
+
+    .cursor.is-down.is-locked .cursor-frame-inner {
+      transform: rotate(0deg) scale(0.97);
+    }
+
+    .cursor-frame-inner i {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border: 0 solid var(--gold);
+    }
+
+    .cursor-frame-inner i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .cursor-frame-inner i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .cursor-frame-inner i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .cursor-frame-inner i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    .cursor-ping {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999;
+      animation: cursorPing 0.55s ease-out forwards;
+    }
+
+    @keyframes cursorPing {
+      to { transform: scale(5); opacity: 0; }
+    }
+
     @media (max-width: 1100px) {
       .timeline-header {
         grid-template-columns: 1fr;
@@ -2404,6 +2787,26 @@
   </style>
 </head>
 <body>
+  <noscript>
+    <p style="position:relative;z-index:5;padding:1.5rem;font-family:monospace;color:#d9c094;">This portfolio is interactive &mdash; please enable JavaScript to explore it.</p>
+  </noscript>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <nav class="act-nav" aria-label="Sections and colour theme">
+    <button type="button" class="act-btn" data-target="page-about"><span class="act-label">I &middot; about</span></button>
+    <button type="button" class="act-btn" data-target="page-timeline"><span class="act-label">II &middot; trace</span></button>
+    <button type="button" class="act-btn" data-target="page-desk"><span class="act-label">III &middot; legion</span></button>
+    <span class="act-sep" aria-hidden="true"></span>
+    <div class="theme-swatches" role="group" aria-label="Colour theme (press T to cycle)">
+      <button type="button" class="theme-swatch" data-theme-btn="volt" style="--sw:#c6ff3d" aria-label="Volt theme" title="Volt" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch" data-theme-btn="neon" style="--sw:#ff4fd8" aria-label="Neon theme" title="Neon" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch" data-theme-btn="ember" style="--sw:#ff6a2b" aria-label="Ember theme" title="Ember" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch" data-theme-btn="gilt" style="--sw:#d9c094" aria-label="Gilt theme" title="Gilt" aria-pressed="false"></button>
+    </div>
+  </nav>
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <div class="cursor-frame"><div class="cursor-frame-inner"><i></i><i></i><i></i><i></i></div></div>
+    <div class="cursor-dot"></div>
+  </div>
   <!-- Ambient Surreal Ethereal Backdrop & Grain -->
   <canvas id="ether-canvas" class="ether-canvas" aria-hidden="true"></canvas>
   <div class="ether-grain" aria-hidden="true"></div>
@@ -2425,28 +2828,28 @@
         <svg class="astrolabe-svg" viewBox="0 0 400 400" fill="none">
           <defs>
             <linearGradient id="astroGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#d9c094" stop-opacity="0.72" />
-              <stop offset="50%" stop-color="#8ed6ff" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#b69eff" stop-opacity="0.65" />
+              <stop style="stop-color:var(--gold)" offset="0%" stop-opacity="0.72" />
+              <stop style="stop-color:var(--ether-cyan)" offset="50%" stop-opacity="0.45" />
+              <stop style="stop-color:var(--ether-violet)" offset="100%" stop-opacity="0.65" />
             </linearGradient>
           </defs>
           <g class="astro-ring-cw">
             <circle cx="200" cy="200" r="184" stroke="url(#astroGold)" stroke-width="0.75" stroke-dasharray="3 9" />
-            <circle cx="200" cy="200" r="168" stroke="rgba(217,192,148,0.22)" stroke-width="0.6" />
-            <line x1="200" y1="6" x2="200" y2="26" stroke="#d9c094" stroke-width="0.9" opacity="0.65" />
-            <line x1="200" y1="374" x2="200" y2="394" stroke="#d9c094" stroke-width="0.9" opacity="0.65" />
-            <line x1="6" y1="200" x2="26" y2="200" stroke="#8ed6ff" stroke-width="0.9" opacity="0.55" />
-            <line x1="374" y1="200" x2="394" y2="200" stroke="#8ed6ff" stroke-width="0.9" opacity="0.55" />
+            <circle style="stroke:rgba(var(--gold-rgb), 0.22)" cx="200" cy="200" r="168" stroke-width="0.6" />
+            <line style="stroke:var(--gold)" x1="200" y1="6" x2="200" y2="26" stroke-width="0.9" opacity="0.65" />
+            <line style="stroke:var(--gold)" x1="200" y1="374" x2="200" y2="394" stroke-width="0.9" opacity="0.65" />
+            <line style="stroke:var(--ether-cyan)" x1="6" y1="200" x2="26" y2="200" stroke-width="0.9" opacity="0.55" />
+            <line style="stroke:var(--ether-cyan)" x1="374" y1="200" x2="394" y2="200" stroke-width="0.9" opacity="0.55" />
           </g>
           <g class="astro-ring-ccw">
-            <ellipse cx="200" cy="200" rx="152" ry="64" transform="rotate(-24 200 200)" stroke="rgba(142,214,255,0.34)" stroke-width="0.8" />
-            <ellipse cx="200" cy="200" rx="152" ry="64" transform="rotate(24 200 200)" stroke="rgba(217,192,148,0.28)" stroke-width="0.8" />
-            <circle cx="332" cy="142" r="3" fill="#d9c094" opacity="0.85" />
-            <circle cx="68" cy="258" r="2.5" fill="#8ed6ff" opacity="0.85" />
+            <ellipse style="stroke:rgba(var(--cyan-rgb), 0.34)" cx="200" cy="200" rx="152" ry="64" transform="rotate(-24 200 200)" stroke-width="0.8" />
+            <ellipse style="stroke:rgba(var(--gold-rgb), 0.28)" cx="200" cy="200" rx="152" ry="64" transform="rotate(24 200 200)" stroke-width="0.8" />
+            <circle style="fill:var(--gold)" cx="332" cy="142" r="3" opacity="0.85" />
+            <circle style="fill:var(--ether-cyan)" cx="68" cy="258" r="2.5" opacity="0.85" />
           </g>
           <g class="astro-float">
-            <circle cx="200" cy="200" r="106" stroke="rgba(242,237,228,0.16)" stroke-width="0.7" />
-            <path d="M98 200 C138 182, 262 218, 302 200" stroke="rgba(142,214,255,0.28)" stroke-width="0.8" />
+            <circle style="stroke:rgba(var(--fg-rgb), 0.16)" cx="200" cy="200" r="106" stroke-width="0.7" />
+            <path style="stroke:rgba(var(--cyan-rgb), 0.28)" d="M98 200 C138 182, 262 218, 302 200" stroke-width="0.8" />
           </g>
         </svg>
       </div>
@@ -2549,6 +2952,14 @@
               <span class="tele-label">PKTS</span>
               <span class="tele-val" id="trace-hud-score">0000</span>
             </div>
+            <div class="tele-stat" title="Chain syscall pearls to raise your multiplier">
+              <span class="tele-label">CHAIN</span>
+              <span class="tele-val" id="trace-hud-combo">x1</span>
+            </div>
+            <div class="tele-stat" title="Best run on this device">
+              <span class="tele-label">BEST</span>
+              <span class="tele-val is-violet" id="trace-hud-best">0000</span>
+            </div>
             <div class="tele-stat">
               <span class="tele-label">INT</span>
               <span class="tele-val is-rose" id="trace-hud-hp">3/3</span>
@@ -2571,7 +2982,7 @@
         <!-- 60fps 4-Bus Surreal Canvas -->
         <div class="trace-canvas-wrap" id="trace-canvas-wrap" tabindex="0" aria-label="Linux signal runner minigame canvas. Use W/S or Arrow Up/Down to switch rails, Space to emit ICMP pulse.">
           <canvas id="trace-canvas" class="trace-canvas"></canvas>
-          <div id="trace-toast" class="trace-overlay-toast">ERA I DECRYPTED</div>
+          <div id="trace-toast" class="trace-overlay-toast" role="status" aria-live="polite">ERA I DECRYPTED</div>
 
           <div id="trace-panic-overlay" class="trace-panic-overlay" aria-hidden="true">
             <div class="panic-title">Kernel Panic &mdash; 0xDEAD</div>
@@ -2589,6 +3000,7 @@
             <span><span class="keycap">&uarr;</span><span class="keycap">&darr;</span> / <span class="keycap">W</span><span class="keycap">S</span> switch bus rail (or click rail)</span>
             <span><span class="keycap">&rarr;</span> overclock</span>
             <span><span class="keycap">SPACE</span> ICMP shockwave (at 50% CAP)</span>
+            <span><span class="keycap">P</span> pause</span>
           </div>
           <div class="trace-touch-pad">
             <button id="trace-up-btn" class="trace-btn" type="button" aria-label="Move signal up a rail">&uarr; RAIL</button>
@@ -2836,17 +3248,136 @@
        7. CONFIGURATION & LOGIC
        ======================================================================== -->
   <script>
+    /* ==========================================================================
+       0. THEME TOKENS (read from CSS custom properties so canvas + DOM stay in sync)
+       ========================================================================== */
+    const THEMES = ["volt", "neon", "ember", "gilt"];
+    const TH = {};
+
+    function readTheme() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (n) => cs.getPropertyValue(n).trim();
+      TH.bg = g("--bg");
+      TH.fg = g("--fg");
+      TH.gold = g("--gold");
+      TH.cyan = g("--ether-cyan");
+      TH.violet = g("--ether-violet");
+      TH.goldRgb = g("--gold-rgb");
+      TH.cyanRgb = g("--cyan-rgb");
+      TH.violetRgb = g("--violet-rgb");
+      TH.fgRgb = g("--fg-rgb");
+      TH.bgRgb = g("--bg-rgb");
+      TH.accents = [1, 2, 3, 4, 5].map((i) => g(`--a${i}`));
+    }
+
+    function setTheme(name) {
+      if (!THEMES.includes(name)) return false;
+      document.documentElement.dataset.theme = name;
+      try { localStorage.setItem("portfolio-theme", name); } catch (_) {}
+      readTheme();
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", TH.bg);
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.themeBtn === name));
+      });
+      return true;
+    }
+
+    function initThemeSwitcher() {
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn));
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key !== "t" && e.key !== "T") return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        const cur = THEMES.indexOf(document.documentElement.dataset.theme);
+        setTheme(THEMES[(cur + 1) % THEMES.length]);
+      });
+      setTheme(THEMES.includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : "volt");
+    }
+
+    /* ==========================================================================
+       0B. TARGET-LOCK CURSOR — a dot plus a diamond reticle that snaps onto whatever you can click
+       ========================================================================== */
+    function initCursor() {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      const root = document.documentElement;
+      const el = document.getElementById("cursor");
+      if (!el) return;
+      const dot = el.querySelector(".cursor-dot");
+      const frame = el.querySelector(".cursor-frame");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const LOCKABLE = 'a[href], button, [role="button"], .desktop-folder, .files-grid-item, .era-node-btn, .chronicle-card, .dock-btn';
+
+      root.classList.add("has-cursor");
+      let mx = -100, my = -100;
+      let fx = -100, fy = -100, fw = 30, fh = 30;
+      let lockEl = null;
+      let started = false;
+
+      window.addEventListener("pointermove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!started) { fx = mx - 15; fy = my - 15; started = true; }
+        el.classList.add("is-visible");
+        const t = e.target;
+        el.classList.toggle("is-text", !!(t.closest && t.closest("input, textarea")));
+        lockEl = t.closest ? t.closest(LOCKABLE) : null;
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => el.classList.remove("is-visible"));
+      document.addEventListener("mouseenter", () => el.classList.add("is-visible"));
+
+      window.addEventListener("pointerdown", (e) => {
+        el.classList.add("is-down");
+        if (reduced) return;
+        const ping = document.createElement("span");
+        ping.className = "cursor-ping";
+        ping.style.left = `${e.clientX}px`;
+        ping.style.top = `${e.clientY}px`;
+        document.body.appendChild(ping);
+        setTimeout(() => ping.remove(), 600);
+      });
+      window.addEventListener("pointerup", () => el.classList.remove("is-down"));
+      window.addEventListener("blur", () => el.classList.remove("is-down"));
+
+      const k = reduced ? 1 : 0.24;
+      function loop() {
+        let tx, ty, tw, th;
+        if (lockEl && lockEl.isConnected) {
+          const r = lockEl.getBoundingClientRect();
+          tx = r.left - 6; ty = r.top - 6; tw = r.width + 12; th = r.height + 12;
+          el.classList.add("is-locked");
+        } else {
+          tx = mx - 15; ty = my - 15; tw = 30; th = 30;
+          el.classList.remove("is-locked");
+        }
+        fx += (tx - fx) * k;
+        fy += (ty - fy) * k;
+        fw += (tw - fw) * k;
+        fh += (th - fh) * k;
+        frame.style.width = `${fw.toFixed(1)}px`;
+        frame.style.height = `${fh.toFixed(1)}px`;
+        frame.style.transform = `translate(${fx.toFixed(1)}px, ${fy.toFixed(1)}px)`;
+        dot.style.transform = `translate(${mx}px, ${my}px)`;
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
     const PORTFOLIO_CONFIG = {
       personal: {
         name: "Jaideep",
-        username: "jaideep",
-        hostname: "legion5pro",
+        username: "Jaideep",
+        hostname: "legion 5 pro",
         location: "Hyderabad / Fedora 41",
         // Put your transparent-background cutout PNG path here (e.g. "./assets/me.png")
         photoUrl: "",
         subhead: "Architect of low-level logic, hardened kernels & surrealist interfaces.",
         bio: "Exploring the strange border where bare-metal interrupts, Verilog clock edges, offensive security, and ethereal UI/UX collide—usually at 3 AM on a Fedora Legion 5 Pro.",
-        githubProfile: "https://github.com/example",
+        githubProfile: "https://github.com/jaideep1163",
         email: "hello@example.com",
 
         twoTruthsOneLie: [
@@ -2863,7 +3394,7 @@
         ],
 
         bits: [
-          { key: "daily driver", value: "Lenovo Legion 5 Pro · Fedora 41 · GNOME Wayland" },
+          { key: "daily driver", value: "Lenovo Legion 5 Pro" },
           { key: "domains", value: "Cybersecurity · Verilog RTL · Embedded · UI/UX" },
           { key: "on repeat", value: "Daft Punk, Nujabes, HOME & late-night rain" },
           { key: "hot take", value: "Timing diagrams & 16:10 displays are peak art forms" },
@@ -2995,6 +3526,7 @@
        ========================================================================== */
     let ttolRound = 0;
     let ttolSolved = false;
+    let ttolTries = 0;
 
     function renderPortrait() {
       const p = PORTFOLIO_CONFIG.personal;
@@ -3016,24 +3548,24 @@
                 <stop offset="100%" stop-color="#050508" />
               </linearGradient>
               <linearGradient id="bustRim" x1="60" y1="60" x2="300" y2="420" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#d9c094" stop-opacity="0.62" />
-                <stop offset="50%" stop-color="#8ed6ff" stop-opacity="0.42" />
-                <stop offset="100%" stop-color="#b69eff" stop-opacity="0.18" />
+                <stop style="stop-color:var(--gold)" offset="0%" stop-opacity="0.62" />
+                <stop style="stop-color:var(--ether-cyan)" offset="50%" stop-opacity="0.42" />
+                <stop style="stop-color:var(--ether-violet)" offset="100%" stop-opacity="0.18" />
               </linearGradient>
             </defs>
             <!-- Floating surreal monolith shards -->
-            <polygon points="62,144 76,118 88,152" fill="rgba(217,192,148,0.12)" stroke="rgba(217,192,148,0.45)" stroke-width="0.9" />
-            <polygon points="282,112 298,142 274,148" fill="rgba(142,214,255,0.12)" stroke="rgba(142,214,255,0.45)" stroke-width="0.9" />
+            <polygon style="fill:rgba(var(--gold-rgb), 0.12);stroke:rgba(var(--gold-rgb), 0.45)" points="62,144 76,118 88,152" stroke-width="0.9" />
+            <polygon style="fill:rgba(var(--cyan-rgb), 0.12);stroke:rgba(var(--cyan-rgb), 0.45)" points="282,112 298,142 274,148" stroke-width="0.9" />
             <!-- Bust silhouette -->
             <path d="M180 58c36 0 60 28 60 66 0 36-22 70-60 70s-60-34-60-70c0-38 24-66 60-66z" fill="url(#bustStone)" stroke="url(#bustRim)" stroke-width="1.2" />
-            <path d="M156 186 L156 242 L204 242 L204 186" fill="#0b0c12" stroke="rgba(217,192,148,0.22)" stroke-width="1" />
+            <path style="stroke:rgba(var(--gold-rgb), 0.22)" d="M156 186 L156 242 L204 242 L204 186" fill="#0b0c12" stroke-width="1" />
             <path d="M46 440c14-112 64-178 134-178s120 66 134 178" fill="url(#bustStone)" stroke="url(#bustRim)" stroke-width="1.2" />
             <!-- Surreal oscilloscope horizon across the visage -->
-            <path d="M118 118 L148 118 L158 102 L170 132 L182 96 L194 128 L204 118 L242 118" stroke="#8ed6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
-            <circle cx="180" cy="118" r="2.6" fill="#d9c094" />
+            <path style="stroke:var(--ether-cyan)" d="M118 118 L148 118 L158 102 L170 132 L182 96 L194 128 L204 118 L242 118" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+            <circle style="fill:var(--gold)" cx="180" cy="118" r="2.6" />
             <!-- Chest architectural meridian -->
-            <path d="M134 286c18 18 74 18 92 0" stroke="rgba(217,192,148,0.25)" stroke-width="1" />
-            <line x1="180" y1="262" x2="180" y2="430" stroke="rgba(142,214,255,0.18)" stroke-width="0.8" stroke-dasharray="3 6" />
+            <path style="stroke:rgba(var(--gold-rgb), 0.25)" d="M134 286c18 18 74 18 92 0" stroke-width="1" />
+            <line style="stroke:rgba(var(--cyan-rgb), 0.18)" x1="180" y1="262" x2="180" y2="430" stroke-width="0.8" stroke-dasharray="3 6" />
           </svg>
           <span class="portrait-drop-note">drop transparent png here or set photoUrl in config</span>
         </div>
@@ -3072,6 +3604,7 @@
       const listEl = document.getElementById("ttol-list");
       const statusEl = document.getElementById("ttol-status");
       ttolSolved = false;
+      ttolTries = 0;
       statusEl.textContent = "inspect the statements — click the fabrication.";
 
       const numerals = ["I", "II", "III"];
@@ -3093,6 +3626,7 @@
         btn.addEventListener("click", () => {
           const pickedIdx = Number(btn.dataset.idx);
           const pickedItem = round[pickedIdx];
+          if (!ttolSolved) ttolTries += 1;
 
           listEl.querySelectorAll(".ttol-row").forEach((rowEl, idx) => {
             const entry = round[idx];
@@ -3116,7 +3650,7 @@
               rowEl.querySelector(".ttol-verdict").textContent = entry.isLie ? "lie" : "truth";
               rowEl.querySelector(".ttol-note").hidden = false;
             });
-            statusEl.textContent = "verified — anomaly isolated.";
+            statusEl.textContent = ttolTries === 1 ? "verified — anomaly isolated on the first pass." : `verified — anomaly isolated after ${ttolTries} attempts.`;
           } else {
             statusEl.textContent = "authentic memory — try another line.";
           }
@@ -3188,7 +3722,7 @@
         vy: -0.00018 - Math.random() * 0.00028,
         vx: (Math.random() - 0.5) * 0.00014,
         phase: Math.random() * Math.PI * 2,
-        hue: i % 3 === 0 ? "217,192,148" : i % 3 === 1 ? "142,214,255" : "182,158,255",
+        hue: ["goldRgb", "cyanRgb", "violetRgb"][i % 3],
       }));
 
       function resize() {
@@ -3219,9 +3753,9 @@
           const gx = mouseX * w;
           const gy = mouseY * h;
           const aura = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.42);
-          aura.addColorStop(0, "rgba(142, 214, 255, 0.055)");
-          aura.addColorStop(0.45, "rgba(182, 158, 255, 0.03)");
-          aura.addColorStop(1, "rgba(5, 5, 8, 0)");
+          aura.addColorStop(0, `rgba(${TH.cyanRgb}, 0.055)`);
+          aura.addColorStop(0.45, `rgba(${TH.violetRgb}, 0.03)`);
+          aura.addColorStop(1, `rgba(${TH.bgRgb}, 0)`);
           ctx.fillStyle = aura;
           ctx.fillRect(0, 0, w, h);
 
@@ -3241,7 +3775,7 @@
             const alpha = 0.16 + 0.28 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.phase));
             ctx.beginPath();
             ctx.arc(px, py, m.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${m.hue}, ${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(${TH[m.hue]}, ${alpha.toFixed(3)})`;
             ctx.fill();
           }
         }
@@ -3269,6 +3803,9 @@
       const hudClk = document.getElementById("trace-hud-clk");
       const hudScore = document.getElementById("trace-hud-score");
       const hudHp = document.getElementById("trace-hud-hp");
+      const hudCombo = document.getElementById("trace-hud-combo");
+      const hudBest = document.getElementById("trace-hud-best");
+      const panicMsgEl = document.getElementById("trace-panic-msg");
       const capFill = document.getElementById("trace-cap-fill");
       const rulerFill = document.getElementById("era-ruler-fill");
       const toastEl = document.getElementById("trace-toast");
@@ -3355,6 +3892,22 @@
       const GATE_TOKENS = ["XOR", "NAND", "RING0", "0xFF"];
       const HAZARD_TOKENS = ["SIGSEGV", "BAD_CRC", "DROP_PKT", "LATCH!"];
 
+      // Best score persists per-device; storage can throw (private mode, blocked), so always guard it.
+      const BEST_KEY = "ether-trace-best";
+      const readBest = () => {
+        try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch (_) { return 0; }
+      };
+      const saveBest = () => {
+        try { localStorage.setItem(BEST_KEY, String(Math.floor(state.best))); } catch (_) {}
+      };
+      const comboMult = () => Math.min(5, 1 + Math.floor(state.combo / 4));
+      const commitBest = () => {
+        if (state.score > state.best) {
+          state.best = Math.floor(state.score);
+          saveBest();
+        }
+      };
+
       const state = {
         w: 900,
         h: 310,
@@ -3373,6 +3926,10 @@
         hp: 3,
         maxHp: 3,
         capacitor: 55,
+        combo: 0,
+        comboTimer: 0,
+        best: readBest(),
+        inView: true,
         phaseShiftTimer: 0,
         invulnTimer: 0,
         glitchTimer: 0,
@@ -3398,6 +3955,10 @@
         hudClk.textContent = `${ghz.toFixed(2)} GHz`;
         hudScore.textContent = String(Math.floor(state.score)).padStart(4, "0");
         hudHp.textContent = `${state.hp}/${state.maxHp}`;
+        const mult = comboMult();
+        hudCombo.textContent = `x${mult}`;
+        hudCombo.classList.toggle("is-gold", mult > 1);
+        hudBest.textContent = String(Math.floor(Math.max(state.best, state.score))).padStart(4, "0");
         capFill.style.width = `${Math.min(100, Math.max(0, state.capacitor))}%`;
         pulseBtn.classList.toggle("is-pulse-ready", state.capacitor >= 50 && !state.panic);
 
@@ -3429,7 +3990,7 @@
         state.activeEraIdx = clamped;
         state.unlockedMaxEra = Math.max(state.unlockedMaxEra, clamped);
         state.entities = [];
-        state.shockwaves.push({ x: state.w * 0.16, y: getLaneCenterY(state.laneY), r: 10, maxR: 220, color: eras[clamped].accent });
+        state.shockwaves.push({ x: state.w * 0.16, y: getLaneCenterY(state.laneY), r: 10, maxR: 220, color: TH.accents[clamped] || TH.gold });
         playTone(528 + clamped * 66, 0.18, "triangle", 0.045);
         showToast(`WARPED TO ERA ${eras[clamped].roman} · ${eras[clamped].shortName.toUpperCase()}`);
         syncEraUI();
@@ -3439,8 +4000,11 @@
         state.panic = false;
         panicOverlay.classList.remove("is-open");
         panicOverlay.setAttribute("aria-hidden", "true");
+        commitBest();
         state.hp = state.maxHp;
         state.score = 0;
+        state.combo = 0;
+        state.comboTimer = 0;
         state.capacitor = 55;
         state.progress = 0.01;
         state.activeEraIdx = 0;
@@ -3461,7 +4025,7 @@
         state.capacitor = Math.max(0, state.capacitor - 50);
         const px = state.w * 0.16;
         const py = getLaneCenterY(state.laneY);
-        state.shockwaves.push({ x: px, y: py, r: 14, maxR: state.w * 0.72, color: "#8ed6ff" });
+        state.shockwaves.push({ x: px, y: py, r: 14, maxR: state.w * 0.72, color: TH.cyan });
         playTone(210, 0.25, "sine", 0.07);
 
         let cleared = 0;
@@ -3657,6 +4221,9 @@
         } else if (e.key === " " && focusedOnGame) {
           e.preventDefault();
           triggerIcmpPulse();
+        } else if ((e.key === "p" || e.key === "P") && focusedOnGame) {
+          e.preventDefault();
+          playBtn.click();
         }
       });
 
@@ -3672,11 +4239,20 @@
 
       // Main 60fps Trace Loop
       let lastTime = performance.now();
+
+      // Don't burn CPU simulating the game while it's scrolled out of view
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          state.inView = entries[0].isIntersecting;
+          lastTime = performance.now();
+        }).observe(document.getElementById("trace-stage"));
+      }
+      window.addEventListener("pagehide", commitBest);
       function tick(now) {
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        if (!isInDesktop) {
+        if (!isInDesktop && state.inView) {
           update(dt, now * 0.001);
           render(now * 0.001);
         }
@@ -3694,6 +4270,10 @@
         if (state.phaseShiftTimer > 0) state.phaseShiftTimer -= dt;
         if (state.invulnTimer > 0) state.invulnTimer -= dt;
         if (state.glitchTimer > 0) state.glitchTimer -= dt;
+        if (state.comboTimer > 0) {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) state.combo = 0;
+        }
 
         // Smooth vertical rail interpolation
         state.laneY += (state.lane - state.laneY) * Math.min(1, dt * 16);
@@ -3776,27 +4356,33 @@
 
           if (dx < 24 && dy < 22) {
             if (ent.kind === "orb") {
-              state.score += state.phaseShiftTimer > 0 ? 200 : 100;
+              state.combo += 1;
+              state.comboTimer = 2.6;
+              const mult = comboMult();
+              state.score += (state.phaseShiftTimer > 0 ? 200 : 100) * mult;
+              if (state.combo % 4 === 0) showToast(`CHAIN x${mult} // KEEP THE STREAM CLEAN`);
               state.capacitor = Math.min(100, state.capacitor + 18);
-              spawnBurst(ent.x, ey, "#8ed6ff", 10);
+              spawnBurst(ent.x, ey, TH.cyan, 10);
               playTone(660, 0.11, "sine", 0.04);
               continue;
             } else if (ent.kind === "gate") {
               state.score += 250;
               state.capacitor = Math.min(100, state.capacitor + 30);
               state.phaseShiftTimer = 3.2;
-              spawnBurst(ent.x, ey, "#d9c094", 14);
+              spawnBurst(ent.x, ey, TH.gold, 14);
               showToast(`LOGIC GATE ${ent.label} // PHASE SHIFT`);
               playTone(880, 0.18, "triangle", 0.05);
               continue;
             } else if (ent.kind === "hazard") {
               if (state.phaseShiftTimer > 0) {
                 state.score += 120;
-                spawnBurst(ent.x, ey, "#d9c094", 12);
+                spawnBurst(ent.x, ey, TH.gold, 12);
                 playTone(440, 0.09, "sine", 0.03);
                 continue;
               } else if (state.invulnTimer <= 0) {
                 state.hp -= 1;
+                state.combo = 0;
+                state.comboTimer = 0;
                 state.invulnTimer = 1.15;
                 state.glitchTimer = 0.32;
                 spawnBurst(ent.x, ey, "#ff7e8b", 16);
@@ -3804,8 +4390,13 @@
                 if (state.hp <= 0) {
                   state.hp = 0;
                   state.panic = true;
+                  const prevBest = state.best;
+                  commitBest();
+                  panicMsgEl.textContent = `Three malformed interrupts breached ring 0 — ${Math.floor(state.score)} packets routed${state.best > prevBest ? " (new best!)" : ""}. Reboot the trace or hand the wheel to Auto-Pilot.`;
                   panicOverlay.classList.add("is-open");
                   panicOverlay.setAttribute("aria-hidden", "false");
+                  syncEraUI();
+                  panicRebootBtn.focus({ preventScroll: true });
                 } else {
                   showToast(`${ent.label} INTERRUPT // INTEGRITY ${state.hp}/${state.maxHp}`);
                 }
@@ -3858,7 +4449,7 @@
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = "rgba(182, 158, 255, 0.11)";
+        ctx.strokeStyle = `rgba(${TH.violetRgb}, 0.11)`;
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
@@ -3876,7 +4467,7 @@
             ctx.lineTo(sx + clkW, cy);
           }
         }
-        ctx.strokeStyle = "rgba(217, 192, 148, 0.13)";
+        ctx.strokeStyle = `rgba(${TH.goldRgb}, 0.13)`;
         ctx.lineWidth = 0.9;
         ctx.stroke();
         ctx.restore();
@@ -3890,13 +4481,13 @@
           ctx.beginPath();
           ctx.moveTo(0, y);
           ctx.lineTo(w, y);
-          ctx.strokeStyle = isCurrent ? "rgba(217, 192, 148, 0.34)" : "rgba(242, 237, 228, 0.09)";
+          ctx.strokeStyle = isCurrent ? `rgba(${TH.goldRgb}, 0.34)` : `rgba(${TH.fgRgb}, 0.09)`;
           ctx.lineWidth = isCurrent ? 1.25 : 0.8;
           ctx.setLineDash(isCurrent ? [] : [5, 7]);
           ctx.stroke();
 
           ctx.setLineDash([]);
-          ctx.fillStyle = isCurrent ? "rgba(217, 192, 148, 0.88)" : "rgba(152, 146, 136, 0.52)";
+          ctx.fillStyle = isCurrent ? `rgba(${TH.goldRgb}, 0.88)` : "rgba(152, 146, 136, 0.52)";
           ctx.fillText(LANE_LABELS[l], 14, y - 8);
         }
         ctx.restore();
@@ -3924,8 +4515,8 @@
 
           if (ent.kind === "orb") {
             const g = ctx.createRadialGradient(ent.x, ey, 1, ent.x, ey, 18);
-            g.addColorStop(0, "rgba(142, 214, 255, 0.85)");
-            g.addColorStop(1, "rgba(142, 214, 255, 0)");
+            g.addColorStop(0, `rgba(${TH.cyanRgb}, 0.85)`);
+            g.addColorStop(1, `rgba(${TH.cyanRgb}, 0)`);
             ctx.fillStyle = g;
             ctx.beginPath();
             ctx.arc(ent.x, ey, 18, 0, Math.PI * 2);
@@ -3933,21 +4524,21 @@
 
             ctx.beginPath();
             ctx.arc(ent.x, ey, 5.5, 0, Math.PI * 2);
-            ctx.fillStyle = "#f2ede4";
+            ctx.fillStyle = TH.fg;
             ctx.fill();
-            ctx.fillStyle = "rgba(142, 214, 255, 0.85)";
+            ctx.fillStyle = `rgba(${TH.cyanRgb}, 0.85)`;
             ctx.fillText(ent.label, ent.x, ey - 11);
           } else if (ent.kind === "gate") {
             ctx.save();
             ctx.translate(ent.x, ey);
             ctx.rotate(t * 1.8);
-            ctx.strokeStyle = "#d9c094";
+            ctx.strokeStyle = TH.gold;
             ctx.lineWidth = 1.6;
             ctx.strokeRect(-9, -9, 18, 18);
-            ctx.fillStyle = "rgba(217, 192, 148, 0.22)";
+            ctx.fillStyle = `rgba(${TH.goldRgb}, 0.22)`;
             ctx.fillRect(-9, -9, 18, 18);
             ctx.restore();
-            ctx.fillStyle = "#d9c094";
+            ctx.fillStyle = TH.gold;
             ctx.fillText(ent.label, ent.x, ey - 15);
           } else {
             // Surreal crimson glitch shard
@@ -3982,8 +4573,8 @@
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
             ctx.strokeStyle = state.phaseShiftTimer > 0
-              ? `rgba(217, 192, 148, ${alpha.toFixed(3)})`
-              : `rgba(142, 214, 255, ${alpha.toFixed(3)})`;
+              ? `rgba(${TH.goldRgb}, ${alpha.toFixed(3)})`
+              : `rgba(${TH.cyanRgb}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 3.2 * (1 - i / state.trail.length);
             ctx.stroke();
           }
@@ -3998,7 +4589,7 @@
           ctx.save();
           ctx.translate(px, py);
 
-          const haloColor = state.phaseShiftTimer > 0 ? "217,192,148" : "142,214,255";
+          const haloColor = state.phaseShiftTimer > 0 ? TH.goldRgb : TH.cyanRgb;
           const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 32);
           aura.addColorStop(0, `rgba(${haloColor}, 0.55)`);
           aura.addColorStop(1, `rgba(${haloColor}, 0)`);
@@ -4014,7 +4605,7 @@
             ctx.beginPath();
             ctx.arc(0, 0, 19, 0, Math.PI * 2);
             ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = "#d9c094";
+            ctx.strokeStyle = TH.gold;
             ctx.lineWidth = 1.4;
             ctx.stroke();
             ctx.restore();
@@ -4027,14 +4618,14 @@
           ctx.lineTo(-4, 0);
           ctx.lineTo(-9, 10);
           ctx.closePath();
-          ctx.fillStyle = "#f2ede4";
-          ctx.strokeStyle = era.accent;
+          ctx.fillStyle = TH.fg;
+          ctx.strokeStyle = TH.accents[state.activeEraIdx] || TH.gold;
           ctx.lineWidth = 1.6;
           ctx.fill();
           ctx.stroke();
 
           ctx.font = '600 9px "JetBrains Mono", monospace';
-          ctx.fillStyle = "rgba(242, 237, 228, 0.85)";
+          ctx.fillStyle = `rgba(${TH.fgRgb}, 0.85)`;
           ctx.fillText("0x01", -12, -16);
           ctx.restore();
         }
@@ -4184,27 +4775,37 @@
       requestAnimationFrame(applyLaptopScrollState);
     }
 
+    function deskProgressToY(p) {
+      return deskSection.offsetTop + (deskSection.offsetHeight - window.innerHeight) * p;
+    }
+
     function activateFedoraDesktop() {
       if (isInDesktop) return;
       isInDesktop = true;
+      // Snap to the fully-zoomed frame first so scroll-linked state can never fight the overlay
+      window.scrollTo({ top: deskProgressToY(0.97), behavior: "instant" });
       document.body.classList.add("desktop-active");
       linuxDesktop.classList.add("is-open");
       linuxDesktop.setAttribute("aria-hidden", "false");
       ensureDefaultDesktopWindows();
+      const termInput = linuxDesktop.querySelector("#terminal-input");
+      if (termInput) setTimeout(() => termInput.focus({ preventScroll: true }), 80);
     }
 
     function deactivateFedoraDesktop(scrollBackToOpenLaptop = true) {
       if (!isInDesktop) return;
       isInDesktop = false;
-      exitCooldownUntil = Date.now() + 900;
+      exitCooldownUntil = Date.now() + 700;
       linuxDesktop.classList.remove("is-open");
       linuxDesktop.setAttribute("aria-hidden", "true");
       document.body.classList.remove("desktop-active");
+      if (document.activeElement && linuxDesktop.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
 
       if (scrollBackToOpenLaptop) {
-        // Land neatly at ~58% progress (open Lenovo Legion 5 Pro showing Fedora)
-        const targetY = deskSection.offsetTop + (deskSection.offsetHeight - window.innerHeight) * 0.58;
-        window.scrollTo({ top: targetY, behavior: "smooth" });
+        // Land at ~58% progress (open Legion showing Fedora); the overlay fade hides the jump
+        window.scrollTo({ top: deskProgressToY(0.58), behavior: "instant" });
       }
     }
 
@@ -4248,20 +4849,16 @@
         scrollToDeskProgress(0.97);
       });
 
-      laptopScreen.addEventListener("click", () => {
-        if (getDeskScrollProgress() < 0.45) {
-          scrollToDeskProgress(0.97);
-        } else {
-          scrollToDeskProgress(0.97);
-          setTimeout(activateFedoraDesktop, 280);
-        }
-      });
+      const enterFromScreen = () => {
+        if (getDeskScrollProgress() < 0.45) scrollToDeskProgress(0.97);
+        else activateFedoraDesktop();
+      };
 
+      laptopScreen.addEventListener("click", enterFromScreen);
       laptopScreen.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          scrollToDeskProgress(0.97);
-          setTimeout(activateFedoraDesktop, 280);
+          enterFromScreen();
         }
       });
 
@@ -4323,6 +4920,7 @@
           pomoInterval = setInterval(() => {
             pomoSeconds = pomoSeconds > 0 ? pomoSeconds - 1 : 30 * 60;
             timerEl.textContent = formatPomo(pomoSeconds);
+            updateClocks();
           }, 1000);
         }
       });
@@ -4398,9 +4996,9 @@
         <div class="wm-titlebar">
           <div class="wm-title-group">${escapeHtml(title)}</div>
           <div class="wm-controls">
-            <button class="wm-ctrl-btn wm-ctrl-min" type="button" title="Minimize">&minus;</button>
-            <button class="wm-ctrl-btn wm-ctrl-max" type="button" title="Maximize">&#x25A1;</button>
-            <button class="wm-ctrl-btn wm-ctrl-close" type="button" title="Close">&times;</button>
+            <button class="wm-ctrl-btn wm-ctrl-min" type="button" title="Minimize" aria-label="Minimize window">&minus;</button>
+            <button class="wm-ctrl-btn wm-ctrl-max" type="button" title="Maximize" aria-label="Maximize window">&#x25A1;</button>
+            <button class="wm-ctrl-btn wm-ctrl-close" type="button" title="Close" aria-label="Close window">&times;</button>
           </div>
         </div>
         <div class="wm-body">${contentHtml}</div>
@@ -4424,6 +5022,9 @@
       });
 
       makeWindowDraggable(winEl, winEl.querySelector(".wm-titlebar"), id);
+      winEl.querySelector(".wm-titlebar").addEventListener("dblclick", (e) => {
+        if (!e.target.closest(".wm-controls")) toggleMaximizeWindow(id);
+      });
       focusWindow(id);
       syncWindowTaskbarAndDock();
       if (typeof onMount === "function") onMount(winEl);
@@ -4781,7 +5382,7 @@
             </div>
             <div class="wallpaper-options">
               <button class="wallpaper-swatch ${currentWall === "forest" ? "is-selected" : ""}" data-wall="forest" type="button">
-                <div class="swatch-preview" style="background: url('./assets/fedora-wallpaper.jpg') center/cover;"></div>
+                <div class="swatch-preview" style="background: url('./assets/fedora-wallpaper.jpg') center/cover, var(--wallpaper-fallback);"></div>
                 Forest Trail
               </button>
               <button class="wallpaper-swatch ${currentWall === "dark" ? "is-selected" : ""}" data-wall="dark" type="button">
@@ -4851,6 +5452,10 @@
           const outputEl = el.querySelector("#terminal-output");
           const inputEl = el.querySelector("#terminal-input");
           const promptLabel = el.querySelector("#term-prompt-label");
+          const TERM_COMMANDS = [
+            "help", "ls", "cd", "cat", "open", "projects", "skills", "contact", "eras", "trace", "play",
+            "neofetch", "theme", "whoami", "pwd", "date", "uname", "echo", "history", "fortune", "wallpaper", "clear", "exit",
+          ];
 
           const updatePrompt = () => {
             const pathDisplay = cwd ? `~/${cwd}` : "~";
@@ -4898,6 +5503,14 @@
                     `  trace           Jump back to Ether Trace minigame`,
                     `  neofetch        Show Fedora + Legion 5 Pro specs`,
                     `  whoami          Show user info`,
+                    `  projects        One-liners for every project`,
+                    `  skills          Everything on the stack, in one line`,
+                    `  contact         Email + GitHub`,
+                    `  play            Jump back to the signal runner`,
+                    `  wallpaper       Cycle the desktop wallpaper`,
+                    `  theme [name]    Switch site theme: volt, neon, ember, gilt`,
+                    `  history         Commands from this session`,
+                    `  fortune         A small piece of wisdom`,
                     `  clear           Clear terminal`,
                     `  exit            Close laptop view`,
                   ].join("\n")
@@ -4913,6 +5526,8 @@
                 break;
 
               case "trace":
+              case "play":
+              case "game":
                 printLine(`<span class="term-muted">Warping to Act II — The Ether Trace...</span>`);
                 setTimeout(() => {
                   deactivateFedoraDesktop(false);
@@ -4991,11 +5606,123 @@
                 printLine(`${escapeHtml(p.username)} — ${escapeHtml(p.name)}`);
                 break;
 
-              case "neofetch":
+              case "neofetch": {
+                const logo = [
+                  "        ,'''''.   ",
+                  "       |   ,.  |  ",
+                  "       |  |  '_'  ",
+                  "  ,....|  |..     ",
+                  ".'  ,_;|   ..'    ",
+                  "|  |   |  |       ",
+                  "|  ',_,'  |       ",
+                  " '.     ,'        ",
+                  "   '''''          ",
+                ];
+                const mins = Math.max(1, Math.round(performance.now() / 60000));
+                const info = [
+                  `<span class="term-accent">${escapeHtml(p.username)}@${escapeHtml(p.hostname)}</span>`,
+                  escapeHtml("-".repeat(p.username.length + p.hostname.length + 1)),
+                  "OS: Fedora Linux 41 (Workstation)",
+                  `Host: Lenovo Legion 5 Pro 16"`,
+                  "Kernel: 6.11.4-301.fc41.x86_64",
+                  "DE: GNOME 47 (Wayland)",
+                  "Shell: bash 5.2",
+                  `Projects: ${PORTFOLIO_CONFIG.projects.length} directories`,
+                  `Uptime: ${mins} min${mins > 1 ? "s" : ""}`,
+                ].map((line) => (line.startsWith("<span") ? line : escapeHtml(line)));
                 printLine(
-                  `<span class="term-accent">${escapeHtml(p.username)}@${escapeHtml(p.hostname)}</span>\nOS: Fedora Linux 41 (Workstation Edition)\nHost: Lenovo Legion 5 Pro 16"\nDE: GNOME 47 (Wayland)\nShell: bash 5.2\nProjects: ${PORTFOLIO_CONFIG.projects.length} directories`
+                  logo
+                    .map((l, i) => `<span class="term-accent">${escapeHtml(l)}</span>${info[i] || ""}`)
+                    .join("\n")
                 );
                 break;
+              }
+
+              case "projects":
+                printLine(
+                  PORTFOLIO_CONFIG.projects
+                    .map((proj) => `<span class="term-dir">${escapeHtml(proj.folderName)}/</span>  <span class="term-muted">${escapeHtml(proj.oneLiner)}</span>`)
+                    .join("\n")
+                );
+                break;
+
+              case "skills": {
+                const tags = new Set();
+                PORTFOLIO_CONFIG.projects.forEach((proj) => proj.techStack.forEach((t) => tags.add(t)));
+                PORTFOLIO_CONFIG.personal.timelineEras.forEach((era) => era.tags.forEach((t) => tags.add(t)));
+                printLine(Array.from(tags).map((t) => `<span class="term-accent">${escapeHtml(t)}</span>`).join(" · "));
+                break;
+              }
+
+              case "contact":
+              case "email":
+                printLine(
+                  `email   <a class="term-accent" href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>\n` +
+                  `github  <a class="term-accent" href="${escapeHtml(p.githubProfile)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.githubProfile)}</a>`
+                );
+                break;
+
+              case "date":
+                printLine(escapeHtml(new Date().toString()));
+                break;
+
+              case "uname":
+                printLine(arg === "-a" ? "Linux legion 6.11.4-301.fc41.x86_64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux" : "Linux");
+                break;
+
+              case "echo":
+                printLine(escapeHtml(cmdLine.slice(4).trim()));
+                break;
+
+              case "history":
+                printLine(
+                  history.slice().reverse().map((h, i) => `${String(i + 1).padStart(4)}  ${escapeHtml(h)}`).join("\n")
+                );
+                break;
+
+              case "sudo":
+                printLine(`${escapeHtml(p.username)} is not in the sudoers file. This incident will be reported.`);
+                break;
+
+              case "rm":
+                printLine(
+                  /\s-\w*r/.test(cmdLine)
+                    ? `rm: it is dangerous to operate recursively on '/'\n<span class="term-muted">(a lesson learned the hard way with /boot.)</span>`
+                    : `rm: cannot remove '${escapeHtml(arg)}': read-only portfolio`
+                );
+                break;
+
+              case "fortune": {
+                const lines = [
+                  "One missing non-blocking assignment ruins everything.",
+                  "It's not a bug. It's undefined behavior with confidence.",
+                  "There are two hard problems: naming, cache invalidation, and off-by-one errors.",
+                  "The waveform never lies. The testbench sometimes does.",
+                  "Back up /boot before you get clever.",
+                ];
+                printLine(escapeHtml(lines[Math.floor(Math.random() * lines.length)]));
+                break;
+              }
+
+              case "theme": {
+                if (arg && setTheme(arg.toLowerCase())) {
+                  printLine(`theme &rarr; <span class="term-accent">${escapeHtml(arg.toLowerCase())}</span>`);
+                } else {
+                  const cur = document.documentElement.dataset.theme;
+                  printLine(`usage: theme &lt;name&gt;\nthemes: ${THEMES.map((t) => (t === cur ? `<span class="term-accent">${t}*</span>` : t)).join("  ")}`);
+                }
+                break;
+              }
+
+              case "wallpaper": {
+                const order = ["", "dark", "nord"];
+                const current = linuxDesktop.dataset.wallpaper || "";
+                const next = order[(order.indexOf(current) + 1) % order.length];
+                if (next) linuxDesktop.dataset.wallpaper = next;
+                else delete linuxDesktop.dataset.wallpaper;
+                printLine(`wallpaper &rarr; <span class="term-accent">${next || "forest"}</span>`);
+                break;
+              }
 
               case "clear":
                 outputEl.innerHTML = "";
@@ -5013,6 +5740,11 @@
 
           termBody.addEventListener("click", () => inputEl.focus());
           inputEl.addEventListener("keydown", (e) => {
+            if (e.ctrlKey && (e.key === "l" || e.key === "L")) {
+              e.preventDefault();
+              outputEl.innerHTML = "";
+              return;
+            }
             if (e.key === "Enter") {
               const val = inputEl.value;
               inputEl.value = "";
@@ -5035,7 +5767,10 @@
             } else if (e.key === "Tab") {
               e.preventDefault();
               const parts = inputEl.value.split(/\s+/);
-              if (parts.length === 2 && parts[1]) {
+              if (parts.length === 1 && parts[0]) {
+                const hit = TERM_COMMANDS.find((name) => name.startsWith(parts[0].toLowerCase()));
+                if (hit) inputEl.value = `${hit} `;
+              } else if (parts.length === 2 && parts[1]) {
                 const match = PORTFOLIO_CONFIG.projects.find((proj) =>
                   proj.folderName.toLowerCase().startsWith(parts[1].toLowerCase())
                 );
@@ -5083,12 +5818,85 @@
     }
 
     /* ==========================================================================
+       11B. PAGE CHROME — scroll progress, act nav, reveal-on-scroll
+       ========================================================================== */
+    function initPageChrome() {
+      const root = document.documentElement;
+      const sections = ["page-about", "page-timeline", "page-desk"].map((id) => document.getElementById(id));
+      const navBtns = Array.from(document.querySelectorAll(".act-nav .act-btn"));
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.target).scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        root.style.setProperty("--scroll-p", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+
+        const mid = window.innerHeight * 0.5;
+        let active = 0;
+        sections.forEach((sec, i) => {
+          if (sec.getBoundingClientRect().top <= mid) active = i;
+        });
+        navBtns.forEach((btn, i) => {
+          btn.classList.toggle("is-active", i === active);
+          if (i === active) btn.setAttribute("aria-current", "true");
+          else btn.removeAttribute("aria-current");
+        });
+      };
+
+      const schedule = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      };
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      update();
+    }
+
+    function initReveal() {
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const targets = document.querySelectorAll(".timeline-header, .trace-stage, .chronicle-card, .timeline-footer-cue");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      );
+
+      targets.forEach((el, i) => {
+        el.classList.add("reveal");
+        if (el.classList.contains("chronicle-card")) {
+          el.style.setProperty("--d", `${(i % 5) * 70}ms`);
+        }
+        io.observe(el);
+      });
+    }
+
+    /* ==========================================================================
        12. BOOT
        ========================================================================== */
+    readTheme();
+    initThemeSwitcher();
+    initCursor();
     renderAboutPage();
     initPortraitDrop();
     initEtherBackdrop();
     initTimelineEngine();
+    initReveal();
+    initPageChrome();
     buildLegionKeyboard();
     renderDesktopFolders();
     initDockAndTopbar();
