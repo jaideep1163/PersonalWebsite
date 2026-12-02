@@ -2794,54 +2794,9 @@
     .hero-topline,.hero-bottomline { position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; color:#8A8A94; font:500 10px var(--font-mono); letter-spacing:.14em; }
     .hero-topline { animation:foldfolioIn .65s cubic-bezier(.16,1,.3,1) both; }
     .hero-stage { position:relative; z-index:2; flex:1; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); align-items:center; gap:clamp(2rem,5vw,5.2rem); width:min(1380px,100%); margin:auto; padding:clamp(1.5rem,3vh,2.5rem) 0; }
-    .hero-rig-col { display:flex; justify-content:center; align-items:center; perspective:1150px; animation:foldfolioIn .78s cubic-bezier(.16,1,.3,1) .08s both; }
-    .hardware-rig { position:relative; width:min(100%,560px); aspect-ratio:560/440; transform-style:preserve-3d; transition:transform .18s ease-out; will-change:transform; }
-    /* CRT Industrial Matte-Black Monitor */
-    .crt-monitor { position:absolute; right:2%; top:2%; width:75%; height:76%; transform:translateZ(0); }
-    .crt-bezel { position:relative; width:100%; height:88%; padding:14px 16px 12px; border-radius:10px; background:linear-gradient(160deg,#18181e 0%,#141418 55%,#0f0f13 100%); border:1px solid #1E1E24; box-shadow:inset 0 1px 0 rgba(244,244,246,.07), inset 0 -2px 6px rgba(0,0,0,.75), 0 28px 60px rgba(0,0,0,.78); display:flex; flex-direction:column; gap:8px; }
-    .crt-bezel-top,.crt-bezel-bottom { display:flex; justify-content:space-between; align-items:center; font:500 9px var(--font-mono); letter-spacing:.13em; color:#8A8A94; padding:0 2px; }
-    .crt-model-tag { color:#D4A359; }
-    .crt-led-wrap { display:inline-flex; align-items:center; gap:5px; color:#8A8A94; font-size:8px; }
-    .crt-pwr-led { width:6px; height:6px; border-radius:50%; background:#FF7A00; box-shadow:0 0 8px #FF7A00; animation:rpiLedPulse 2.4s ease-in-out infinite; }
-    .crt-screw { width:7px; height:7px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#363640,#18181e); border:1px solid #262630; box-shadow:inset 0 1px 1px rgba(0,0,0,.8); }
-    .crt-screen-recess { position:relative; flex:1; border-radius:6px; background:#070709; border:1px solid #1E1E24; overflow:hidden; box-shadow:inset 0 0 26px rgba(0,0,0,.95), inset 0 0 28px rgba(255,122,0,.09); }
-    .ascii-portrait-canvas { width:100%; height:100%; display:block; }
-    .crt-scanlines { position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,.32) 2px, rgba(0,0,0,.32) 3px); mix-blend-mode:multiply; opacity:.75; }
-    .crt-vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 58%, rgba(4,4,6,.76) 100%); box-shadow:inset 0 0 18px rgba(255,122,0,.08); }
-    .crt-bezel-bottom { padding-top:2px; }
-    .crt-badge { font-size:8px; color:#8A8A94; }
-    .crt-vents { display:flex; gap:3px; }
-    .crt-vents span { width:2px; height:7px; border-radius:1px; background:#0b0b0e; border-right:1px solid #23232b; }
-    .crt-stand { position:relative; width:46%; height:12%; margin:0 auto; }
-    .crt-stand-neck { width:34%; height:62%; margin:0 auto; background:linear-gradient(90deg,#111115,#1d1d24,#101014); border-left:1px solid #1E1E24; border-right:1px solid #1E1E24; }
-    .crt-stand-foot { width:100%; height:38%; border-radius:4px; background:linear-gradient(180deg,#1c1c22,#121216); border:1px solid #1E1E24; box-shadow:0 8px 20px rgba(0,0,0,.7); }
-    /* Interconnect Cable */
-    .rig-interconnect { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; filter:drop-shadow(0 8px 10px rgba(0,0,0,.7)); transform:translateZ(10px); }
-    /* Raspberry Pi Board */
-    .rpi-board { position:absolute; left:1%; bottom:6%; width:42%; aspect-ratio:220/146; z-index:3; transform:translateZ(26px); }
-    .rpi-pcb { position:relative; width:100%; height:100%; border-radius:8px; background:linear-gradient(145deg,#171a1e 0%,#111317 55%,#0c0e11 100%); border:1px solid #252830; box-shadow:inset 0 1px 0 rgba(212,163,89,.16), inset 0 0 22px rgba(0,0,0,.65), 0 22px 44px rgba(0,0,0,.85); overflow:visible; }
-    .rpi-gpio { position:absolute; left:10%; top:7%; width:62%; height:13%; display:grid; grid-template-columns:repeat(20,1fr); grid-template-rows:repeat(2,1fr); gap:2px; padding:2.5px 4px; background:#090a0d; border:1px solid #1E1E24; border-radius:2px; }
-    .rpi-gpio i { display:block; width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 35% 35%,#f7dc9b,#D4A359 60%,#6e4d1c); box-shadow:0 0 2px rgba(212,163,89,.45); }
-    .rpi-silkscreen { position:absolute; left:10%; bottom:18%; font:600 7.5px var(--font-mono); letter-spacing:.12em; color:#8A8A94; opacity:.85; }
-    .rpi-hole { position:absolute; width:9px; height:9px; border-radius:50%; background:#070709; border:2px solid #D4A359; box-shadow:0 0 0 1px rgba(0,0,0,.7); }
-    .rpi-hole.tl { left:5px; top:5px; } .rpi-hole.tr { right:14%; top:5px; } .rpi-hole.bl { left:5px; bottom:5px; } .rpi-hole.br { right:14%; bottom:5px; }
-    .rpi-soc { position:absolute; left:32%; top:36%; width:23%; aspect-ratio:1; border-radius:4px; background:linear-gradient(135deg,#1d1f26,#0e1014); border:1px solid #2c2f3a; box-shadow:0 4px 10px rgba(0,0,0,.75); display:flex; flex-direction:column; justify-content:space-between; padding:3px; }
-    .rpi-soc-fins { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; height:52%; }
-    .rpi-soc-fins span { background:linear-gradient(180deg,#e4bc75,#D4A359 55%,#7c5722); border-radius:1px; }
-    .rpi-soc-mark { font:600 6px var(--font-mono); letter-spacing:.06em; color:#D4A359; text-align:center; }
-    .rpi-ram { position:absolute; left:14%; top:42%; width:13%; height:24%; border-radius:2px; background:#090b0e; border:1px solid #22262e; }
-    .rpi-pmic { position:absolute; left:18%; top:71%; width:10%; height:14%; border-radius:2px; background:#0d0f13; border:1px solid #252832; }
-    .rpi-traces { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-    .rpi-leds { position:absolute; left:10%; bottom:8%; display:flex; align-items:center; gap:4px; }
-    .rpi-led-act { width:6px; height:6px; border-radius:50%; background:#FF7A00; box-shadow:0 0 10px #FF7A00, 0 0 18px rgba(255,122,0,.7); animation:rpiLedPulse 1.5s ease-in-out infinite; }
-    .rpi-led-label { font:600 6.5px var(--font-mono); color:#FF7A00; letter-spacing:.1em; }
-    .rpi-edge-ports { position:absolute; left:34%; bottom:-4px; display:flex; gap:10px; }
-    .rpi-port-pwr,.rpi-port-hdmi { display:block; height:7px; border-radius:1.5px; background:linear-gradient(180deg,#7a7e8a,#343740); border:1px solid #1E1E24; }
-    .rpi-port-pwr { width:16px; }
-    .rpi-port-hdmi { width:14px; border-color:#D4A359; }
-    .rpi-io-stack { position:absolute; right:-7px; top:11%; bottom:11%; width:18%; display:flex; flex-direction:column; justify-content:space-between; gap:6px; }
-    .rpi-metal-port { flex:1; border-radius:2px 3px 3px 2px; background:linear-gradient(90deg,#393d46 0%,#7b808f 28%,#4c505b 68%,#262930 100%); border:1px solid #1E1E24; box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 4px 6px 12px rgba(0,0,0,.7); display:flex; align-items:center; justify-content:center; }
-    .rpi-metal-port span { font:600 6px var(--font-mono); letter-spacing:.08em; color:#0b0b0d; opacity:.72; }
+    .hero-rig-col { display:flex; justify-content:center; align-items:center; animation:foldfolioIn .78s cubic-bezier(.16,1,.3,1) .08s both; }
+    .rig-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; display:block; pointer-events:none; }
+    .hardware-rig { position:relative; width:min(100%,600px); aspect-ratio:560/440; pointer-events:none; }
     /* Right Column Editorial Copy */
     .hero-copy { position:relative; z-index:2; max-width:560px; }
     .hero-status-tag { display:inline-flex; align-items:center; gap:.6rem; padding:.42rem .78rem; border:1px solid #1E1E24; border-radius:999px; background:#111115; color:#D4A359; font:500 10.5px var(--font-mono); letter-spacing:.16em; animation:foldfolioIn .65s cubic-bezier(.16,1,.3,1) .14s both; }
@@ -2873,9 +2828,9 @@
     .pen-progress-label { color:#8A8A94; }
     .pen-progress-count { color:#D4A359; }
     @media(max-width:960px){.hero-stage{grid-template-columns:1fr;gap:1.6rem;align-content:center}.hardware-rig{width:min(92vw,420px)}.hero-copy{max-width:100%}.editorial-hero h1{font-size:clamp(2.8rem,11vw,4.3rem);margin:1rem 0 .85rem}}
-    @media(max-width:700px){.hero-bottomline{font-size:8.5px;gap:.75rem}.hero-coords{display:none}.crt-bezel{padding:10px 10px 8px}.pen-heading{left:5vw;top:5%}.pen-heading h2{font-size:2.2rem}.pen-stage{padding:4vh 5vw}.active-milestone{left:47%;right:5%;top:55%;}.active-milestone h3{font-size:1.45rem}.active-milestone p{font-size:.78rem;line-height:1.55}.active-milestone small{font-size:8px}.pen-progress{left:5vw;right:5vw;bottom:1.2rem}.pen-progress-label{display:none}.pen-progress{justify-content:flex-end}}
+    @media(max-width:700px){.hero-bottomline{font-size:8.5px;gap:.75rem}.hero-coords{display:none}.pen-heading{left:5vw;top:5%}.pen-heading h2{font-size:2.2rem}.pen-stage{padding:4vh 5vw}.active-milestone{left:47%;right:5%;top:55%;}.active-milestone h3{font-size:1.45rem}.active-milestone p{font-size:.78rem;line-height:1.55}.active-milestone small{font-size:8px}.pen-progress{left:5vw;right:5vw;bottom:1.2rem}.pen-progress-label{display:none}.pen-progress{justify-content:flex-end}}
     .site-footer{position:relative;z-index:3;display:flex;justify-content:space-between;padding:1.5rem 6vw;border-top:1px solid #1E1E24;background:#0B0B0D;color:#8A8A94;font:10px var(--font-mono);letter-spacing:.12em}.site-footer nav{display:flex;gap:2rem}.site-footer a{color:#F4F4F6}.site-footer a:hover{color:#D4A359}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.active-milestone{transition:none}.hero-topline,.hero-rig-col,.hero-status-tag,.editorial-hero h1,.editorial-subhead,.hero-bottomline,.crt-pwr-led,.rpi-led-act,.status-dot{animation:none!important;opacity:1!important;transform:none!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.active-milestone{transition:none}.hero-topline,.hero-rig-col,.hero-status-tag,.editorial-hero h1,.editorial-subhead,.hero-bottomline,.status-dot{animation:none!important;opacity:1!important;transform:none!important}}
   </style>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
@@ -2905,6 +2860,7 @@
        ACT I: FOLDFOLIO EMBEDDED INTRODUCTION (RASPBERRY PI + ASCII CRT + EDITORIAL COPY)
        ======================================================================== -->
   <main id="page-about" class="landing editorial-hero">
+    <canvas id="rig-canvas" class="rig-canvas" aria-hidden="true"></canvas>
     <div class="hero-topline">
       <span>JAIDEEP MUDIGOLAM</span>
       <span>MATTE OBSIDIAN STUDIO // 01</span>
@@ -2912,90 +2868,7 @@
 
     <div class="hero-stage">
       <div class="hero-rig-col" id="hero-rig-col">
-        <div class="hardware-rig" id="hardware-rig" aria-label="Embedded hardware rig: Raspberry Pi connected to an industrial CRT display showing an ASCII portrait">
-          <div class="crt-monitor">
-            <div class="crt-bezel">
-              <div class="crt-bezel-top">
-                <span class="crt-screw" aria-hidden="true"></span>
-                <span class="crt-model-tag">PVM-01 // ASCII_FB0</span>
-                <span class="crt-led-wrap"><i class="crt-pwr-led" aria-hidden="true"></i>SYNC</span>
-                <span class="crt-screw" aria-hidden="true"></span>
-              </div>
-              <div class="crt-screen-recess">
-                <canvas id="ascii-portrait-canvas" class="ascii-portrait-canvas" width="540" height="400" role="img" aria-label="ASCII art portrait of Jaideep Mudigolam rendered in amber and off-white phosphor"></canvas>
-                <div class="crt-scanlines" aria-hidden="true"></div>
-                <div class="crt-vignette" aria-hidden="true"></div>
-              </div>
-              <div class="crt-bezel-bottom">
-                <div class="crt-vents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="crt-badge">JAIDEEP.RAW · 64&times;42</span>
-                <div class="crt-vents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              </div>
-            </div>
-            <div class="crt-stand" aria-hidden="true">
-              <div class="crt-stand-neck"></div>
-              <div class="crt-stand-foot"></div>
-            </div>
-          </div>
-
-          <svg class="rig-interconnect" viewBox="0 0 560 440" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="cableSheath" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1E1E24" />
-                <stop offset="50%" stop-color="#2c2c35" />
-                <stop offset="100%" stop-color="#16161b" />
-              </linearGradient>
-              <linearGradient id="plugGold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f2cd87" />
-                <stop offset="50%" stop-color="#D4A359" />
-                <stop offset="100%" stop-color="#7c5722" />
-              </linearGradient>
-            </defs>
-            <path d="M 188 354 C 262 354, 276 404, 348 396 C 414 388, 434 342, 428 296" stroke="#050507" stroke-width="11" stroke-linecap="round" opacity="0.7" />
-            <path d="M 188 354 C 262 354, 276 404, 348 396 C 414 388, 434 342, 428 296" stroke="url(#cableSheath)" stroke-width="7" stroke-linecap="round" />
-            <path d="M 188 354 C 262 354, 276 404, 348 396 C 414 388, 434 342, 428 296" stroke="#D4A359" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.55" />
-            <rect x="172" y="346" width="18" height="16" rx="2" fill="#1E1E24" stroke="#343440" />
-            <rect x="166" y="349" width="7" height="10" rx="1" fill="url(#plugGold)" />
-            <rect x="420" y="282" width="16" height="18" rx="2" fill="#1E1E24" stroke="#343440" />
-            <rect x="423" y="276" width="10" height="7" rx="1" fill="url(#plugGold)" />
-          </svg>
-
-          <div class="rpi-board" id="rpi-board">
-            <div class="rpi-pcb">
-              <div class="rpi-gpio" id="rpi-gpio" aria-hidden="true"></div>
-              <span class="rpi-silkscreen">RPi-SBC // REV 4B</span>
-              <span class="rpi-hole tl" aria-hidden="true"></span>
-              <span class="rpi-hole tr" aria-hidden="true"></span>
-              <span class="rpi-hole bl" aria-hidden="true"></span>
-              <span class="rpi-hole br" aria-hidden="true"></span>
-              <div class="rpi-soc" aria-hidden="true">
-                <div class="rpi-soc-fins"><span></span><span></span><span></span><span></span></div>
-                <span class="rpi-soc-mark">BCM2711</span>
-              </div>
-              <div class="rpi-ram" aria-hidden="true"></div>
-              <div class="rpi-pmic" aria-hidden="true"></div>
-              <svg class="rpi-traces" viewBox="0 0 220 146" fill="none" aria-hidden="true">
-                <path d="M98 70 L132 70 L146 56 L176 56" stroke="#D4A359" stroke-width="1" opacity="0.34" />
-                <path d="M98 76 L136 76 L152 92 L176 92" stroke="#D4A359" stroke-width="1" opacity="0.28" />
-                <path d="M74 70 L46 70 L32 54" stroke="#FF7A00" stroke-width="1" opacity="0.38" />
-                <path d="M74 82 L44 82 L30 104" stroke="#D4A359" stroke-width="1" opacity="0.26" />
-              </svg>
-              <div class="rpi-leds">
-                <span class="rpi-led-act" aria-hidden="true"></span>
-                <span class="rpi-led-label">ACT</span>
-              </div>
-              <div class="rpi-edge-ports" aria-hidden="true">
-                <span class="rpi-port-pwr" title="USB-C PWR"></span>
-                <span class="rpi-port-hdmi" title="micro-HDMI"></span>
-              </div>
-              <div class="rpi-io-stack" aria-hidden="true">
-                <div class="rpi-metal-port"><span>RJ45</span></div>
-                <div class="rpi-metal-port"><span>USB3</span></div>
-                <div class="rpi-metal-port"><span>USB2</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="hardware-rig" id="hardware-rig" role="img" aria-label="True 3D Raspberry Pi 4 Model B connected via braided spline cable to a matte-black industrial CRT monitor displaying an amber phosphor portrait"></div>
       </div>
 
       <div class="hero-copy">
@@ -3692,6 +3565,1935 @@
       }, { passive: true });
       draw();
     }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+
+    function initHardwareRig3D() {
+      const canvas = document.getElementById("rig-canvas");
+      const hero = document.getElementById("page-about");
+      const anchor = document.getElementById("hardware-rig");
+      if (!canvas || !hero || !anchor) return;
+
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: false,
+        antialias: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0b0d);
+      scene.fog = new THREE.FogExp2(0x0b0b0d, 0.0145);
+
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 115);
+      const camBase = new THREE.Vector3(-2.6, 11.0, 24.4);
+      const camTarget = new THREE.Vector3(0.4, 4.2, 0.2);
+      camera.position.copy(camBase);
+      camera.lookAt(camTarget);
+
+      // ------------------------------------------------------------------
+      // 1. PROCEDURAL STUDIO ENVIRONMENT & SURFACE MICRO-MAPS
+      // ------------------------------------------------------------------
+      function createStudioEnv() {
+        const c = document.createElement("canvas");
+        c.width = 512;
+        c.height = 256;
+        const g = c.getContext("2d");
+        const grad = g.createLinearGradient(0, 0, 0, 256);
+        grad.addColorStop(0.0, "#15171d");
+        grad.addColorStop(0.35, "#0d0f13");
+        grad.addColorStop(0.65, "#07080a");
+        grad.addColorStop(1.0, "#130d08");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 512, 256);
+
+        // Overhead studio softbox strip (clean diagonal highlight for CRT glass & metal housings)
+        g.save();
+        g.translate(150, 52);
+        g.rotate(-0.24);
+        const sb1 = g.createLinearGradient(0, -24, 0, 24);
+        sb1.addColorStop(0, "rgba(255,255,255,0)");
+        sb1.addColorStop(0.25, "rgba(225,234,250,0.65)");
+        sb1.addColorStop(0.75, "rgba(225,234,250,0.45)");
+        sb1.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = sb1;
+        g.fillRect(-110, -22, 220, 44);
+        g.restore();
+
+        // Warm amber rim softbox
+        const sb2 = g.createRadialGradient(410, 96, 4, 410, 96, 82);
+        sb2.addColorStop(0, "rgba(255, 148, 48, 0.85)");
+        sb2.addColorStop(0.5, "rgba(255, 122, 0, 0.28)");
+        sb2.addColorStop(1, "rgba(255, 122, 0, 0)");
+        g.fillStyle = sb2;
+        g.fillRect(320, 10, 180, 180);
+
+        // Cool crisp back-rim strip
+        g.fillStyle = "rgba(180, 206, 255, 0.42)";
+        g.fillRect(38, 18, 18, 110);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envTex = pmrem.fromEquirectangular(tex).texture;
+        tex.dispose();
+        pmrem.dispose();
+        return envTex;
+      }
+      scene.environment = createStudioEnv();
+
+      function makeBumpTexture(size, drawFn, repeatX = 1, repeatY = 1) {
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const g = c.getContext("2d");
+        drawFn(g, size);
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(repeatX, repeatY);
+        t.anisotropy = 4;
+        return t;
+      }
+
+      // Deterministic PRNG for reproducible surface micro-textures
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const absGrainTex = makeBumpTexture(256, (g, s) => {
+        const rand = mulberry32(101);
+        const img = g.createImageData(s, s);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = 112 + Math.floor((rand() - 0.5) * 44);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        g.putImageData(img, 0, 0);
+        // Subtle mold-flow scuffs & micro imperfections
+        for (let k = 0; k < 28; k++) {
+          g.strokeStyle = rand() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.09)";
+          g.lineWidth = 0.7 + rand() * 1.4;
+          g.beginPath();
+          const x = rand() * s;
+          const y = rand() * s;
+          g.moveTo(x, y);
+          g.lineTo(x + (rand() - 0.5) * 44, y + (rand() - 0.5) * 16);
+          g.stroke();
+        }
+      }, 4, 4);
+
+      const pcbWeaveTex = makeBumpTexture(128, (g, s) => {
+        g.fillStyle = "#808080";
+        g.fillRect(0, 0, s, s);
+        const step = 8;
+        for (let y = 0; y < s; y += step) {
+          for (let x = 0; x < s; x += step) {
+            const alt = ((x / step) + (y / step)) % 2 === 0;
+            g.fillStyle = alt ? "#969696" : "#6c6c6c";
+            g.fillRect(x, y + 1, step - 1, step - 3);
+            g.fillStyle = alt ? "#6c6c6c" : "#969696";
+            g.fillRect(x + 1, y, step - 3, step - 1);
+          }
+        }
+      }, 10, 7);
+
+      const brushedMetalTex = makeBumpTexture(128, (g, s) => {
+        const rand = mulberry32(202);
+        g.fillStyle = "#808080";
+        g.fillRect(0, 0, s, s);
+        for (let y = 0; y < s; y++) {
+          const v = 104 + Math.floor(rand() * 48);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(0, y, s, 1);
+        }
+      }, 2, 2);
+
+      const braidBumpTex = makeBumpTexture(128, (g, s) => {
+        g.fillStyle = "#3a3a3a";
+        g.fillRect(0, 0, s, s);
+        const n = 8;
+        const step = s / n;
+        for (let i = -n; i < n * 2; i++) {
+          const grad1 = g.createLinearGradient(i * step, 0, (i + 1) * step, step);
+          grad1.addColorStop(0, "#242424");
+          grad1.addColorStop(0.5, "#dcdcdc");
+          grad1.addColorStop(1, "#242424");
+          g.strokeStyle = grad1;
+          g.lineWidth = step * 0.44;
+          g.beginPath();
+          g.moveTo(i * step, 0);
+          g.lineTo((i + n) * step, s);
+          g.stroke();
+
+          g.strokeStyle = grad1;
+          g.beginPath();
+          g.moveTo((i + n) * step, 0);
+          g.lineTo(i * step, s);
+          g.stroke();
+        }
+      }, 74, 5);
+
+      const deskGrainTex = makeBumpTexture(256, (g, s) => {
+        const rand = mulberry32(303);
+        const img = g.createImageData(s, s);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = 120 + Math.floor((rand() - 0.5) * 26);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        g.putImageData(img, 0, 0);
+      }, 18, 18);
+
+      // ------------------------------------------------------------------
+      // 2. TRUE 3D GEOMETRY HELPERS (FILLETS, HOLLOW PORTS, VECTOR SILKSCREEN)
+      // ------------------------------------------------------------------
+      function createFilletedBoxGeometry(w, h, d, r, segs = 4) {
+        const radius = Math.min(r, w * 0.48, h * 0.48, d * 0.48);
+        const axisCoords = (len) => {
+          const half = len * 0.5;
+          const inner = half - radius;
+          const coords = [];
+          for (let i = 0; i <= segs; i++) coords.push(-half + (radius * i) / segs);
+          for (let i = 1; i < segs; i++) coords.push(-inner + (inner * 2 * i) / segs);
+          for (let i = 0; i <= segs; i++) coords.push(inner + (radius * i) / segs);
+          return coords;
+        };
+        const xs = axisCoords(w);
+        const ys = axisCoords(h);
+        const zs = axisCoords(d);
+        const nx = xs.length - 1;
+        const ny = ys.length - 1;
+        const nz = zs.length - 1;
+        const ix = w * 0.5 - radius;
+        const iy = h * 0.5 - radius;
+        const iz = d * 0.5 - radius;
+
+        const pos = [];
+        const norm = [];
+        const uvs = [];
+        const idx = [];
+        const p = new THREE.Vector3();
+        const c = new THREE.Vector3();
+        const n = new THREE.Vector3();
+
+        const pushFace = (uArr, vArr, fixedVal, mapFn, uvFn) => {
+          const base = pos.length / 3;
+          const nu = uArr.length;
+          const nv = vArr.length;
+          for (let j = 0; j < nv; j++) {
+            for (let i = 0; i < nu; i++) {
+              mapFn(uArr[i], vArr[j], fixedVal, p);
+              c.set(
+                THREE.MathUtils.clamp(p.x, -ix, ix),
+                THREE.MathUtils.clamp(p.y, -iy, iy),
+                THREE.MathUtils.clamp(p.z, -iz, iz)
+              );
+              n.subVectors(p, c);
+              if (n.lengthSq() > 1e-10) n.normalize();
+              else n.set(0, 1, 0);
+              p.copy(c).addScaledVector(n, radius);
+              pos.push(p.x, p.y, p.z);
+              norm.push(n.x, n.y, n.z);
+              const [u, v] = uvFn(p);
+              uvs.push(u, v);
+            }
+          }
+          for (let j = 0; j < nv - 1; j++) {
+            for (let i = 0; i < nu - 1; i++) {
+              const a = base + j * nu + i;
+              const b = a + 1;
+              const d0 = a + nu;
+              const e = d0 + 1;
+              idx.push(a, b, e, a, e, d0);
+            }
+          }
+        };
+
+        // +Z, -Z, +X, -X, +Y, -Y faces (right-handed CCW winding)
+        pushFace(xs, ys, d * 0.5, (u, v, f, o) => o.set(u, v, f), (q) => [q.x / w + 0.5, q.y / h + 0.5]);
+        pushFace([...xs].reverse(), ys, -d * 0.5, (u, v, f, o) => o.set(u, v, f), (q) => [-q.x / w + 0.5, q.y / h + 0.5]);
+        pushFace([...zs].reverse(), ys, w * 0.5, (u, v, f, o) => o.set(f, v, u), (q) => [-q.z / d + 0.5, q.y / h + 0.5]);
+        pushFace(zs, ys, -w * 0.5, (u, v, f, o) => o.set(f, v, u), (q) => [q.z / d + 0.5, q.y / h + 0.5]);
+        pushFace(xs, [...zs].reverse(), h * 0.5, (u, v, f, o) => o.set(u, f, v), (q) => [q.x / w + 0.5, q.z / d + 0.5]);
+        pushFace(xs, zs, -h * 0.5, (u, v, f, o) => o.set(u, f, v), (q) => [q.x / w + 0.5, -q.z / d + 0.5]);
+
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        geom.setAttribute("normal", new THREE.Float32BufferAttribute(norm, 3));
+        geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+        geom.setIndex(idx);
+        return geom;
+      }
+
+      function createRoundedRectShape(w, h, r) {
+        const hw = w * 0.5;
+        const hh = h * 0.5;
+        const rad = Math.min(r, hw, hh);
+        const s = new THREE.Shape();
+        s.moveTo(-hw + rad, -hh);
+        s.lineTo(hw - rad, -hh);
+        s.quadraticCurveTo(hw, -hh, hw, -hh + rad);
+        s.lineTo(hw, hh - rad);
+        s.quadraticCurveTo(hw, hh, hw - rad, hh);
+        s.lineTo(-hw + rad, hh);
+        s.quadraticCurveTo(-hw, hh, -hw, hh - rad);
+        s.lineTo(-hw, -hh + rad);
+        s.quadraticCurveTo(-hw, -hh, -hw + rad, -hh);
+        return s;
+      }
+
+      function createRectPath(cx, cy, w, h, r = 0.02) {
+        const hw = w * 0.5;
+        const hh = h * 0.5;
+        const rad = Math.min(r, hw * 0.45, hh * 0.45);
+        const p = new THREE.Path();
+        p.moveTo(cx - hw + rad, cy - hh);
+        p.lineTo(cx + hw - rad, cy - hh);
+        if (rad > 0) p.quadraticCurveTo(cx + hw, cy - hh, cx + hw, cy - hh + rad);
+        p.lineTo(cx + hw, cy + hh - rad);
+        if (rad > 0) p.quadraticCurveTo(cx + hw, cy + hh, cx + hw - rad, cy + hh);
+        p.lineTo(cx - hw + rad, cy + hh);
+        if (rad > 0) p.quadraticCurveTo(cx - hw, cy + hh, cx - hw, cy + hh - rad);
+        p.lineTo(cx - hw, cy - hh + rad);
+        if (rad > 0) p.quadraticCurveTo(cx - hw, cy - hh, cx - hw + rad, cy - hh);
+        return p;
+      }
+
+      // Geometric stroke vector font for crisp 3D silkscreen inlay (zero bitmap textures)
+      const GLYPHS = {
+        A: [[[0,0],[0.5,1],[1,0]], [[0.18,0.34],[0.82,0.34]]],
+        B: [[[0,0],[0,1],[0.72,1],[0.9,0.86],[0.9,0.62],[0.72,0.52],[0,0.52]], [[0.72,0.52],[0.94,0.38],[0.94,0.14],[0.74,0],[0,0]]],
+        C: [[[0.92,0.82],[0.72,1],[0.26,1],[0.06,0.78],[0.06,0.22],[0.26,0],[0.72,0],[0.92,0.18]]],
+        D: [[[0,0],[0,1],[0.64,1],[0.92,0.76],[0.92,0.24],[0.64,0],[0,0]]],
+        E: [[[0.88,1],[0,1],[0,0],[0.88,0]], [[0,0.52],[0.7,0.52]]],
+        F: [[[0.88,1],[0,1],[0,0]], [[0,0.52],[0.7,0.52]]],
+        G: [[[0.92,0.82],[0.72,1],[0.26,1],[0.06,0.78],[0.06,0.22],[0.26,0],[0.76,0],[0.92,0.2],[0.92,0.46],[0.54,0.46]]],
+        H: [[[0,0],[0,1]], [[1,0],[1,1]], [[0,0.52],[1,0.52]]],
+        I: [[[0.18,1],[0.82,1]], [[0.5,1],[0.5,0]], [[0.18,0],[0.82,0]]],
+        J: [[[0.85,1],[0.85,0.24],[0.65,0],[0.28,0],[0.08,0.2]]],
+        K: [[[0,0],[0,1]], [[0.92,1],[0,0.46],[0.95,0]]],
+        L: [[[0,1],[0,0],[0.88,0]]],
+        M: [[[0,0],[0,1],[0.5,0.42],[1,1],[1,0]]],
+        N: [[[0,0],[0,1],[0.95,0],[0.95,1]]],
+        O: [[[0.26,1],[0.74,1],[0.95,0.76],[0.95,0.24],[0.74,0],[0.26,0],[0.05,0.24],[0.05,0.76],[0.26,1]]],
+        P: [[[0,0],[0,1],[0.72,1],[0.92,0.84],[0.92,0.62],[0.72,0.48],[0,0.48]]],
+        Q: [[[0.26,1],[0.74,1],[0.95,0.76],[0.95,0.24],[0.74,0],[0.26,0],[0.05,0.24],[0.05,0.76],[0.26,1]], [[0.6,0.28],[1,0]]],
+        R: [[[0,0],[0,1],[0.72,1],[0.92,0.84],[0.92,0.62],[0.72,0.48],[0,0.48]], [[0.52,0.48],[0.94,0]]],
+        S: [[[0.9,0.84],[0.7,1],[0.24,1],[0.06,0.84],[0.06,0.62],[0.24,0.52],[0.74,0.46],[0.92,0.32],[0.92,0.14],[0.72,0],[0.22,0],[0.05,0.16]]],
+        T: [[[0,1],[1,1]], [[0.5,1],[0.5,0]]],
+        U: [[[0.06,1],[0.06,0.24],[0.28,0],[0.72,0],[0.94,0.24],[0.94,1]]],
+        V: [[[0,1],[0.5,0],[1,1]]],
+        W: [[[0,1],[0.24,0],[0.5,0.56],[0.76,0],[1,1]]],
+        X: [[[0,1],[1,0]], [[1,1],[0,0]]],
+        Y: [[[0,1],[0.5,0.48],[1,1]], [[0.5,0.48],[0.5,0]]],
+        Z: [[[0.05,1],[0.95,1],[0.05,0],[0.95,0]]],
+        a: [[[0.14,0.62],[0.68,0.62],[0.86,0.46],[0.86,0]], [[0.86,0.34],[0.22,0.34],[0.06,0.2],[0.06,0.1],[0.22,0],[0.7,0],[0.86,0.12]]],
+        b: [[[0.08,1],[0.08,0]], [[0.08,0.48],[0.26,0.62],[0.7,0.62],[0.9,0.44],[0.9,0.16],[0.7,0],[0.26,0],[0.08,0.14]]],
+        c: [[[0.86,0.5],[0.68,0.62],[0.24,0.62],[0.08,0.46],[0.08,0.16],[0.24,0],[0.68,0],[0.86,0.12]]],
+        d: [[[0.88,1],[0.88,0]], [[0.88,0.48],[0.7,0.62],[0.26,0.62],[0.08,0.44],[0.08,0.16],[0.26,0],[0.7,0],[0.88,0.14]]],
+        e: [[[0.08,0.32],[0.88,0.32],[0.88,0.48],[0.7,0.62],[0.24,0.62],[0.08,0.46],[0.08,0.16],[0.26,0],[0.76,0]]],
+        f: [[[0.78,0.92],[0.64,1],[0.42,1],[0.3,0.86],[0.3,0]], [[0.1,0.58],[0.66,0.58]]],
+        g: [[[0.86,0.58],[0.86,-0.2],[0.68,-0.32],[0.22,-0.32]], [[0.86,0.46],[0.68,0.62],[0.24,0.62],[0.08,0.46],[0.08,0.16],[0.24,0],[0.68,0],[0.86,0.14]]],
+        h: [[[0.08,1],[0.08,0]], [[0.08,0.46],[0.26,0.62],[0.72,0.62],[0.88,0.46],[0.88,0]]],
+        i: [[[0.45,0.92],[0.45,0.86]], [[0.45,0.6],[0.45,0]]],
+        k: [[[0.1,1],[0.1,0]], [[0.84,0.62],[0.1,0.28],[0.86,0]]],
+        l: [[[0.42,1],[0.42,0.1],[0.58,0]]],
+        m: [[[0.04,0],[0.04,0.62]], [[0.04,0.48],[0.24,0.62],[0.44,0.48],[0.44,0]], [[0.44,0.48],[0.66,0.62],[0.88,0.48],[0.88,0]]],
+        n: [[[0.08,0],[0.08,0.62]], [[0.08,0.46],[0.26,0.62],[0.72,0.62],[0.88,0.46],[0.88,0]]],
+        o: [[[0.26,0.62],[0.72,0.62],[0.9,0.46],[0.9,0.16],[0.72,0],[0.26,0],[0.08,0.16],[0.08,0.46],[0.26,0.62]]],
+        p: [[[0.08,-0.32],[0.08,0.62]], [[0.08,0.46],[0.26,0.62],[0.72,0.62],[0.9,0.46],[0.9,0.16],[0.72,0],[0.26,0],[0.08,0.14]]],
+        r: [[[0.12,0],[0.12,0.62]], [[0.12,0.42],[0.34,0.62],[0.78,0.62]]],
+        s: [[[0.84,0.52],[0.68,0.62],[0.24,0.62],[0.08,0.5],[0.1,0.38],[0.78,0.26],[0.86,0.14],[0.7,0],[0.22,0],[0.08,0.1]]],
+        t: [[[0.38,0.92],[0.38,0.14],[0.54,0],[0.78,0]], [[0.14,0.6],[0.72,0.6]]],
+        u: [[[0.08,0.62],[0.08,0.16],[0.26,0],[0.72,0],[0.88,0.16],[0.88,0.62]]],
+        y: [[[0.08,0.62],[0.48,0.06]], [[0.88,0.62],[0.26,-0.32]]],
+        "0": [[[0.24,1],[0.76,1],[0.94,0.78],[0.94,0.22],[0.76,0],[0.24,0],[0.06,0.22],[0.06,0.78],[0.24,1]], [[0.18,0.18],[0.82,0.82]]],
+        "1": [[[0.24,0.78],[0.54,1],[0.54,0]], [[0.22,0],[0.86,0]]],
+        "2": [[[0.08,0.78],[0.28,1],[0.74,1],[0.92,0.8],[0.92,0.56],[0.08,0],[0.94,0]]],
+        "3": [[[0.1,0.82],[0.28,1],[0.74,1],[0.92,0.82],[0.92,0.62],[0.72,0.52],[0.38,0.52]], [[0.72,0.52],[0.94,0.38],[0.94,0.16],[0.74,0],[0.28,0],[0.08,0.16]]],
+        "4": [[[0.74,0],[0.74,1],[0.06,0.34],[0.96,0.34]]],
+        "5": [[[0.88,1],[0.12,1],[0.1,0.56],[0.72,0.56],[0.92,0.38],[0.92,0.16],[0.72,0],[0.22,0],[0.08,0.14]]],
+        "6": [[[0.84,0.84],[0.68,1],[0.28,1],[0.08,0.76],[0.08,0.2],[0.28,0],[0.74,0],[0.92,0.18],[0.92,0.4],[0.74,0.54],[0.08,0.54]]],
+        "7": [[[0.06,1],[0.94,1],[0.34,0]]],
+        "8": [[[0.28,0.52],[0.1,0.64],[0.1,0.84],[0.28,1],[0.72,1],[0.9,0.84],[0.9,0.64],[0.72,0.52],[0.28,0.52],[0.06,0.38],[0.06,0.16],[0.26,0],[0.74,0],[0.94,0.16],[0.94,0.38],[0.72,0.52]]],
+        "9": [[[0.92,0.48],[0.26,0.48],[0.08,0.62],[0.08,0.84],[0.26,1],[0.74,1],[0.92,0.82],[0.92,0.22],[0.72,0],[0.24,0]]],
+        "-": [[[0.18,0.48],[0.82,0.48]]],
+        ":": [[[0.45,0.68],[0.45,0.6]], [[0.45,0.22],[0.45,0.14]]],
+        ".": [[[0.45,0.08],[0.45,0.02]]],
+        "/": [[[0.16,0],[0.84,1]]]
+      };
+
+      function buildVectorStrokeGeometry(runs, depth = 0.0045) {
+        const pos = [];
+        const norm = [];
+        const idx = [];
+        const pushQuad = (ax, az, bx, bz, cx, cz, dx, dz, nx, ny, nz, ya, yb) => {
+          const base = pos.length / 3;
+          pos.push(ax, ya, az, bx, ya, bz, cx, yb, cz, dx, yb, dz);
+          for (let k = 0; k < 4; k++) norm.push(nx, ny, nz);
+          idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        };
+        const addCap = (cx, cz, r) => {
+          const segs = 6;
+          const topBase = pos.length / 3;
+          pos.push(cx, depth, cz);
+          norm.push(0, 1, 0);
+          for (let i = 0; i <= segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            pos.push(cx + Math.cos(a) * r, depth, cz - Math.sin(a) * r);
+            norm.push(0, 1, 0);
+          }
+          for (let i = 1; i <= segs; i++) idx.push(topBase, topBase + i, topBase + i + 1);
+        };
+        for (const run of runs) {
+          const { pts, r } = run;
+          for (let i = 0; i < pts.length; i++) addCap(pts[i][0], pts[i][1], r);
+          for (let i = 0; i < pts.length - 1; i++) {
+            const [x0, z0] = pts[i];
+            const [x1, z1] = pts[i + 1];
+            const dx = x1 - x0;
+            const dz = z1 - z0;
+            const len = Math.hypot(dx, dz);
+            if (len < 1e-6) continue;
+            const px = (dz / len) * r;
+            const pz = (-dx / len) * r;
+            // Top face (+Y)
+            pushQuad(
+              x0 - px, z0 - pz,
+              x1 - px, z1 - pz,
+              x1 + px, z1 + pz,
+              x0 + px, z0 + pz,
+              0, 1, 0, depth, depth
+            );
+            // Side walls for real 3D specular edge catch
+            const nlx = -px / r;
+            const nlz = -pz / r;
+            pushQuad(x0 - px, z0 - pz, x1 - px, z1 - pz, x1 - px, z1 - pz, x0 - px, z0 - pz, nlx, 0, nlz, 0, depth);
+            pushQuad(x1 + px, z1 + pz, x0 + px, z0 + pz, x0 + px, z0 + pz, x1 + px, z1 + pz, -nlx, 0, -nlz, 0, depth);
+          }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute("normal", new THREE.Float32BufferAttribute(norm, 3));
+        g.setIndex(idx);
+        return g;
+      }
+
+      function addVectorTextMesh(parent, text, x, z, charH, strokeW, material, yPos, align = "left") {
+        const charW = charH * 0.62;
+        const advance = charH * 0.84;
+        const totalW = Math.max(0, text.length * advance - (advance - charW));
+        let cursor = align === "center" ? x - totalW * 0.5 : align === "right" ? x - totalW : x;
+        const runs = [];
+        for (const ch of text) {
+          const strokes = GLYPHS[ch];
+          if (strokes) {
+            for (const poly of strokes) {
+              runs.push({
+                pts: poly.map(([gx, gy]) => [cursor + gx * charW, z - gy * charH]),
+                r: strokeW * 0.5
+              });
+            }
+          }
+          cursor += ch === "i" || ch === "l" || ch === ":" || ch === "." ? advance * 0.65 : advance;
+        }
+        if (!runs.length) return null;
+        const m = new THREE.Mesh(buildVectorStrokeGeometry(runs, 0.0055), material);
+        m.position.y = yPos;
+        parent.add(m);
+        return m;
+      }
+
+      function addRpiVectorLogo(parent, cx, cz, scale, material, yPos) {
+        const logoGroup = new THREE.Group();
+        logoGroup.position.set(cx, yPos, cz);
+        const extrudeOpts = { depth: 0.0055, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0012, bevelSegments: 1 };
+
+        // Two symmetric leaf shapes at top
+        [-1, 1].forEach((side) => {
+          const leaf = new THREE.Shape();
+          leaf.moveTo(0, 0.22 * scale);
+          leaf.bezierCurveTo(side * 0.14 * scale, 0.42 * scale, side * 0.36 * scale, 0.40 * scale, side * 0.38 * scale, 0.26 * scale);
+          leaf.bezierCurveTo(side * 0.32 * scale, 0.18 * scale, side * 0.14 * scale, 0.14 * scale, 0, 0.22 * scale);
+          const lg = new THREE.ExtrudeGeometry(leaf, extrudeOpts);
+          lg.rotateX(-Math.PI * 0.5);
+          logoGroup.add(new THREE.Mesh(lg, material));
+        });
+
+        // Berry drupelets (5-cluster silhouette)
+        const drupes = [
+          [0, 0.10, 0.11, 0.09],
+          [-0.17, 0.02, 0.11, 0.11],
+          [0.17, 0.02, 0.11, 0.11],
+          [0, -0.07, 0.12, 0.12],
+          [-0.13, -0.22, 0.10, 0.11],
+          [0.13, -0.22, 0.10, 0.11],
+          [0, -0.32, 0.11, 0.09]
+        ];
+        for (const [dx, dz, rx, rz] of drupes) {
+          const sh = new THREE.Shape();
+          sh.absellipse(dx * scale, dz * scale, rx * scale, rz * scale, 0, Math.PI * 2, false, 0);
+          const dg = new THREE.ExtrudeGeometry(sh, extrudeOpts);
+          dg.rotateX(-Math.PI * 0.5);
+          logoGroup.add(new THREE.Mesh(dg, material));
+        }
+        parent.add(logoGroup);
+      }
+
+      // Build hollow 3D sheet-metal port shell using Shape + holes ExtrudeGeometry
+      function createHollowMetalPort(outerW, outerH, depth, wall, cutouts, outerR = 0.04) {
+        const s = createRoundedRectShape(outerW, outerH, outerR);
+        for (const [hx, hy, hw, hh, hr] of cutouts) {
+          s.holes.push(createRectPath(hx, hy, hw, hh, hr ?? 0.02));
+        }
+        const g = new THREE.ExtrudeGeometry(s, {
+          depth,
+          bevelEnabled: true,
+          bevelThickness: 0.015,
+          bevelSize: 0.014,
+          bevelSegments: 2
+        });
+        g.translate(0, 0, -depth * 0.5);
+        return g;
+      }
+
+      // ------------------------------------------------------------------
+      // 3. SHARED HARDWARE PBR MATERIALS
+      // ------------------------------------------------------------------
+      const matSilkWhite = new THREE.MeshPhysicalMaterial({
+        color: 0xf4f4f6,
+        roughness: 0.28,
+        metalness: 0.05,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.22
+      });
+      const matSteel = new THREE.MeshPhysicalMaterial({
+        color: 0xbac0c9,
+        metalness: 0.92,
+        roughness: 0.26,
+        bumpMap: brushedMetalTex,
+        bumpScale: 0.008,
+        roughnessMap: brushedMetalTex,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.3
+      });
+      const matGold = new THREE.MeshPhysicalMaterial({
+        color: 0xe6b85c,
+        metalness: 0.94,
+        roughness: 0.16,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.14
+      });
+      const matSolderBall = new THREE.MeshPhysicalMaterial({
+        color: 0xd8dde4,
+        metalness: 0.96,
+        roughness: 0.12
+      });
+      const matBlackEpoxy = new THREE.MeshPhysicalMaterial({
+        color: 0x111317,
+        roughness: 0.42,
+        metalness: 0.06,
+        bumpMap: absGrainTex,
+        bumpScale: 0.004,
+        clearcoat: 0.12
+      });
+      const matNylonBlack = new THREE.MeshStandardMaterial({
+        color: 0x14161a,
+        roughness: 0.65,
+        metalness: 0.05,
+        bumpMap: absGrainTex,
+        bumpScale: 0.005
+      });
+
+      // ------------------------------------------------------------------
+      // 4. RASPBERRY PI 4 MODEL B (TRUE 3D HARDWARE ASSEMBLY)
+      // ------------------------------------------------------------------
+      function createRaspberryPi() {
+        const rpi = new THREE.Group();
+        const pcbW = 8.5, pcbD = 5.6;
+        const holeCoords = [[-3.90, -2.45], [1.90, -2.45], [-3.90, 2.45], [1.90, 2.45]];
+        const pcbBaseY = 0.14; // Brass standoffs elevate PCB slightly off desk
+        const pcbTopY = pcbBaseY + 0.16;
+
+        // 4.1 Multi-layer Glass-Epoxy PCB Substrate (#004633 + FR-4 Core + Copper Planes)
+        const pcbShape = createRoundedRectShape(pcbW, pcbD, 0.28);
+        for (const [hx, hz] of holeCoords) {
+          const hp = new THREE.Path();
+          hp.absarc(hx, -hz, 0.135, 0, Math.PI * 2, true);
+          pcbShape.holes.push(hp);
+        }
+
+        // Exposed FR-4 glass-epoxy core along milled perimeter
+        const fr4Geom = new THREE.ExtrudeGeometry(pcbShape, { depth: 0.11, bevelEnabled: false });
+        fr4Geom.rotateX(-Math.PI * 0.5);
+        const matFR4 = new THREE.MeshPhysicalMaterial({
+          color: 0x2a4f38,
+          roughness: 0.55,
+          metalness: 0.04,
+          bumpMap: pcbWeaveTex,
+          bumpScale: 0.012
+        });
+        const fr4Mesh = new THREE.Mesh(fr4Geom, matFR4);
+        fr4Mesh.position.y = pcbBaseY + 0.025;
+        fr4Mesh.castShadow = true;
+        fr4Mesh.receiveShadow = true;
+        rpi.add(fr4Mesh);
+
+        // Top & bottom dark green (#004633) solder mask laminate shells
+        const matSolderMask = new THREE.MeshPhysicalMaterial({
+          color: 0x004633,
+          roughness: 0.34,
+          metalness: 0.08,
+          clearcoat: 0.65,
+          clearcoatRoughness: 0.24,
+          bumpMap: pcbWeaveTex,
+          bumpScale: 0.0055
+        });
+        const maskTopGeom = new THREE.ExtrudeGeometry(pcbShape, {
+          depth: 0.026,
+          bevelEnabled: true,
+          bevelThickness: 0.008,
+          bevelSize: 0.012,
+          bevelSegments: 2
+        });
+        maskTopGeom.rotateX(-Math.PI * 0.5);
+        const maskTop = new THREE.Mesh(maskTopGeom, matSolderMask);
+        maskTop.position.y = pcbTopY - 0.032;
+        maskTop.castShadow = true;
+        maskTop.receiveShadow = true;
+        rpi.add(maskTop);
+
+        const maskBot = new THREE.Mesh(maskTopGeom, matSolderMask);
+        maskBot.position.y = pcbBaseY;
+        maskBot.castShadow = true;
+        rpi.add(maskBot);
+
+        // Raised internal copper trace runs under the solder mask (true 3D trace relief)
+        const matTraceMask = new THREE.MeshPhysicalMaterial({
+          color: 0x055e45,
+          roughness: 0.28,
+          metalness: 0.18,
+          clearcoat: 0.72
+        });
+        const traceRuns = [
+          [[-1.05, 0.05], [-0.45, 0.05], [-0.15, 0.05], [0.40, 0.05]],
+          [[-1.05, 0.22], [-0.45, 0.22], [-0.15, 0.36], [0.40, 0.36]],
+          [[-1.05, -0.14], [-0.45, -0.14], [-0.15, -0.26], [0.40, -0.26]],
+          [[-1.05, -0.55], [-1.05, -1.10], [-1.35, -1.42], [-1.35, -2.18]],
+          [[-0.88, -0.55], [-0.88, -1.06], [-0.62, -1.32], [-0.62, -2.18]],
+          [[-0.70, -0.55], [-0.70, -1.00], [0.18, -1.26], [0.18, -2.18]],
+          [[0.85, -0.10], [1.45, -0.10], [2.10, 0.12], [3.10, 0.12]],
+          [[0.85, 0.12], [1.45, 0.12], [2.10, 0.42], [3.10, 0.42]],
+          [[0.85, -0.45], [1.35, -0.88], [2.05, -1.35], [3.00, -1.68]],
+          [[-1.65, 0.45], [-2.40, 0.45], [-2.90, 0.85], [-3.65, 0.85]],
+          [[-1.50, 0.65], [-1.50, 1.35], [-1.72, 1.85], [-1.72, 2.35]],
+          [[-1.25, 0.65], [-0.85, 1.15], [-0.42, 1.65], [-0.42, 2.35]]
+        ].map((pts) => ({ pts, r: 0.024 }));
+        const traceMesh = new THREE.Mesh(buildVectorStrokeGeometry(traceRuns, 0.0055), matTraceMask);
+        traceMesh.position.y = pcbTopY + 0.0005;
+        rpi.add(traceMesh);
+
+        // ENIG gold mounting hole collars + brass hex standoffs
+        const collarGeom = new THREE.CylinderGeometry(0.24, 0.24, 0.175, 24, 1, true);
+        const padRingGeom = new THREE.RingGeometry(0.135, 0.26, 24);
+        padRingGeom.rotateX(-Math.PI * 0.5);
+        const standoffGeom = new THREE.CylinderGeometry(0.18, 0.18, pcbBaseY, 6);
+        for (const [hx, hz] of holeCoords) {
+          const collar = new THREE.Mesh(collarGeom, matGold);
+          collar.position.set(hx, pcbBaseY + 0.085, hz);
+          rpi.add(collar);
+          const ring = new THREE.Mesh(padRingGeom, matGold);
+          ring.position.set(hx, pcbTopY + 0.0025, hz);
+          rpi.add(ring);
+          const stand = new THREE.Mesh(standoffGeom, matGold);
+          stand.position.set(hx, pcbBaseY * 0.5, hz);
+          stand.castShadow = true;
+          rpi.add(stand);
+        }
+
+        // Micro-via gold annular rings across board
+        const viaRand = mulberry32(42);
+        const viaGeom = new THREE.CylinderGeometry(0.032, 0.032, 0.006, 10);
+        const viaCount = 68;
+        const viaInst = new THREE.InstancedMesh(viaGeom, matGold, viaCount);
+        const dummy = new THREE.Object3D();
+        let vIdx = 0;
+        for (let i = 0; i < viaCount; i++) {
+          const vx = -3.4 + viaRand() * 6.0;
+          const vz = -1.9 + viaRand() * 3.9;
+          if (Math.abs(vx + 1.05) < 0.85 && Math.abs(vz - 0.05) < 0.85) continue;
+          dummy.position.set(vx, pcbTopY + 0.002, vz);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          viaInst.setMatrixAt(vIdx++, dummy.matrix);
+        }
+        viaInst.count = vIdx;
+        rpi.add(viaInst);
+
+        // 4.2 Broadcom BCM2711 SoC (Black Square Package + Visible Perimeter Solder Balls)
+        const socX = -1.05, socZ = 0.05;
+        const socGroup = new THREE.Group();
+        socGroup.position.set(socX, pcbTopY, socZ);
+        // BGA substrate base slightly lifted on solder balls
+        const bgaSub = new THREE.Mesh(createFilletedBoxGeometry(1.52, 0.035, 1.52, 0.012, 2), matFR4);
+        bgaSub.position.y = 0.048;
+        bgaSub.castShadow = true;
+        socGroup.add(bgaSub);
+        // Main black square chip package
+        const socCap = new THREE.Mesh(createFilletedBoxGeometry(1.42, 0.115, 1.42, 0.028, 3), matBlackEpoxy);
+        socCap.position.y = 0.12;
+        socCap.castShadow = true;
+        socCap.receiveShadow = true;
+        socGroup.add(socCap);
+        // Fine perimeter BGA solder balls visibly glinting under all 4 edges
+        const ballGeom = new THREE.SphereGeometry(0.022, 8, 8);
+        const ballsPerSide = 20;
+        const socBalls = new THREE.InstancedMesh(ballGeom, matSolderBall, ballsPerSide * 4 + (ballsPerSide - 2) * 4);
+        let bIdx = 0;
+        const addBallRing = (halfSpan) => {
+          const count = Math.round((halfSpan * 2) / 0.072);
+          for (let i = 0; i <= count; i++) {
+            const t = -halfSpan + (halfSpan * 2 * i) / count;
+            for (const [bx, bz] of [[t, halfSpan], [t, -halfSpan], [halfSpan, t], [-halfSpan, t]]) {
+              if ((bx === halfSpan || bx === -halfSpan) && (i === 0 || i === count)) continue;
+              dummy.position.set(bx, 0.02, bz);
+              dummy.scale.setScalar(1);
+              dummy.updateMatrix();
+              socBalls.setMatrixAt(bIdx++, dummy.matrix);
+            }
+          }
+        };
+        addBallRing(0.715);
+        addBallRing(0.64);
+        socBalls.count = bIdx;
+        socGroup.add(socBalls);
+        // Laser-etched markings on SoC package
+        const matLaserMark = new THREE.MeshStandardMaterial({ color: 0xc2c7d0, roughness: 0.45, metalness: 0.2 });
+        addVectorTextMesh(socGroup, "BROADCOM", 0, -0.14, 0.11, 0.018, matLaserMark, 0.178, "center");
+        addVectorTextMesh(socGroup, "BCM2711", 0, 0.16, 0.13, 0.021, matLaserMark, 0.178, "center");
+        rpi.add(socGroup);
+
+        // 4.3 LPDDR4 SDRAM Black BGA Package + Solder Balls
+        const ramGroup = new THREE.Group();
+        ramGroup.position.set(0.42, pcbTopY, 0.08);
+        const ramSub = new THREE.Mesh(createFilletedBoxGeometry(0.98, 0.028, 1.38, 0.01, 2), matFR4);
+        ramSub.position.y = 0.036;
+        ramGroup.add(ramSub);
+        const ramBody = new THREE.Mesh(createFilletedBoxGeometry(0.94, 0.095, 1.34, 0.022, 3), matBlackEpoxy);
+        ramBody.position.y = 0.095;
+        ramBody.castShadow = true;
+        ramGroup.add(ramBody);
+        const ramBalls = new THREE.InstancedMesh(new THREE.SphereGeometry(0.018, 7, 7), matSolderBall, 56);
+        let rIdx = 0;
+        for (let i = 0; i < 14; i++) {
+          const tz = -0.60 + (1.20 * i) / 13;
+          for (const rx of [-0.44, 0.44]) {
+            dummy.position.set(rx, 0.017, tz);
+            dummy.updateMatrix();
+            ramBalls.setMatrixAt(rIdx++, dummy.matrix);
+          }
+        }
+        for (let i = 1; i < 10; i++) {
+          const tx = -0.44 + (0.88 * i) / 10;
+          for (const rz of [-0.60, 0.60]) {
+            dummy.position.set(tx, 0.017, rz);
+            dummy.updateMatrix();
+            ramBalls.setMatrixAt(rIdx++, dummy.matrix);
+          }
+        }
+        ramBalls.count = rIdx;
+        ramGroup.add(ramBalls);
+        addVectorTextMesh(ramGroup, "LPDDR4", 0, 0.04, 0.085, 0.014, matLaserMark, 0.143, "center");
+        rpi.add(ramGroup);
+
+        // 4.4 Supporting Silicon ICs + Wi-Fi/BT Stamped Metal Shield Can + SMD MLCCs
+        const addChip = (cx, cz, w, d, h) => {
+          const m = new THREE.Mesh(createFilletedBoxGeometry(w, h, d, 0.016, 2), matBlackEpoxy);
+          m.position.set(cx, pcbTopY + h * 0.5, cz);
+          m.castShadow = true;
+          rpi.add(m);
+        };
+        addChip(1.72, -0.15, 0.68, 0.68, 0.08);  // VL805 USB3 controller
+        addChip(1.65, -1.35, 0.58, 0.58, 0.075); // BCM54213 GbE PHY
+        addChip(-2.65, 1.05, 0.64, 0.64, 0.08);  // MxL7704 PMIC
+
+        // Shielded Wi-Fi/BT RF Can
+        const rfCan = new THREE.Mesh(createFilletedBoxGeometry(1.12, 0.19, 1.32, 0.04, 3), matSteel);
+        rfCan.position.set(-3.26, pcbTopY + 0.095, -0.68);
+        rfCan.castShadow = true;
+        rfCan.receiveShadow = true;
+        rpi.add(rfCan);
+
+        // Silver 54MHz Crystal Oscillator
+        const xtal = new THREE.Mesh(createFilletedBoxGeometry(0.32, 0.065, 0.24, 0.015, 2), matSteel);
+        xtal.position.set(-0.22, pcbTopY + 0.032, -1.02);
+        rpi.add(xtal);
+
+        // Instanced SMD MLCC Capacitors & Ferrite Inductors
+        const matCeramic = new THREE.MeshStandardMaterial({ color: 0x9c7246, roughness: 0.45, metalness: 0.1 });
+        const smdSpots = [
+          [-2.05, -0.35], [-2.05, -0.12], [-2.05, 0.15], [-2.05, 0.38],
+          [-1.55, -0.92], [-1.32, -0.92], [-0.85, -0.92], [-0.62, -0.92],
+          [-2.95, 0.45], [-2.65, 0.45], [-2.30, 1.55], [-2.05, 1.55],
+          [0.05, -0.82], [0.35, -0.82], [0.65, -0.82], [1.18, -0.45],
+          [1.18, 0.15], [1.18, 0.45], [2.25, 0.15], [2.25, 0.45],
+          [2.25, -0.55], [2.25, -0.85], [-3.25, 1.55], [-3.25, 1.75]
+        ];
+        const smdBodyGeom = new THREE.BoxGeometry(0.11, 0.055, 0.065);
+        const smdCapGeom = new THREE.BoxGeometry(0.032, 0.058, 0.068);
+        const smdBodies = new THREE.InstancedMesh(smdBodyGeom, matCeramic, smdSpots.length);
+        const smdCaps = new THREE.InstancedMesh(smdCapGeom, matSolderBall, smdSpots.length * 2);
+        smdSpots.forEach(([sx, sz], i) => {
+          const rot = (i % 3 === 0) ? Math.PI * 0.5 : 0;
+          dummy.position.set(sx, pcbTopY + 0.028, sz);
+          dummy.rotation.set(0, rot, 0);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          smdBodies.setMatrixAt(i, dummy.matrix);
+
+          const dx = Math.cos(rot) * 0.055;
+          const dz = -Math.sin(rot) * 0.055;
+          dummy.position.set(sx - dx, pcbTopY + 0.028, sz - dz);
+          dummy.updateMatrix();
+          smdCaps.setMatrixAt(i * 2, dummy.matrix);
+          dummy.position.set(sx + dx, pcbTopY + 0.028, sz + dz);
+          dummy.updateMatrix();
+          smdCaps.setMatrixAt(i * 2 + 1, dummy.matrix);
+        });
+        rpi.add(smdBodies, smdCaps);
+
+        // Power inductors near PMIC
+        for (const [ix, iz] of [[-2.18, 0.96], [-2.18, 1.28]]) {
+          const ind = new THREE.Mesh(createFilletedBoxGeometry(0.28, 0.12, 0.28, 0.025, 2), matBlackEpoxy);
+          ind.position.set(ix, pcbTopY + 0.06, iz);
+          ind.castShadow = true;
+          rpi.add(ind);
+        }
+
+        // 4.5 2x20 GPIO Header (40 Individual Gold-Plated Brass Pins + Shroud + Solder Fillets)
+        const gpioX0 = -3.45;
+        const gpioPitch = 0.254;
+        const gpioCenterX = gpioX0 + 9.5 * gpioPitch;
+        const gpioCenterZ = -2.35;
+        const gpioBase = new THREE.Mesh(
+          createFilletedBoxGeometry(20 * gpioPitch + 0.10, 0.24, 2 * gpioPitch + 0.10, 0.025, 2),
+          matNylonBlack
+        );
+        gpioBase.position.set(gpioCenterX, pcbTopY + 0.12, gpioCenterZ);
+        gpioBase.castShadow = true;
+        rpi.add(gpioBase);
+
+        const pinPostGeom = new THREE.BoxGeometry(0.064, 0.60, 0.064);
+        const pinTipGeom = new THREE.ConeGeometry(0.045, 0.075, 4);
+        pinTipGeom.rotateY(Math.PI * 0.25);
+        const pinPadGeom = new THREE.CylinderGeometry(0.088, 0.095, 0.012, 12);
+
+        const pinPosts = new THREE.InstancedMesh(pinPostGeom, matGold, 40);
+        const pinTips = new THREE.InstancedMesh(pinTipGeom, matGold, 40);
+        const pinPads = new THREE.InstancedMesh(pinPadGeom, matGold, 40);
+        pinPosts.castShadow = true;
+
+        let pIdx = 0;
+        for (let col = 0; col < 20; col++) {
+          for (let row = 0; row < 2; row++) {
+            const px = gpioX0 + col * gpioPitch;
+            const pz = gpioCenterZ + (row - 0.5) * gpioPitch;
+            dummy.rotation.set(0, 0, 0);
+            dummy.scale.setScalar(1);
+            dummy.position.set(px, pcbTopY + 0.30, pz);
+            dummy.updateMatrix();
+            pinPosts.setMatrixAt(pIdx, dummy.matrix);
+
+            dummy.position.set(px, pcbTopY + 0.637, pz);
+            dummy.updateMatrix();
+            pinTips.setMatrixAt(pIdx, dummy.matrix);
+
+            dummy.position.set(px, pcbTopY + 0.005, pz);
+            dummy.updateMatrix();
+            pinPads.setMatrixAt(pIdx, dummy.matrix);
+            pIdx++;
+          }
+        }
+        rpi.add(pinPosts, pinTips, pinPads);
+
+        // 4-pin PoE Header
+        const poePins = new THREE.InstancedMesh(pinPostGeom, matGold, 4);
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 2; c++) {
+            dummy.position.set(1.98 + c * 0.254, pcbTopY + 0.25, -2.02 + r * 0.254);
+            dummy.scale.set(1, 0.85, 1);
+            dummy.updateMatrix();
+            poePins.setMatrixAt(r * 2 + c, dummy.matrix);
+          }
+        }
+        rpi.add(poePins);
+
+        // 4.6 Solid 3D Metal Housings on Right Edge (RJ45 + Dual USB 3.0 + Dual USB 2.0)
+        // Gigabit Ethernet RJ45 Jack (Hollow stepped T-cavity + 8 gold spring pins + LED pipes)
+        const rjGroup = new THREE.Group();
+        rjGroup.position.set(3.55, pcbTopY, -1.78);
+        const rjOuterW = 1.56, rjOuterH = 1.34, rjDepth = 1.98;
+        const rjShape = createRoundedRectShape(rjOuterW, rjOuterH, 0.05);
+        // Stepped RJ45 aperture hole
+        const rjHole = new THREE.Path();
+        rjHole.moveTo(-0.58, -0.46);
+        rjHole.lineTo(0.58, -0.46);
+        rjHole.lineTo(0.58, 0.26);
+        rjHole.lineTo(0.28, 0.26);
+        rjHole.lineTo(0.28, 0.44);
+        rjHole.lineTo(-0.28, 0.44);
+        rjHole.lineTo(-0.28, 0.26);
+        rjHole.lineTo(-0.58, 0.26);
+        rjHole.closePath();
+        rjShape.holes.push(rjHole);
+        const rjShellGeom = new THREE.ExtrudeGeometry(rjShape, {
+          depth: rjDepth,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.018,
+          bevelSegments: 2
+        });
+        rjShellGeom.translate(0, 0, -rjDepth * 0.5);
+        rjShellGeom.rotateY(Math.PI * 0.5);
+        const rjShell = new THREE.Mesh(rjShellGeom, matSteel);
+        rjShell.position.y = rjOuterH * 0.5;
+        rjShell.castShadow = true;
+        rjShell.receiveShadow = true;
+        rjGroup.add(rjShell);
+
+        // Dark back-cavity core + 8 angled gold contacts inside RJ45
+        const rjCore = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.14, 1.32), matNylonBlack);
+        rjCore.position.set(-0.46, rjOuterH * 0.5, 0);
+        rjGroup.add(rjCore);
+        const rjPins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.02, 0.03), matGold, 8);
+        for (let i = 0; i < 8; i++) {
+          dummy.position.set(0.32, 0.34, -0.35 + i * 0.10);
+          dummy.rotation.set(0, 0, -0.32);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          rjPins.setMatrixAt(i, dummy.matrix);
+        }
+        rjGroup.add(rjPins);
+        // Tiny green/amber RJ45 corner status lightpipes
+        const rjLedA = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, 0.13, 0.16),
+          new THREE.MeshStandardMaterial({ color: 0xff7a00, emissive: 0xff7a00, emissiveIntensity: 1.1, roughness: 0.25 })
+        );
+        rjLedA.position.set(0.98, 1.18, -0.60);
+        const rjLedG = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, 0.13, 0.16),
+          new THREE.MeshStandardMaterial({ color: 0x35e070, emissive: 0x22c55e, emissiveIntensity: 0.9, roughness: 0.25 })
+        );
+        rjLedG.position.set(0.98, 1.18, 0.60);
+        rjGroup.add(rjLedA, rjLedG);
+        rpi.add(rjGroup);
+
+        // Dual Stacked USB Type-A Metal Housings (USB 3.0 Blue + USB 2.0 Black)
+        const buildDualUsbStack = (cz, tongueColor) => {
+          const g = new THREE.Group();
+          g.position.set(3.64, pcbTopY, cz);
+          const uW = 1.34, uH = 1.52, uD = 1.66;
+          const shellGeom = createHollowMetalPort(
+            uW,
+            uH,
+            uD,
+            0.08,
+            [
+              [0, 0.34, 1.14, 0.48, 0.025],
+              [0, -0.34, 1.14, 0.48, 0.025]
+            ],
+            0.04
+          );
+          shellGeom.rotateY(Math.PI * 0.5);
+          const shell = new THREE.Mesh(shellGeom, matSteel);
+          shell.position.y = uH * 0.5;
+          shell.castShadow = true;
+          shell.receiveShadow = true;
+          g.add(shell);
+
+          // Rear stamped metal backplate so cavity isn't open all the way through
+          const backPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, uH - 0.06, uW - 0.06), matSteel);
+          backPlate.position.set(-uD * 0.48, uH * 0.5, 0);
+          g.add(backPlate);
+
+          // Internal plastic tongues + 4 gold contact strips per port
+          const matTongue = new THREE.MeshStandardMaterial({ color: tongueColor, roughness: 0.38, metalness: 0.06 });
+          for (const ty of [uH * 0.5 + 0.34 + 0.08, uH * 0.5 - 0.34 + 0.08]) {
+            const tongue = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.11, 0.96), matTongue);
+            tongue.position.set(0.14, ty, 0);
+            g.add(tongue);
+            for (let c = 0; c < 4; c++) {
+              const contact = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.018, 0.08), matGold);
+              contact.position.set(0.28, ty - 0.06, -0.30 + c * 0.20);
+              g.add(contact);
+            }
+          }
+          rpi.add(g);
+          return g;
+        };
+        buildDualUsbStack(0.08, 0x0b5ed7);  // Dual USB 3.0
+        buildDualUsbStack(1.82, 0x181a1f);  // Dual USB 2.0
+
+        // 4.7 Front Edge Ports: USB-C Power, Dual micro-HDMI, 3.5mm AV Jack
+        // USB-C Power Port
+        const usbcGeom = createHollowMetalPort(0.88, 0.32, 0.72, 0.05, [[0, 0, 0.74, 0.19, 0.08]], 0.14);
+        const usbcMesh = new THREE.Mesh(usbcGeom, matSteel);
+        usbcMesh.position.set(-3.12, pcbTopY + 0.16, 2.55);
+        usbcMesh.castShadow = true;
+        rpi.add(usbcMesh);
+        const usbcTongue = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.05, 0.52), matNylonBlack);
+        usbcTongue.position.set(-3.12, pcbTopY + 0.16, 2.52);
+        rpi.add(usbcTongue);
+
+        // Dual micro-HDMI Ports
+        for (const hx of [-1.72, -0.42]) {
+          const hdmiGeom = createHollowMetalPort(0.64, 0.28, 0.64, 0.045, [[0, 0, 0.52, 0.16, 0.03]], 0.05);
+          const hdmiMesh = new THREE.Mesh(hdmiGeom, matSteel);
+          hdmiMesh.position.set(hx, pcbTopY + 0.14, 2.60);
+          hdmiMesh.castShadow = true;
+          rpi.add(hdmiMesh);
+          const hdmiTongue = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.045, 0.44), matNylonBlack);
+          hdmiTongue.position.set(hx, pcbTopY + 0.14, 2.56);
+          rpi.add(hdmiTongue);
+        }
+
+        // 3.5mm Audio/Composite Jack
+        const avGroup = new THREE.Group();
+        avGroup.position.set(1.18, pcbTopY + 0.24, 2.38);
+        const avBody = new THREE.Mesh(createFilletedBoxGeometry(0.56, 0.48, 1.05, 0.04, 2), matNylonBlack);
+        avBody.castShadow = true;
+        const avBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.24, 20), matNylonBlack);
+        avBarrel.rotation.x = Math.PI * 0.5;
+        avBarrel.position.z = 0.56;
+        const avRing = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.028, 10, 24), matGold);
+        avRing.position.z = 0.68;
+        const avHole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.11, 0.16, 16),
+          new THREE.MeshStandardMaterial({ color: 0x040405, roughness: 0.9 })
+        );
+        avHole.rotation.x = Math.PI * 0.5;
+        avHole.position.z = 0.62;
+        avGroup.add(avBody, avBarrel, avRing, avHole);
+        rpi.add(avGroup);
+
+        // 4.8 CSI Camera & DSI Display ZIF Ribbon Connectors
+        const matCream = new THREE.MeshStandardMaterial({ color: 0xe6dfd3, roughness: 0.45, metalness: 0.05 });
+        const buildRibbonConn = (cx, cz) => {
+          const cGroup = new THREE.Group();
+          cGroup.position.set(cx, pcbTopY, cz);
+          const body = new THREE.Mesh(createFilletedBoxGeometry(0.42, 0.24, 1.62, 0.025, 2), matCream);
+          body.position.y = 0.12;
+          body.castShadow = true;
+          const slot = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 1.32), new THREE.MeshStandardMaterial({ color: 0x08090b, roughness: 0.8 }));
+          slot.position.y = 0.18;
+          const latch = new THREE.Mesh(createFilletedBoxGeometry(0.18, 0.08, 1.48, 0.02, 2), matNylonBlack);
+          latch.position.set(-0.07, 0.26, 0);
+          latch.rotation.z = 0.16;
+          cGroup.add(body, slot, latch);
+          // Tiny gold contact pins inside ZIF slot
+          const zifPins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.06, 0.025), matGold, 15);
+          for (let i = 0; i < 15; i++) {
+            dummy.position.set(0.02, 0.21, -0.56 + (1.12 * i) / 14);
+            dummy.rotation.set(0, 0, 0);
+            dummy.scale.setScalar(1);
+            dummy.updateMatrix();
+            zifPins.setMatrixAt(i, dummy.matrix);
+          }
+          cGroup.add(zifPins);
+          rpi.add(cGroup);
+        };
+        buildRibbonConn(-3.84, 0.65); // DSI Display
+        buildRibbonConn(0.55, 1.38);  // CSI Camera
+
+        // 4.9 Amber Status LED (Physical SMD Housing + Real Point Light Source)
+        const ledX = -3.86, ledZ = 1.92;
+        const ledBase = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.12), matCream);
+        ledBase.position.set(ledX, pcbTopY + 0.02, ledZ);
+        const ledLensMat = new THREE.MeshPhysicalMaterial({
+          color: 0xff8a1a,
+          emissive: 0xff7a00,
+          emissiveIntensity: 3.4,
+          roughness: 0.15,
+          transmission: 0.55,
+          thickness: 0.12,
+          clearcoat: 1.0
+        });
+        const ledDome = new THREE.Mesh(createFilletedBoxGeometry(0.12, 0.075, 0.09, 0.025, 2), ledLensMat);
+        ledDome.position.set(ledX, pcbTopY + 0.068, ledZ);
+        rpi.add(ledBase, ledDome);
+
+        const ledLight = new THREE.PointLight(0xff7a00, 2.6, 5.2, 1.8);
+        ledLight.position.set(ledX, pcbTopY + 0.22, ledZ);
+        rpi.add(ledLight);
+
+        // Secondary subtle red/amber PWR LED beside ACT
+        const pwrDome = new THREE.Mesh(
+          createFilletedBoxGeometry(0.11, 0.06, 0.08, 0.02, 2),
+          new THREE.MeshStandardMaterial({ color: 0xff3b1f, emissive: 0xff2a00, emissiveIntensity: 1.4, roughness: 0.2 })
+        );
+        pwrDome.position.set(ledX, pcbTopY + 0.045, ledZ + 0.22);
+        rpi.add(pwrDome);
+
+        // 4.10 Crisp White Vector Geometry Inlay Silkscreen (No bitmap textures)
+        addRpiVectorLogo(rpi, -2.28, -1.24, 0.88, matSilkWhite, pcbTopY + 0.001);
+        addVectorTextMesh(rpi, "Raspberry Pi 4 Model B", -0.34, -1.38, 0.17, 0.025, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "Made in UK", -2.62, 1.94, 0.145, 0.022, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "FCC ID: 2ABCB-RPI4B", -0.78, 1.38, 0.13, 0.02, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "GPIO", -1.05, -1.90, 0.10, 0.016, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "ACT", -3.52, 1.96, 0.09, 0.015, matSilkWhite, pcbTopY + 0.001, "left");
+        addVectorTextMesh(rpi, "PWR IN", -3.12, 2.12, 0.085, 0.014, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "HDMI0", -1.72, 2.12, 0.085, 0.014, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "HDMI1", -0.42, 2.12, 0.085, 0.014, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "CAMERA", 0.55, 2.38, 0.08, 0.013, matSilkWhite, pcbTopY + 0.001, "center");
+        addVectorTextMesh(rpi, "DISPLAY", -3.48, 0.68, 0.08, 0.013, matSilkWhite, pcbTopY + 0.001, "left");
+
+        return { group: rpi, ledLight, ledLensMat, usbPortLocal: new THREE.Vector3(4.32, pcbTopY + 1.09, 0.08) };
+      }
+
+      // ------------------------------------------------------------------
+      // 5. CRT MONITOR (COMPLEX INDUSTRIAL ABS HOUSING + PHOSPHOR GRID)
+      // ------------------------------------------------------------------
+      const PORTRAIT_ROWS = [
+        "                                                                ",
+        "                     ++*+++++*##     *+***++**                  ",
+        "                   +::+:++::::+:+*+*+:::::::+:++                ",
+        "                  +::::::.:::::::.:...::::::::::+               ",
+        "                 *:+::.::.::::::::....::.::::::::+              ",
+        "                *:::..::::.:.:::.....:....:::..:::*             ",
+        "              +::::.::...::...:::...:....::..::::::+            ",
+        "            :::::::::.....:::::::.::..........::::::+           ",
+        "           +:::::::::...:::+::::::....:.....::::.:++:*          ",
+        "          +:::::..:::::++++:++++::::++::..:::::.:::::+          ",
+        "           :::.....::::+****++*+::+**#*+::::+:.::::::::         ",
+        "           +:.........:***###****######*+::::::.:::::::+        ",
+        "            ::.:......*####%%%#%%%%###***+::......:.:.::        ",
+        "            :::.....:++++**##%%%%%%%%%##*++:....:..::::+        ",
+        "            :.:...++:++++:...*##%%%##*#****+::...::.:++         ",
+        "            *....+#***********#####*+::.....++:....:::          ",
+        "             *+:.*#**++*++++:+*#%#++++*####*:+*:..:::+          ",
+        "             %#::#*###******#**##***+*::::+***#:.:::+           ",
+        "             #*::#*##%%%%%%%###%%#*#*********##:::::            ",
+        "             #**:###%%%%%#####%%%%##%%%#%%####*...:+            ",
+        "              ##*######******#%%%%%#*%%%%%####.:*#              ",
+        "               %******+**##**:+++++*#+*#######+##               ",
+        "                ******+:+++++**+**####:+#**##*###               ",
+        "                 ****##*++%@@@%@##*:++*+***#**%%                ",
+        "                 ******##**#@@@@%@%****##****                   ",
+        "                  +***#*****#%%%%####*#**#**                    ",
+        "                  *+**#####**++***####****                      ",
+        "                  #*+++##%##%%%%#####****#                      ",
+        "                  #**+:+**#########*+++**#                      ",
+        "                  *****+::::++++++:++**##%                      ",
+        "               @*#*******+++:::+++**#####                       ",
+        "              @%+***************##########@                     ",
+        "         @  @@@%+***************#########:@@                    ",
+        "     @@@@@@@@@@@+*******#*####**########**@@@                   ",
+        " @@@@@@@@%@@@@@@%+************##**##*##**@@@@@@@                ",
+        "@@@@@@@@%%@@@@@@@%***##*##############*#@@@@@@@@@@              ",
+        "@@%%%@@%%%@@@@@@@@@################***#@@%@@@@@%@@@@@@          ",
+        "%%%%%%%%%%%##%###*+#***#######**#****#@%%%##@%%%%%%%%%%%%       ",
+        "%%%%%%%%%%%%%%%%%%+%*+****#*****##**%%##*##*%%%%%%%%%%%%%%%%%   ",
+        "%%%%%%%%%%%%%%%%%%*+**+************#%%##%%%%%%%%%%%%%%%%%%%%%%%%",
+        "%%%%%%%%%%%%%%%%%%%++++***********%%###%%%%%%%%%%%%%%%%%%%%%%%%%",
+        "#%%%%%%%#%%%%%%##%%*++++********#%####%%%##%%%%%%%%%%%%%##%%%#%%"
+      ];
+
+      function createPortraitDataTexture() {
+        const RAMP = ".:+*#%@";
+        const rows = PORTRAIT_ROWS.length;
+        const cols = PORTRAIT_ROWS[0].length;
+        const data = new Uint8Array(cols * rows * 4);
+        for (let r = 0; r < rows; r++) {
+          const rowStr = PORTRAIT_ROWS[r];
+          const targetRow = rows - 1 - r;
+          for (let c = 0; c < cols; c++) {
+            const idx = RAMP.indexOf(rowStr[c]);
+            const v = idx < 0 ? 0 : Math.round(((idx + 1) / RAMP.length) * 255);
+            const p = (targetRow * cols + c) * 4;
+            data[p] = v;
+            data[p + 1] = v;
+            data[p + 2] = v;
+            data[p + 3] = 255;
+          }
+        }
+        const tex = new THREE.DataTexture(data, cols, rows, THREE.RGBAFormat);
+        tex.minFilter = THREE.NearestFilter;
+        tex.magFilter = THREE.NearestFilter;
+        tex.needsUpdate = true;
+        return { tex, cols, rows };
+      }
+
+      function createCurvedCrtSurfaceGeometry(w, h, bulge, segX = 48, segY = 36) {
+        const geom = new THREE.PlaneGeometry(w, h, segX, segY);
+        const pos = geom.attributes.position;
+        const norm = geom.attributes.normal;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const u = x / (w * 0.5);
+          const v = y / (h * 0.5);
+          const z = bulge * (1 - u * u) * (1 - v * v);
+          pos.setZ(i, z);
+          const dzdx = -2 * bulge * u * (1 - v * v) / (w * 0.5);
+          const dzdy = -2 * bulge * v * (1 - u * u) / (h * 0.5);
+          const n = new THREE.Vector3(-dzdx, -dzdy, 1).normalize();
+          norm.setXYZ(i, n.x, n.y, n.z);
+        }
+        return geom;
+      }
+
+      function createCrtMonitor() {
+        const crt = new THREE.Group();
+
+        const matABS = new THREE.MeshPhysicalMaterial({
+          color: 0x16171b,
+          roughness: 0.62,
+          metalness: 0.04,
+          bumpMap: absGrainTex,
+          bumpScale: 0.022,
+          roughnessMap: absGrainTex,
+          clearcoat: 0.08,
+          clearcoatRoughness: 0.56
+        });
+        const matABSDeep = new THREE.MeshStandardMaterial({
+          color: 0x0c0d10,
+          roughness: 0.78,
+          metalness: 0.04,
+          bumpMap: absGrainTex,
+          bumpScale: 0.016
+        });
+        const matBezel = new THREE.MeshPhysicalMaterial({
+          color: 0x141418,
+          roughness: 0.52,
+          metalness: 0.06,
+          bumpMap: absGrainTex,
+          bumpScale: 0.014,
+          clearcoat: 0.14,
+          clearcoatRoughness: 0.44
+        });
+
+        // 5.1 Heavy Tilt-Yoke Stand Base (y = 0 .. 1.65)
+        const standFoot = new THREE.Mesh(createFilletedBoxGeometry(9.6, 0.55, 8.2, 0.18, 4), matABS);
+        standFoot.position.set(0, 0.275, -0.8);
+        standFoot.castShadow = true;
+        standFoot.receiveShadow = true;
+        crt.add(standFoot);
+
+        const standNeck = new THREE.Mesh(createFilletedBoxGeometry(5.6, 1.35, 5.2, 0.24, 3), matABSDeep);
+        standNeck.position.set(0, 1.10, -0.9);
+        standNeck.castShadow = true;
+        crt.add(standNeck);
+
+        // 5.2 Industrial Matte-Black ABS Main Housing + Rear Stepped Electron-Gun Cowling
+        const cabW = 15.2, cabH = 12.2, cabD = 6.2;
+        const cabCenterY = 1.65 + cabH * 0.5;
+        const frontCab = new THREE.Mesh(createFilletedBoxGeometry(cabW, cabH, cabD, 0.54, 5), matABS);
+        frontCab.position.set(0, cabCenterY, -1.6);
+        frontCab.castShadow = true;
+        frontCab.receiveShadow = true;
+        crt.add(frontCab);
+
+        // Stepped Rear CRT Tube Housing
+        const rearCowling = new THREE.Mesh(createFilletedBoxGeometry(10.6, 8.8, 5.8, 0.65, 5), matABS);
+        rearCowling.position.set(0, cabCenterY - 0.15, -6.4);
+        rearCowling.castShadow = true;
+        rearCowling.receiveShadow = true;
+        crt.add(rearCowling);
+
+        // Molded ABS parting seam groove collar around cabinet mid-plane
+        const seamCollar = new THREE.Mesh(createFilletedBoxGeometry(cabW + 0.08, cabH + 0.08, 0.22, 0.54, 4), matABSDeep);
+        seamCollar.position.set(0, cabCenterY, -1.9);
+        crt.add(seamCollar);
+
+        // Top Recessed Ventilation Louvers (Real 3D angled slots + dark plenum underneath)
+        const ventWell = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.18, 2.3), matABSDeep);
+        ventWell.position.set(0, cabCenterY + cabH * 0.5 - 0.02, -1.5);
+        crt.add(ventWell);
+
+        const louverCount = 20;
+        const louverGeom = createFilletedBoxGeometry(0.18, 0.16, 2.15, 0.03, 2);
+        const louvers = new THREE.InstancedMesh(louverGeom, matABS, louverCount);
+        louvers.castShadow = true;
+        louvers.receiveShadow = true;
+        const dummy = new THREE.Object3D();
+        for (let i = 0; i < louverCount; i++) {
+          const lx = -4.85 + (9.7 * i) / (louverCount - 1);
+          dummy.position.set(lx, cabCenterY + cabH * 0.5 + 0.02, -1.5);
+          dummy.rotation.set(0, 0, 0.28);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          louvers.setMatrixAt(i, dummy.matrix);
+        }
+        crt.add(louvers);
+
+        // Side molded carry-handle grip recesses
+        for (const sx of [-1, 1]) {
+          const grip = new THREE.Mesh(createFilletedBoxGeometry(0.28, 3.8, 2.2, 0.1, 3), matABSDeep);
+          grip.position.set(sx * (cabW * 0.5 - 0.04), cabCenterY + 0.8, -1.2);
+          crt.add(grip);
+        }
+
+        // Left-side Recessed Input Port Bay (where braided cable from Pi connects)
+        const portBay = new THREE.Mesh(createFilletedBoxGeometry(0.32, 1.5, 1.8, 0.08, 2), matABSDeep);
+        portBay.position.set(-cabW * 0.5 + 0.02, 3.25, -1.45);
+        crt.add(portBay);
+        const inputSocketGeom = createHollowMetalPort(0.95, 0.56, 0.45, 0.06, [[0, 0, 0.72, 0.34, 0.04]], 0.06);
+        inputSocketGeom.rotateY(-Math.PI * 0.5);
+        const inputSocket = new THREE.Mesh(inputSocketGeom, matSteel);
+        inputSocket.position.set(-cabW * 0.5 - 0.04, 3.25, -1.45);
+        crt.add(inputSocket);
+
+        // 5.3 Thick Physical Bezel (#141418) Surrounding Screen Area
+        const scrW = 10.6, scrH = 7.75;
+        const scrCenterY = cabCenterY + 0.28;
+        const bezelZ = 1.48;
+        const bezelShape = createRoundedRectShape(cabW - 0.65, cabH - 0.65, 0.45);
+        bezelShape.holes.push(createRectPath(0, 0.28, scrW, scrH, 0.36));
+        const bezelGeom = new THREE.ExtrudeGeometry(bezelShape, {
+          depth: 0.72,
+          bevelEnabled: true,
+          bevelThickness: 0.22,
+          bevelSize: 0.22,
+          bevelSegments: 5
+        });
+        bezelGeom.translate(0, 0, -0.36);
+        const bezelMesh = new THREE.Mesh(bezelGeom, matBezel);
+        bezelMesh.position.set(0, cabCenterY, bezelZ);
+        bezelMesh.castShadow = true;
+        bezelMesh.receiveShadow = true;
+        crt.add(bezelMesh);
+
+        // Inner deep shadow shroud behind bezel framing the recessed CRT glass
+        const shroudShape = createRoundedRectShape(scrW + 0.7, scrH + 0.7, 0.40);
+        shroudShape.holes.push(createRectPath(0, 0, scrW - 0.08, scrH - 0.08, 0.32));
+        const shroudGeom = new THREE.ExtrudeGeometry(shroudShape, { depth: 0.65, bevelEnabled: false });
+        const shroud = new THREE.Mesh(shroudGeom, matABSDeep);
+        shroud.position.set(0, scrCenterY, bezelZ - 0.58);
+        crt.add(shroud);
+
+        // 4 Corner Recessed Hex Socket Machine Screws
+        const screwHeadGeom = new THREE.CylinderGeometry(0.19, 0.19, 0.12, 16);
+        screwHeadGeom.rotateX(Math.PI * 0.5);
+        const screwSlotGeom = new THREE.CylinderGeometry(0.09, 0.09, 0.14, 6);
+        screwSlotGeom.rotateX(Math.PI * 0.5);
+        for (const [sx, sy] of [[-6.35, 5.10], [6.35, 5.10], [-6.35, -4.95], [6.35, -4.95]]) {
+          const sh = new THREE.Mesh(screwHeadGeom, matSteel);
+          sh.position.set(sx, cabCenterY + sy, bezelZ + 0.52);
+          const ss = new THREE.Mesh(screwSlotGeom, matABSDeep);
+          ss.position.set(sx, cabCenterY + sy, bezelZ + 0.53);
+          crt.add(sh, ss);
+        }
+
+        // Lower-bezel tactile rotary control dials, power toggle, and amber SYNC LED
+        for (let k = 0; k < 3; k++) {
+          const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.30, 18), matABSDeep);
+          knob.rotation.x = Math.PI * 0.5;
+          knob.position.set(3.2 + k * 0.85, cabCenterY - 4.78, bezelZ + 0.58);
+          knob.castShadow = true;
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.06, 18), matSteel);
+          cap.rotation.x = Math.PI * 0.5;
+          cap.position.set(3.2 + k * 0.85, cabCenterY - 4.78, bezelZ + 0.74);
+          crt.add(knob, cap);
+        }
+        const syncLed = new THREE.Mesh(
+          new THREE.SphereGeometry(0.09, 12, 12),
+          new THREE.MeshStandardMaterial({ color: 0xff7a00, emissive: 0xff7a00, emissiveIntensity: 2.6, roughness: 0.18 })
+        );
+        syncLed.position.set(-4.65, cabCenterY - 4.78, bezelZ + 0.58);
+        crt.add(syncLed);
+        // Raised metallic model plate on lower bezel
+        const badgePlate = new THREE.Mesh(createFilletedBoxGeometry(2.3, 0.34, 0.08, 0.03, 2), matABSDeep);
+        badgePlate.position.set(-1.5, cabCenterY - 4.78, bezelZ + 0.57);
+        crt.add(badgePlate);
+        const badgeGroup = new THREE.Group();
+        badgeGroup.position.set(-1.5, cabCenterY - 4.86, bezelZ + 0.62);
+        badgeGroup.rotation.x = Math.PI * 0.5;
+        addVectorTextMesh(badgeGroup, "PVM-01", 0, 0, 0.16, 0.024, matGold, 0, "center");
+        crt.add(badgeGroup);
+
+        // 5.4 Recessed Curved CRT Phosphor Display + Outer Curved Glass Lens
+        const { tex: portraitTex, cols, rows } = createPortraitDataTexture();
+        const phosphorUniforms = {
+          tPortrait: { value: portraitTex },
+          uGrid: { value: new THREE.Vector2(cols, rows) },
+          uTime: { value: 0 },
+          uCursorUv: { value: new THREE.Vector2(-10, -10) },
+          uCursorActive: { value: 0 }
+        };
+
+        const matPhosphor = new THREE.ShaderMaterial({
+          uniforms: phosphorUniforms,
+          vertexShader: /* glsl */ `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: /* glsl */ `
+            uniform sampler2D tPortrait;
+            uniform vec2 uGrid;
+            uniform float uTime;
+            uniform vec2 uCursorUv;
+            uniform float uCursorActive;
+            varying vec2 vUv;
+
+            void main() {
+              vec2 gv = vUv * uGrid;
+              vec2 cellId = floor(gv);
+              vec2 cell = fract(gv) - 0.5;
+
+              // Crisp individual phosphor pixel aperture on dark matrix background
+              float boxD = max(abs(cell.x), abs(cell.y));
+              float roundD = length(max(abs(cell) - vec2(0.11), 0.0)) + 0.11;
+              float pxMask = 1.0 - smoothstep(0.32, 0.42, mix(boxD, roundD, 0.55));
+              // Fine internal vertical slot sub-structure visible on close inspection
+              float subSlot = 0.86 + 0.14 * cos(cell.x * 6.2831853 * 2.0);
+              float pixelAperture = pxMask * subSlot;
+
+              // Sample snapped discrete cell center so pixels stay razor-sharp
+              vec2 sampleUv = (cellId + 0.5) / uGrid;
+              float val = texture2D(tPortrait, sampleUv).r;
+
+              // Interactive cursor phosphor excitation
+              float boost = 0.0;
+              if (uCursorActive > 0.01) {
+                vec2 d = (sampleUv - uCursorUv) * vec2(1.35, 1.0);
+                float dist = length(d);
+                if (dist < 0.22) {
+                  boost = pow(1.0 - dist / 0.22, 1.6) * uCursorActive;
+                }
+              }
+
+              // Subtle traveling phosphor shimmer + synchronized raster scanlines
+              float shimmer = sin(uTime * 1.8 + cellId.y * 0.24 + cellId.x * 0.12) * 0.035;
+              float lum = val > 0.01 ? clamp(val + shimmer + boost * 0.48, 0.14, 1.25) : boost * 0.42;
+
+              // Synchronized horizontal scanlines (2 raster lines per phosphor row) + electron refresh beam
+              float scanline = 0.85 + 0.15 * sin(vUv.y * uGrid.y * 6.2831853 * 2.0);
+              float retracePos = fract(1.0 - uTime * 0.19);
+              float beam = exp(-pow(vUv.y - retracePos, 2.0) * 180.0) * 0.22;
+
+              // Color palette: #A65000 midtones -> #FF7A00 primary highlights
+              vec3 cMid = vec3(0.651, 0.314, 0.0);    // #A65000
+              vec3 cHi  = vec3(1.0,   0.478, 0.0);    // #FF7A00
+              vec3 col  = mix(cMid, cHi, smoothstep(0.22, 0.82, lum));
+
+              float activeIntensity = lum * (1.0 + beam) * scanline;
+              // Unlit phosphor wells retain ultra-faint warm charcoal persistence so grid is tactile
+              vec3 unlitWell = vec3(0.022, 0.014, 0.008) * pixelAperture;
+              vec3 lit = col * activeIntensity * 1.38 * pixelAperture;
+
+              // Subtle recessed bezel edge shadow
+              vec2 edgeD = abs(vUv - 0.5) * 2.0;
+              float vig = 1.0 - smoothstep(0.76, 1.03, length(edgeD * vec2(0.95, 0.98)));
+              vec3 finalCol = (unlitWell + lit) * mix(0.28, 1.0, vig);
+
+              gl_FragColor = vec4(finalCol, 1.0);
+            }
+          `
+        });
+
+        const screenRecessZ = bezelZ - 0.44;
+        const phosphorGeom = createCurvedCrtSurfaceGeometry(scrW + 0.25, scrH + 0.25, 0.62, 48, 36);
+        const phosphorMesh = new THREE.Mesh(phosphorGeom, matPhosphor);
+        phosphorMesh.position.set(0, scrCenterY, screenRecessZ - 0.12);
+        crt.add(phosphorMesh);
+
+        // Outer thick curved CRT protective glass capturing studio reflections
+        const glassGeom = createCurvedCrtSurfaceGeometry(scrW + 0.35, scrH + 0.35, 0.68, 48, 36);
+        const matCrtGlass = new THREE.MeshPhysicalMaterial({
+          color: 0x0b0c10,
+          transparent: true,
+          opacity: 0.22,
+          roughness: 0.05,
+          metalness: 0.05,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          ior: 1.52,
+          reflectivity: 0.95,
+          envMapIntensity: 2.4
+        });
+        const glassMesh = new THREE.Mesh(glassGeom, matCrtGlass);
+        glassMesh.position.set(0, scrCenterY, screenRecessZ);
+        crt.add(glassMesh);
+
+        // Subtle CRT screen amber bounce light illuminating the #141418 bezel and desk
+        const crtBounce = new THREE.PointLight(0xff7a00, 1.85, 16, 1.6);
+        crtBounce.position.set(0, scrCenterY, bezelZ + 1.8);
+        crt.add(crtBounce);
+
+        return {
+          group: crt,
+          phosphorMesh,
+          phosphorUniforms,
+          inputPortLocal: new THREE.Vector3(-cabW * 0.5 - 0.10, 3.25, -1.45)
+        };
+      }
+
+      // ------------------------------------------------------------------
+      // 6. PLACEMENT & BLACK BRAIDED SPLINE CABLE
+      // ------------------------------------------------------------------
+      const rpiRig = createRaspberryPi();
+      rpiRig.group.position.set(-5.6, 0, 5.5);
+      rpiRig.group.rotation.y = 0.28;
+      scene.add(rpiRig.group);
+
+      const crtRig = createCrtMonitor();
+      crtRig.group.position.set(5.4, 0, -3.6);
+      crtRig.group.rotation.y = -0.34;
+      scene.add(crtRig.group);
+
+      rpiRig.group.updateMatrixWorld(true);
+      crtRig.group.updateMatrixWorld(true);
+
+      // Compute exact world-space port sockets for non-overlapping braided cable spline
+      const startAnchor = rpiRig.usbPortLocal.clone().applyMatrix4(rpiRig.group.matrixWorld);
+      const startDir = new THREE.Vector3(1, 0, 0).applyQuaternion(rpiRig.group.quaternion).normalize();
+      const endAnchor = crtRig.inputPortLocal.clone().applyMatrix4(crtRig.group.matrixWorld);
+      const endDir = new THREE.Vector3(-1, 0, 0).applyQuaternion(crtRig.group.quaternion).normalize();
+
+      const buildMoldedPlug = (pos, forwardDir) => {
+        const plug = new THREE.Group();
+        plug.position.copy(pos);
+        plug.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), forwardDir);
+        const body = new THREE.Mesh(createFilletedBoxGeometry(0.68, 0.38, 0.92, 0.06, 2), matNylonBlack);
+        body.position.z = 0.25;
+        body.castShadow = true;
+        plug.add(body);
+        // Molded strain-relief ribbed boot
+        for (let i = 0; i < 4; i++) {
+          const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.22 - i * 0.02, 0.23 - i * 0.02, 0.10, 16), matNylonBlack);
+          rib.rotation.x = Math.PI * 0.5;
+          rib.position.z = 0.78 + i * 0.13;
+          rib.castShadow = true;
+          plug.add(rib);
+        }
+        scene.add(plug);
+      };
+      buildMoldedPlug(startAnchor, startDir);
+      buildMoldedPlug(endAnchor, endDir);
+
+      const cablePts = [
+        startAnchor.clone().addScaledVector(startDir, 0.85),
+        startAnchor.clone().addScaledVector(startDir, 1.85).setY(0.95),
+        new THREE.Vector3(0.45, 0.145, 3.35),
+        new THREE.Vector3(1.15, 0.145, 0.45),
+        endAnchor.clone().addScaledVector(endDir, 2.1).setY(1.15),
+        endAnchor.clone().addScaledVector(endDir, 0.85)
+      ];
+      const cableCurve = new THREE.CatmullRomCurve3(cablePts, false, "catmullrom", 0.45);
+      const cableGeom = new THREE.TubeGeometry(cableCurve, 128, 0.145, 16, false);
+      const matBraided = new THREE.MeshPhysicalMaterial({
+        color: 0x16171b,
+        roughness: 0.58,
+        metalness: 0.04,
+        bumpMap: braidBumpTex,
+        bumpScale: 0.045,
+        roughnessMap: braidBumpTex,
+        sheen: 0.5,
+        sheenRoughness: 0.55,
+        sheenColor: new THREE.Color(0x3a3b42)
+      });
+      const cableMesh = new THREE.Mesh(cableGeom, matBraided);
+      cableMesh.castShadow = true;
+      cableMesh.receiveShadow = true;
+      scene.add(cableMesh);
+
+      // ------------------------------------------------------------------
+      // 7. MATTE OBSIDIAN DESK + STUDIO RIM LIGHTING + BOKEH ELEMENTS
+      // ------------------------------------------------------------------
+      const matDesk = new THREE.MeshPhysicalMaterial({
+        color: 0x090a0d,
+        roughness: 0.72,
+        metalness: 0.12,
+        clearcoat: 0.16,
+        clearcoatRoughness: 0.48,
+        bumpMap: deskGrainTex,
+        bumpScale: 0.015,
+        roughnessMap: deskGrainTex
+      });
+      const deskMesh = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), matDesk);
+      deskMesh.rotation.x = -Math.PI * 0.5;
+      deskMesh.receiveShadow = true;
+      scene.add(deskMesh);
+
+      // Distant subtle desk calibration markings that fall softly out of focus (DoF bokeh)
+      const matDeskInk = new THREE.MeshStandardMaterial({ color: 0x262420, roughness: 0.65, metalness: 0.25 });
+      addVectorTextMesh(scene, "OBSIDIAN BENCH // REV 04", -12.5, 11.4, 0.38, 0.05, matDeskInk, 0.002, "left");
+      addVectorTextMesh(scene, "4K STUDIO // PVM-01", 11.8, -14.2, 0.55, 0.07, matDeskInk, 0.002, "right");
+
+      // Distant out-of-focus studio bokeh motes for lush background depth
+      const bokehMat = new THREE.MeshBasicMaterial({ color: 0xff922e, transparent: true, opacity: 0.28 });
+      const bokehCoolMat = new THREE.MeshBasicMaterial({ color: 0x9ab8ff, transparent: true, opacity: 0.16 });
+      const bokehSpecs = [
+        [-22, 12, -26, 0.42, bokehMat],
+        [-14, 16, -34, 0.55, bokehCoolMat],
+        [24, 14, -28, 0.48, bokehMat],
+        [18, 6, -32, 0.36, bokehCoolMat],
+        [-26, 4, -18, 0.30, bokehMat],
+        [28, 10, -20, 0.34, bokehMat],
+        [4, 18, -38, 0.52, bokehCoolMat],
+        [-6, 1.5, 15.5, 0.14, bokehMat]
+      ];
+      for (const [bx, by, bz, br, bm] of bokehSpecs) {
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(br, 12, 12), bm);
+        orb.position.set(bx, by, bz);
+        scene.add(orb);
+      }
+
+      // Studio Lighting Rig
+      scene.add(new THREE.HemisphereLight(0xcdd7f0, 0x090a0d, 0.48));
+
+      // Warm Amber Key/Rim Light (casts soft studio shadows)
+      const keyLight = new THREE.DirectionalLight(0xffb46b, 2.35);
+      keyLight.position.set(-14, 16, 12);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.camera.near = 2;
+      keyLight.shadow.camera.far = 56;
+      keyLight.shadow.camera.left = -18;
+      keyLight.shadow.camera.right = 18;
+      keyLight.shadow.camera.top = 18;
+      keyLight.shadow.camera.bottom = -18;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.02;
+      scene.add(keyLight);
+
+      // Cool Crisp Studio Rim Light from back-top-right (defines ABS fillets, top louvers, PCB edges)
+      const rimCool = new THREE.DirectionalLight(0xc2d4ff, 2.65);
+      rimCool.position.set(16, 14, -15);
+      scene.add(rimCool);
+
+      // Secondary Warm Rim Light from back-left (catches GPIO gold pins, SoC solder balls, braided cable)
+      const rimWarm = new THREE.SpotLight(0xff8c24, 58, 42, Math.PI * 0.28, 0.65, 1.3);
+      rimWarm.position.set(-15, 7.5, -10);
+      rimWarm.target.position.set(-4, 0.5, 4);
+      scene.add(rimWarm, rimWarm.target);
+
+      // Overhead soft studio fill
+      const topFill = new THREE.PointLight(0xe4e8f4, 24, 44, 1.5);
+      topFill.position.set(0, 18, 6);
+      scene.add(topFill);
+
+      // ------------------------------------------------------------------
+      // 8. POST-PROCESSING: SHALLOW DEPTH OF FIELD (BOKEH) + BLOOM + ACES
+      // ------------------------------------------------------------------
+      const makeRT = (w, h, withDepth = false) => {
+        const opts = {
+          type: THREE.HalfFloatType,
+          minFilter: THREE.LinearFilter,
+          magFilter: THREE.LinearFilter,
+          format: THREE.RGBAFormat
+        };
+        if (withDepth) {
+          opts.depthBuffer = true;
+          opts.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
+        }
+        return new THREE.WebGLRenderTarget(w, h, opts);
+      };
+
+      let rtScene = makeRT(1, 1, true);
+      let rtBloomA = makeRT(1, 1, false);
+      let rtBloomB = makeRT(1, 1, false);
+
+      const postScene = new THREE.Scene();
+      const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const quadGeom = new THREE.PlaneGeometry(2, 2);
+
+      const brightMat = new THREE.ShaderMaterial({
+        uniforms: { tDiffuse: { value: null }, uThreshold: { value: 0.92 } },
+        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: /* glsl */ `
+          uniform sampler2D tDiffuse;
+          uniform float uThreshold;
+          varying vec2 vUv;
+          void main() {
+            vec3 c = texture2D(tDiffuse, vUv).rgb;
+            float br = max(c.r, max(c.g, c.b));
+            float soft = clamp((br - uThreshold) / 0.65, 0.0, 1.0);
+            gl_FragColor = vec4(c * soft, 1.0);
+          }
+        `
+      });
+
+      const blurMat = new THREE.ShaderMaterial({
+        uniforms: { tDiffuse: { value: null }, uDir: { value: new THREE.Vector2(1, 0) }, uRes: { value: new THREE.Vector2(1, 1) } },
+        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: /* glsl */ `
+          uniform sampler2D tDiffuse;
+          uniform vec2 uDir;
+          uniform vec2 uRes;
+          varying vec2 vUv;
+          void main() {
+            vec2 off = uDir / uRes;
+            vec3 sum = texture2D(tDiffuse, vUv).rgb * 0.227027;
+            sum += texture2D(tDiffuse, vUv + off * 1.3846).rgb * 0.316216;
+            sum += texture2D(tDiffuse, vUv - off * 1.3846).rgb * 0.316216;
+            sum += texture2D(tDiffuse, vUv + off * 3.2307).rgb * 0.070270;
+            sum += texture2D(tDiffuse, vUv - off * 3.2307).rgb * 0.070270;
+            gl_FragColor = vec4(sum, 1.0);
+          }
+        `
+      });
+
+      const dofCompositeMat = new THREE.ShaderMaterial({
+        uniforms: {
+          tDiffuse: { value: null },
+          tDepth: { value: null },
+          tBloom: { value: null },
+          uRes: { value: new THREE.Vector2(1, 1) },
+          uNear: { value: camera.near },
+          uFar: { value: camera.far },
+          uFocusDist: { value: 24.4 },
+          uFocusRange: { value: 3.4 },
+          uMaxBlurDist: { value: 11.5 },
+          uBokehRadius: { value: 9.5 }
+        },
+        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: /* glsl */ `
+          uniform sampler2D tDiffuse;
+          uniform sampler2D tDepth;
+          uniform sampler2D tBloom;
+          uniform vec2 uRes;
+          uniform float uNear;
+          uniform float uFar;
+          uniform float uFocusDist;
+          uniform float uFocusRange;
+          uniform float uMaxBlurDist;
+          uniform float uBokehRadius;
+          varying vec2 vUv;
+
+          float getViewDist(vec2 uv) {
+            float z = texture2D(tDepth, uv).x;
+            float viewZ = (uNear * uFar) / ((uFar - uNear) * z - uFar);
+            return -viewZ;
+          }
+
+          float getCoC(float dist) {
+            float d = max(0.0, abs(dist - uFocusDist) - uFocusRange);
+            return clamp(d / uMaxBlurDist, 0.0, 1.0);
+          }
+
+          vec3 acesToneMap(vec3 x) {
+            const float a = 2.51;
+            const float b = 0.03;
+            const float c = 2.43;
+            const float d = 0.59;
+            const float e = 0.14;
+            return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+          }
+
+          vec3 linearToSrgb(vec3 c) {
+            return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+          }
+
+          void main() {
+            float centerDist = getViewDist(vUv);
+            float centerCoC = getCoC(centerDist);
+            vec3 centerCol = texture2D(tDiffuse, vUv).rgb;
+
+            vec3 col = centerCol;
+            if (centerCoC > 0.015) {
+              vec2 texel = (centerCoC * uBokehRadius) / uRes;
+              vec3 acc = centerCol;
+              float totalW = 1.0;
+              const float GA = 2.39996323;
+              for (int i = 1; i <= 16; i++) {
+                float fi = float(i);
+                float r = sqrt(fi / 16.0);
+                float a = fi * GA;
+                vec2 suv = clamp(vUv + vec2(cos(a), sin(a)) * r * texel, vec2(0.001), vec2(0.999));
+                float sDist = getViewDist(suv);
+                float sCoC = getCoC(sDist);
+                vec3 sCol = texture2D(tDiffuse, suv).rgb;
+                float w = (sDist < centerDist - 0.5 && sCoC < 0.18) ? 0.12 : 1.0;
+                float luma = dot(sCol, vec3(0.299, 0.587, 0.114));
+                w *= 1.0 + smoothstep(0.55, 1.6, luma) * 1.4;
+                acc += sCol * w;
+                totalW += w;
+              }
+              col = mix(centerCol, acc / totalW, smoothstep(0.015, 0.22, centerCoC));
+            }
+
+            vec3 bloom = texture2D(tBloom, vUv).rgb;
+            col += bloom * 0.42;
+
+            // Subtle photographic vignette blending cleanly into #0B0B0D obsidian background
+            vec2 vOff = vUv - 0.5;
+            float vig = 1.0 - dot(vOff, vOff) * 0.42;
+            col *= clamp(vig, 0.55, 1.0);
+
+            col = acesToneMap(col * 1.08);
+            col = linearToSrgb(col);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+
+      const postQuad = new THREE.Mesh(quadGeom, brightMat);
+      postScene.add(postQuad);
+
+      // ------------------------------------------------------------------
+      // 9. RESPONSIVE CAMERA FRAMING + POINTER INTERACTION + RENDER LOOP
+      // ------------------------------------------------------------------
+      let viewW = 1, viewH = 1;
+      const updateFraming = () => {
+        const heroRect = hero.getBoundingClientRect();
+        const anchorRect = anchor.getBoundingClientRect();
+        viewW = Math.max(1, Math.round(heroRect.width));
+        viewH = Math.max(1, Math.round(heroRect.height));
+        const dpr = renderer.getPixelRatio();
+        renderer.setSize(viewW, viewH, false);
+
+        const rw = Math.max(2, Math.round(viewW * dpr));
+        const rh = Math.max(2, Math.round(viewH * dpr));
+        rtScene.dispose();
+        rtBloomA.dispose();
+        rtBloomB.dispose();
+        rtScene = makeRT(rw, rh, true);
+        const bw = Math.max(2, Math.round(rw * 0.5));
+        const bh = Math.max(2, Math.round(rh * 0.5));
+        rtBloomA = makeRT(bw, bh, false);
+        rtBloomB = makeRT(bw, bh, false);
+        blurMat.uniforms.uRes.value.set(bw, bh);
+        dofCompositeMat.uniforms.uRes.value.set(rw, rh);
+
+        camera.aspect = viewW / viewH;
+        const isNarrow = viewW < 960;
+        const cx = anchorRect.left - heroRect.left + anchorRect.width * 0.5;
+        const cy = anchorRect.top - heroRect.top + anchorRect.height * 0.5;
+        // Frame rig cleanly inside the left column on desktop (or top stage on mobile)
+        camera.fov = isNarrow ? 38 : 32;
+        camera.setViewOffset(viewW, viewH, viewW * 0.5 - cx, viewH * 0.5 - cy, viewW, viewH);
+        camera.updateProjectionMatrix();
+      };
+
+      const ro = new ResizeObserver(updateFraming);
+      ro.observe(hero);
+      ro.observe(anchor);
+      updateFraming();
+
+      const raycaster = new THREE.Raycaster();
+      const pointerNdc = new THREE.Vector2(-9, -9);
+      let targetTiltX = 0, targetTiltY = 0;
+      let curTiltX = 0, curTiltY = 0;
+      let targetCursorActive = 0;
+      let curCursorActive = 0;
+
+      hero.addEventListener("pointermove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
+        pointerNdc.set(nx * 2 - 1, -(ny * 2 - 1));
+        targetTiltX = (nx - 0.5) * 2.2;
+        targetTiltY = (ny - 0.5) * 1.1;
+
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObject(crtRig.phosphorMesh, false);
+        if (hits.length > 0 && hits[0].uv) {
+          crtRig.phosphorUniforms.uCursorUv.value.copy(hits[0].uv);
+          targetCursorActive = 1;
+        } else {
+          targetCursorActive = 0;
+        }
+      }, { passive: true });
+
+      hero.addEventListener("pointerleave", () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+        targetCursorActive = 0;
+      });
+
+      const renderFrame = (nowMs) => {
+        const t = reduced ? 0 : nowMs * 0.001;
+        curTiltX += (targetTiltX - curTiltX) * 0.07;
+        curTiltY += (targetTiltY - curTiltY) * 0.07;
+        curCursorActive += (targetCursorActive - curCursorActive) * 0.14;
+
+        camera.position.set(
+          camBase.x + curTiltX * 1.45,
+          camBase.y - curTiltY * 0.75,
+          camBase.z + Math.abs(curTiltX) * 0.35
+        );
+        camera.lookAt(camTarget);
+
+        // Realistic Raspberry Pi amber ACT LED flicker + breathing
+        const actFlicker = reduced
+          ? 2.6
+          : 2.2 + Math.max(0, Math.sin(t * 7.3) * Math.sin(t * 19.7)) * 1.9 + Math.sin(t * 2.1) * 0.35;
+        rpiRig.ledLight.intensity = actFlicker;
+        rpiRig.ledLensMat.emissiveIntensity = 2.4 + actFlicker * 0.65;
+
+        crtRig.phosphorUniforms.uTime.value = t;
+        crtRig.phosphorUniforms.uCursorActive.value = curCursorActive;
+
+        // 1. Render full 3D scene into HalfFloat HDR + DepthTexture
+        renderer.setRenderTarget(rtScene);
+        renderer.clear();
+        renderer.render(scene, camera);
+
+        // 2. Bright-pass extract for subtle optical bloom
+        postQuad.material = brightMat;
+        brightMat.uniforms.tDiffuse.value = rtScene.texture;
+        renderer.setRenderTarget(rtBloomA);
+        renderer.render(postScene, postCam);
+
+        // 3. Separable Gaussian blur H + V
+        postQuad.material = blurMat;
+        blurMat.uniforms.tDiffuse.value = rtBloomA.texture;
+        blurMat.uniforms.uDir.value.set(1.6, 0);
+        renderer.setRenderTarget(rtBloomB);
+        renderer.render(postScene, postCam);
+
+        blurMat.uniforms.tDiffuse.value = rtBloomB.texture;
+        blurMat.uniforms.uDir.value.set(0, 1.6);
+        renderer.setRenderTarget(rtBloomA);
+        renderer.render(postScene, postCam);
+
+        // 4. Final Shallow Depth-of-Field Bokeh + Bloom + ACES Filmic Composite
+        postQuad.material = dofCompositeMat;
+        dofCompositeMat.uniforms.tDiffuse.value = rtScene.texture;
+        dofCompositeMat.uniforms.tDepth.value = rtScene.depthTexture;
+        dofCompositeMat.uniforms.tBloom.value = rtBloomA.texture;
+        renderer.setRenderTarget(null);
+        renderer.render(postScene, postCam);
+      };
+
+      if (reduced) {
+        renderFrame(0);
+      } else {
+        const tick = (now) => {
+          const rect = hero.getBoundingClientRect();
+          if (rect.bottom > -80) renderFrame(now);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+
+    initHardwareRig3D();
   </script>
   <script>
     /* ==========================================================================
@@ -6348,180 +8150,6 @@
       update();
     }
 
-    function initHeroHardwareRig() {
-      const hero = document.getElementById("page-about");
-      const rig = document.getElementById("hardware-rig");
-      const canvas = document.getElementById("ascii-portrait-canvas");
-      const gpio = document.getElementById("rpi-gpio");
-      if (gpio && !gpio.children.length) {
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < 40; i++) frag.appendChild(document.createElement("i"));
-        gpio.appendChild(frag);
-      }
-      if (!canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const RAMP = ".:+*#%@";
-      const ROWS = [
-        "                                                                ",
-        "                     ++*+++++*##     *+***++**                  ",
-        "                   +::+:++::::+:+*+*+:::::::+:++                ",
-        "                  +::::::.:::::::.:...::::::::::+               ",
-        "                 *:+::.::.::::::::....::.::::::::+              ",
-        "                *:::..::::.:.:::.....:....:::..:::*             ",
-        "              +::::.::...::...:::...:....::..::::::+            ",
-        "            :::::::::.....:::::::.::..........::::::+           ",
-        "           +:::::::::...:::+::::::....:.....::::.:++:*          ",
-        "          +:::::..:::::++++:++++::::++::..:::::.:::::+          ",
-        "           :::.....::::+****++*+::+**#*+::::+:.::::::::         ",
-        "           +:.........:***###****######*+::::::.:::::::+        ",
-        "            ::.:......*####%%%#%%%%###***+::......:.:.::        ",
-        "            :::.....:++++**##%%%%%%%%%##*++:....:..::::+        ",
-        "            :.:...++:++++:...*##%%%##*#****+::...::.:++         ",
-        "            *....+#***********#####*+::.....++:....:::          ",
-        "             *+:.*#**++*++++:+*#%#++++*####*:+*:..:::+          ",
-        "             %#::#*###******#**##***+*::::+***#:.:::+           ",
-        "             #*::#*##%%%%%%%###%%#*#*********##:::::            ",
-        "             #**:###%%%%%#####%%%%##%%%#%%####*...:+            ",
-        "              ##*######******#%%%%%#*%%%%%####.:*#              ",
-        "               %******+**##**:+++++*#+*#######+##               ",
-        "                ******+:+++++**+**####:+#**##*###               ",
-        "                 ****##*++%@@@%@##*:++*+***#**%%                ",
-        "                 ******##**#@@@@%@%****##****                   ",
-        "                  +***#*****#%%%%####*#**#**                    ",
-        "                  *+**#####**++***####****                      ",
-        "                  #*+++##%##%%%%#####****#                      ",
-        "                  #**+:+**#########*+++**#                      ",
-        "                  *****+::::++++++:++**##%                      ",
-        "               @*#*******+++:::+++**#####                       ",
-        "              @%+***************##########@                     ",
-        "         @  @@@%+***************#########:@@                    ",
-        "     @@@@@@@@@@@+*******#*####**########**@@@                   ",
-        " @@@@@@@@%@@@@@@%+************##**##*##**@@@@@@@                ",
-        "@@@@@@@@%%@@@@@@@%***##*##############*#@@@@@@@@@@              ",
-        "@@%%%@@%%%@@@@@@@@@################***#@@%@@@@@%@@@@@@          ",
-        "%%%%%%%%%%%##%###*+#***#######**#****#@%%%##@%%%%%%%%%%%%       ",
-        "%%%%%%%%%%%%%%%%%%+%*+****#*****##**%%##*##*%%%%%%%%%%%%%%%%%   ",
-        "%%%%%%%%%%%%%%%%%%*+**+************#%%##%%%%%%%%%%%%%%%%%%%%%%%%",
-        "%%%%%%%%%%%%%%%%%%%++++***********%%###%%%%%%%%%%%%%%%%%%%%%%%%%",
-        "#%%%%%%%#%%%%%%##%%*++++********#%####%%%##%%%%%%%%%%%%%##%%%#%%"
-      ];
-      const nRows = ROWS.length;
-      const nCols = ROWS[0].length;
-      const grid = ROWS.map((row) =>
-        Array.from(row, (ch) => RAMP.indexOf(ch))
-      );
-
-      let cursorGridX = -999;
-      let cursorGridY = -999;
-      let cursorActive = 0;
-      let targetActive = 0;
-
-      const drawAscii = (now) => {
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "#070709";
-        ctx.fillRect(0, 0, w, h);
-
-        const padX = 14;
-        const padY = 12;
-        const cellW = (w - padX * 2) / nCols;
-        const cellH = (h - padY * 2) / nRows;
-        ctx.font = `600 ${Math.floor(cellH * 1.05)}px "JetBrains Mono", monospace`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        cursorActive += (targetActive - cursorActive) * 0.14;
-        const shimmerPhase = reduced ? 0 : now * 0.0018;
-
-        for (let r = 0; r < nRows; r++) {
-          const cy = padY + (r + 0.5) * cellH;
-          for (let c = 0; c < nCols; c++) {
-            const baseIdx = grid[r][c];
-            const cx = padX + (c + 0.5) * cellW;
-            let boost = 0;
-            if (cursorActive > 0.01) {
-              const dx = c - cursorGridX;
-              const dy = (r - cursorGridY) * 1.45;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 8.5) {
-                boost = Math.pow(1 - dist / 8.5, 1.65) * cursorActive;
-              }
-            }
-
-            if (baseIdx < 0) {
-              if (boost > 0.18) {
-                ctx.fillStyle = `rgba(255, 122, 0, ${(boost * 0.38).toFixed(3)})`;
-                ctx.fillText(boost > 0.55 ? ":" : ".", cx, cy);
-              }
-              continue;
-            }
-
-            const wave = reduced ? 0 : Math.sin(shimmerPhase + r * 0.25 + c * 0.12) * 0.04;
-            const level = Math.min(1, Math.max(0.08, (baseIdx / (RAMP.length - 1)) + wave + boost * 0.42));
-            const charIdx = Math.min(RAMP.length - 1, Math.max(0, Math.round(level * (RAMP.length - 1))));
-            const ch = RAMP[charIdx];
-
-            // Shade shadows/midtones in warm #FF7A00 amber, highlights in #F4F4F6 off-white.
-            const whiteMix = Math.max(0, Math.min(1, (level - 0.58) / 0.36 + boost * 0.35));
-            const rr = Math.round(255 + (244 - 255) * whiteMix);
-            const gg = Math.round(122 + (244 - 122) * whiteMix);
-            const bb = Math.round(0 + (246 - 0) * whiteMix);
-            const alpha = Math.min(1, 0.52 + level * 0.48 + boost * 0.25);
-
-            if (level > 0.72 || boost > 0.35) {
-              ctx.shadowColor = "rgba(255, 122, 0, 0.48)";
-              ctx.shadowBlur = boost > 0.3 ? 8 : 4;
-            } else {
-              ctx.shadowBlur = 0;
-            }
-            ctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, ${alpha.toFixed(3)})`;
-            ctx.fillText(ch, cx, cy);
-          }
-        }
-        ctx.shadowBlur = 0;
-      };
-
-      if (hero) {
-        hero.addEventListener("pointermove", (e) => {
-          if (!reduced && rig) {
-            const rect = hero.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-            const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-            rig.style.transform = `rotateY(${(nx * 7.5).toFixed(2)}deg) rotateX(${(-ny * 5.5).toFixed(2)}deg) translate3d(${(nx * 8).toFixed(1)}px, ${(ny * 6).toFixed(1)}px, 0)`;
-          }
-          const crect = canvas.getBoundingClientRect();
-          if (e.clientX >= crect.left - 30 && e.clientX <= crect.right + 30 && e.clientY >= crect.top - 30 && e.clientY <= crect.bottom + 30) {
-            cursorGridX = ((e.clientX - crect.left) / Math.max(1, crect.width)) * nCols;
-            cursorGridY = ((e.clientY - crect.top) / Math.max(1, crect.height)) * nRows;
-            targetActive = 1;
-          } else {
-            targetActive = 0;
-          }
-          if (reduced) drawAscii(0);
-        }, { passive: true });
-
-        hero.addEventListener("pointerleave", () => {
-          if (rig) rig.style.transform = "";
-          targetActive = 0;
-          if (reduced) drawAscii(0);
-        });
-      }
-
-      if (reduced) {
-        drawAscii(0);
-      } else {
-        const tick = (now) => {
-          const rect = hero ? hero.getBoundingClientRect() : null;
-          if (!rect || rect.bottom > -120) drawAscii(now);
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    }
-
     /* ==========================================================================
        12. BOOT
        ========================================================================== */
@@ -6529,7 +8157,6 @@
     initThemeSwitcher();
     initCursor();
     renderAboutPage();
-    initHeroHardwareRig();
     initPortraitDrop();
     initEtherBackdrop();
     // The legacy 2D mini-game is intentionally retired; the pen scroll scene replaces it.
