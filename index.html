@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jaideep — Silicon, Packets &amp; Surreal Machines</title>
-  <meta name="description" content="Portfolio of Jaideep — Verilog RTL, embedded systems, cybersecurity and surreal interfaces. Play the signal runner, then boot a Fedora desktop running on a Legion 5 Pro." />
-  <meta name="theme-color" content="#050805" />
-  <script>try{var t=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=['volt','neon','ember','gilt'].indexOf(t)>-1?t:'volt';}catch(e){document.documentElement.dataset.theme='volt';}</script>
+  <title>Jaideep Mudigolam — Electronics, Firmware &amp; Systems</title>
+  <meta name="description" content="Jaideep Mudigolam — Electronics and Communication Engineering at NITK Surathkal. Bare-metal firmware, silicon logic, and full-stack systems." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <script>document.documentElement.dataset.theme='gilt';</script>
   <meta name="color-scheme" content="dark" />
-  <meta property="og:title" content="Jaideep — Silicon, Packets &amp; Surreal Machines" />
-  <meta property="og:description" content="Verilog RTL, embedded, security and surreal interfaces — with a playable timeline and a Fedora desktop you can poke around in." />
+  <meta property="og:title" content="Jaideep Mudigolam — Electronics, Firmware &amp; Systems" />
+  <meta property="og:description" content="Bare-metal firmware, silicon logic, and full-stack systems at NITK Surathkal." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050508'/%3E%3Cpath d='M8 9l8 9 8-9M16 18v8' stroke='%23d9c094' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -26,14 +26,14 @@
        1. TOKENS, SURREAL ATMOSPHERE & RESET
        ========================================================================== */
     :root {
-      --bg: #050508;
+      --bg: #0B0B0D;
       --bg-deep: #020204;
       --bg-elevated: #0b0c12;
-      --fg: #f2ede4;
-      --fg-muted: #989288;
+      --fg: #F4F4F6;
+      --fg-muted: #8A8A94;
       --fg-dim: #7b756c;
-      --gold: #d9c094;
-      --gold-rgb: 217, 192, 148;
+      --gold: #D4A359;
+      --gold-rgb: 212, 163, 89;
       --cyan-rgb: 142, 214, 255;
       --violet-rgb: 182, 158, 255;
       --fg-rgb: 242, 237, 228;
@@ -78,7 +78,7 @@
         linear-gradient(160deg, #10291f 0%, #0b1a1a 55%, #07100f 100%);
 
       --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
-      --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+      --font-display: "Syne", "Plus Jakarta Sans", "Inter", sans-serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -2785,6 +2785,102 @@
       }
     }
   </style>
+  <style>
+    :root { --bg:#0B0B0D; --bg-deep:#08080a; --bg-elevated:#111114; --fg:#F4F4F6; --fg-rgb:244,244,246; --fg-muted:#8A8A94; --gold:#D4A359; --gold-rgb:212,163,89; --line:rgba(244,244,246,.12); --ether-cyan:#D4A359; --ether-violet:#D4A359; --a1:#D4A359; --a2:#D4A359; --a3:#FF7A00; --a4:#D4A359; --a5:#D4A359; --bg-rgb:11,11,13; --surf-rgb:17,17,20; }
+    html,body { background:#0B0B0D; color:#F4F4F6; }
+    .ether-canvas,.ether-grain,.cursor { display:none!important; }
+    .act-nav { right:1.4rem; } .theme-swatches,.act-sep { display:none!important; }
+    .editorial-hero { position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:clamp(1.25rem,3vw,2.6rem) clamp(1.5rem,6vw,6.5rem); background:radial-gradient(circle at 28% 52%, rgba(255,122,0,.045) 0%, rgba(212,163,89,.02) 28%, transparent 58%), #0B0B0D; }
+    .hero-topline,.hero-bottomline { position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; color:#8A8A94; font:500 10px var(--font-mono); letter-spacing:.14em; }
+    .hero-topline { animation:foldfolioIn .65s cubic-bezier(.16,1,.3,1) both; }
+    .hero-stage { position:relative; z-index:2; flex:1; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); align-items:center; gap:clamp(2rem,5vw,5.2rem); width:min(1380px,100%); margin:auto; padding:clamp(1.5rem,3vh,2.5rem) 0; }
+    .hero-rig-col { display:flex; justify-content:center; align-items:center; perspective:1150px; animation:foldfolioIn .78s cubic-bezier(.16,1,.3,1) .08s both; }
+    .hardware-rig { position:relative; width:min(100%,560px); aspect-ratio:560/440; transform-style:preserve-3d; transition:transform .18s ease-out; will-change:transform; }
+    /* CRT Industrial Matte-Black Monitor */
+    .crt-monitor { position:absolute; right:2%; top:2%; width:75%; height:76%; transform:translateZ(0); }
+    .crt-bezel { position:relative; width:100%; height:88%; padding:14px 16px 12px; border-radius:10px; background:linear-gradient(160deg,#18181e 0%,#141418 55%,#0f0f13 100%); border:1px solid #1E1E24; box-shadow:inset 0 1px 0 rgba(244,244,246,.07), inset 0 -2px 6px rgba(0,0,0,.75), 0 28px 60px rgba(0,0,0,.78); display:flex; flex-direction:column; gap:8px; }
+    .crt-bezel-top,.crt-bezel-bottom { display:flex; justify-content:space-between; align-items:center; font:500 9px var(--font-mono); letter-spacing:.13em; color:#8A8A94; padding:0 2px; }
+    .crt-model-tag { color:#D4A359; }
+    .crt-led-wrap { display:inline-flex; align-items:center; gap:5px; color:#8A8A94; font-size:8px; }
+    .crt-pwr-led { width:6px; height:6px; border-radius:50%; background:#FF7A00; box-shadow:0 0 8px #FF7A00; animation:rpiLedPulse 2.4s ease-in-out infinite; }
+    .crt-screw { width:7px; height:7px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#363640,#18181e); border:1px solid #262630; box-shadow:inset 0 1px 1px rgba(0,0,0,.8); }
+    .crt-screen-recess { position:relative; flex:1; border-radius:6px; background:#070709; border:1px solid #1E1E24; overflow:hidden; box-shadow:inset 0 0 26px rgba(0,0,0,.95), inset 0 0 28px rgba(255,122,0,.09); }
+    .ascii-portrait-canvas { width:100%; height:100%; display:block; }
+    .crt-scanlines { position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,.32) 2px, rgba(0,0,0,.32) 3px); mix-blend-mode:multiply; opacity:.75; }
+    .crt-vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 58%, rgba(4,4,6,.76) 100%); box-shadow:inset 0 0 18px rgba(255,122,0,.08); }
+    .crt-bezel-bottom { padding-top:2px; }
+    .crt-badge { font-size:8px; color:#8A8A94; }
+    .crt-vents { display:flex; gap:3px; }
+    .crt-vents span { width:2px; height:7px; border-radius:1px; background:#0b0b0e; border-right:1px solid #23232b; }
+    .crt-stand { position:relative; width:46%; height:12%; margin:0 auto; }
+    .crt-stand-neck { width:34%; height:62%; margin:0 auto; background:linear-gradient(90deg,#111115,#1d1d24,#101014); border-left:1px solid #1E1E24; border-right:1px solid #1E1E24; }
+    .crt-stand-foot { width:100%; height:38%; border-radius:4px; background:linear-gradient(180deg,#1c1c22,#121216); border:1px solid #1E1E24; box-shadow:0 8px 20px rgba(0,0,0,.7); }
+    /* Interconnect Cable */
+    .rig-interconnect { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; filter:drop-shadow(0 8px 10px rgba(0,0,0,.7)); transform:translateZ(10px); }
+    /* Raspberry Pi Board */
+    .rpi-board { position:absolute; left:1%; bottom:6%; width:42%; aspect-ratio:220/146; z-index:3; transform:translateZ(26px); }
+    .rpi-pcb { position:relative; width:100%; height:100%; border-radius:8px; background:linear-gradient(145deg,#171a1e 0%,#111317 55%,#0c0e11 100%); border:1px solid #252830; box-shadow:inset 0 1px 0 rgba(212,163,89,.16), inset 0 0 22px rgba(0,0,0,.65), 0 22px 44px rgba(0,0,0,.85); overflow:visible; }
+    .rpi-gpio { position:absolute; left:10%; top:7%; width:62%; height:13%; display:grid; grid-template-columns:repeat(20,1fr); grid-template-rows:repeat(2,1fr); gap:2px; padding:2.5px 4px; background:#090a0d; border:1px solid #1E1E24; border-radius:2px; }
+    .rpi-gpio i { display:block; width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 35% 35%,#f7dc9b,#D4A359 60%,#6e4d1c); box-shadow:0 0 2px rgba(212,163,89,.45); }
+    .rpi-silkscreen { position:absolute; left:10%; bottom:18%; font:600 7.5px var(--font-mono); letter-spacing:.12em; color:#8A8A94; opacity:.85; }
+    .rpi-hole { position:absolute; width:9px; height:9px; border-radius:50%; background:#070709; border:2px solid #D4A359; box-shadow:0 0 0 1px rgba(0,0,0,.7); }
+    .rpi-hole.tl { left:5px; top:5px; } .rpi-hole.tr { right:14%; top:5px; } .rpi-hole.bl { left:5px; bottom:5px; } .rpi-hole.br { right:14%; bottom:5px; }
+    .rpi-soc { position:absolute; left:32%; top:36%; width:23%; aspect-ratio:1; border-radius:4px; background:linear-gradient(135deg,#1d1f26,#0e1014); border:1px solid #2c2f3a; box-shadow:0 4px 10px rgba(0,0,0,.75); display:flex; flex-direction:column; justify-content:space-between; padding:3px; }
+    .rpi-soc-fins { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; height:52%; }
+    .rpi-soc-fins span { background:linear-gradient(180deg,#e4bc75,#D4A359 55%,#7c5722); border-radius:1px; }
+    .rpi-soc-mark { font:600 6px var(--font-mono); letter-spacing:.06em; color:#D4A359; text-align:center; }
+    .rpi-ram { position:absolute; left:14%; top:42%; width:13%; height:24%; border-radius:2px; background:#090b0e; border:1px solid #22262e; }
+    .rpi-pmic { position:absolute; left:18%; top:71%; width:10%; height:14%; border-radius:2px; background:#0d0f13; border:1px solid #252832; }
+    .rpi-traces { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .rpi-leds { position:absolute; left:10%; bottom:8%; display:flex; align-items:center; gap:4px; }
+    .rpi-led-act { width:6px; height:6px; border-radius:50%; background:#FF7A00; box-shadow:0 0 10px #FF7A00, 0 0 18px rgba(255,122,0,.7); animation:rpiLedPulse 1.5s ease-in-out infinite; }
+    .rpi-led-label { font:600 6.5px var(--font-mono); color:#FF7A00; letter-spacing:.1em; }
+    .rpi-edge-ports { position:absolute; left:34%; bottom:-4px; display:flex; gap:10px; }
+    .rpi-port-pwr,.rpi-port-hdmi { display:block; height:7px; border-radius:1.5px; background:linear-gradient(180deg,#7a7e8a,#343740); border:1px solid #1E1E24; }
+    .rpi-port-pwr { width:16px; }
+    .rpi-port-hdmi { width:14px; border-color:#D4A359; }
+    .rpi-io-stack { position:absolute; right:-7px; top:11%; bottom:11%; width:18%; display:flex; flex-direction:column; justify-content:space-between; gap:6px; }
+    .rpi-metal-port { flex:1; border-radius:2px 3px 3px 2px; background:linear-gradient(90deg,#393d46 0%,#7b808f 28%,#4c505b 68%,#262930 100%); border:1px solid #1E1E24; box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 4px 6px 12px rgba(0,0,0,.7); display:flex; align-items:center; justify-content:center; }
+    .rpi-metal-port span { font:600 6px var(--font-mono); letter-spacing:.08em; color:#0b0b0d; opacity:.72; }
+    /* Right Column Editorial Copy */
+    .hero-copy { position:relative; z-index:2; max-width:560px; }
+    .hero-status-tag { display:inline-flex; align-items:center; gap:.6rem; padding:.42rem .78rem; border:1px solid #1E1E24; border-radius:999px; background:#111115; color:#D4A359; font:500 10.5px var(--font-mono); letter-spacing:.16em; animation:foldfolioIn .65s cubic-bezier(.16,1,.3,1) .14s both; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:#FF7A00; box-shadow:0 0 10px #FF7A00; animation:rpiLedPulse 2s ease-in-out infinite; }
+    .editorial-hero h1 { font:700 clamp(3.1rem,6vw,5.8rem)/.88 "Syne",Inter,sans-serif; letter-spacing:-.055em; margin:1.35rem 0 1.25rem; color:#F4F4F6; animation:foldfolioIn .7s cubic-bezier(.16,1,.3,1) .22s both; }
+    .editorial-hero h1 em,.pen-heading h2 em { color:#D4A359; font-style:normal; }
+    .editorial-subhead { max-width:480px; color:#8A8A94; font:400 clamp(1rem,1.4vw,1.22rem)/1.65 Inter,sans-serif; animation:foldfolioIn .72s cubic-bezier(.16,1,.3,1) .3s both; }
+    .hero-bottomline { padding-top:.9rem; border-top:1px solid #1E1E24; animation:foldfolioIn .72s cubic-bezier(.16,1,.3,1) .38s both; }
+    .hero-scroll-cue { display:inline-flex; align-items:center; gap:.9rem; color:#D4A359; font:500 10px var(--font-mono); letter-spacing:.14em; transition:color .2s ease, transform .2s ease; }
+    .hero-scroll-cue:hover { color:#FF7A00; transform:translateY(1px); }
+    .scroll-arrow { color:#FF7A00; font-size:13px; }
+    .hero-coords { color:#8A8A94; }
+    @keyframes foldfolioIn { 0% { opacity:0; transform:translate3d(0,18px,0) scale(.985); } 100% { opacity:1; transform:translate3d(0,0,0) scale(1); } }
+    @keyframes rpiLedPulse { 0%,100% { opacity:.65; transform:scale(.92); } 50% { opacity:1; transform:scale(1.12); } }
+    .pen-timeline { height:400vh; background:#0B0B0D; border-top:1px solid #1E1E24; }
+    .pen-sticky { position:sticky; top:0; height:100svh; overflow:hidden; }
+    .pen-stage { position:relative; width:min(1500px,100%); height:100%; margin:auto; padding:5vh 6vw; }
+    .pen-heading { position:absolute; left:6vw; top:8%; z-index:3; pointer-events:none; }
+    .pen-heading>span,.pen-progress { color:#D4A359; font:500 10px var(--font-mono); letter-spacing:.14em; }
+    .pen-heading h2 { font:600 clamp(2.8rem,5.5vw,6rem)/.9 Syne,Inter,sans-serif; letter-spacing:-.06em; margin-top:1rem; }
+    .pen-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; display:block; }
+    .pen-pointer-svg { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; overflow:visible; }
+    .active-milestone { position:absolute; z-index:4; left:58%; right:6%; top:50%; transform:translateY(-50%); max-width:460px; color:#F4F4F6; opacity:1; transition:opacity .22s ease, transform .22s ease; }
+    .active-milestone.is-changing { opacity:0; transform:translate(0,calc(-50% + 12px)); }
+    .active-milestone small { display:inline-block; color:#D4A359; font:500 10px var(--font-mono); letter-spacing:.16em; }
+    .active-milestone h3 { margin:.9rem 0 1rem; color:#F4F4F6; font:600 clamp(2rem,3.3vw,3.6rem)/.98 Syne,Inter,sans-serif; letter-spacing:-.045em; }
+    .active-milestone p { color:#B4B4BE; font-size:clamp(.95rem,1.2vw,1.12rem); line-height:1.75; }
+    .pen-progress { position:absolute; z-index:3; bottom:2rem; left:6vw; right:6vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1E1E24; padding-top:1rem; pointer-events:none; }
+    .pen-progress-label { color:#8A8A94; }
+    .pen-progress-count { color:#D4A359; }
+    @media(max-width:960px){.hero-stage{grid-template-columns:1fr;gap:1.6rem;align-content:center}.hardware-rig{width:min(92vw,420px)}.hero-copy{max-width:100%}.editorial-hero h1{font-size:clamp(2.8rem,11vw,4.3rem);margin:1rem 0 .85rem}}
+    @media(max-width:700px){.hero-bottomline{font-size:8.5px;gap:.75rem}.hero-coords{display:none}.crt-bezel{padding:10px 10px 8px}.pen-heading{left:5vw;top:5%}.pen-heading h2{font-size:2.2rem}.pen-stage{padding:4vh 5vw}.active-milestone{left:47%;right:5%;top:55%;}.active-milestone h3{font-size:1.45rem}.active-milestone p{font-size:.78rem;line-height:1.55}.active-milestone small{font-size:8px}.pen-progress{left:5vw;right:5vw;bottom:1.2rem}.pen-progress-label{display:none}.pen-progress{justify-content:flex-end}}
+    .site-footer{position:relative;z-index:3;display:flex;justify-content:space-between;padding:1.5rem 6vw;border-top:1px solid #1E1E24;background:#0B0B0D;color:#8A8A94;font:10px var(--font-mono);letter-spacing:.12em}.site-footer nav{display:flex;gap:2rem}.site-footer a{color:#F4F4F6}.site-footer a:hover{color:#D4A359}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.active-milestone{transition:none}.hero-topline,.hero-rig-col,.hero-status-tag,.editorial-hero h1,.editorial-subhead,.hero-bottomline,.crt-pwr-led,.rpi-led-act,.status-dot{animation:none!important;opacity:1!important;transform:none!important}}
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
+  </script>
+
 </head>
 <body>
   <noscript>
@@ -2792,16 +2888,10 @@
   </noscript>
   <div class="scroll-progress" aria-hidden="true"></div>
   <nav class="act-nav" aria-label="Sections and colour theme">
-    <button type="button" class="act-btn" data-target="page-about"><span class="act-label">I &middot; about</span></button>
-    <button type="button" class="act-btn" data-target="page-timeline"><span class="act-label">II &middot; trace</span></button>
-    <button type="button" class="act-btn" data-target="page-desk"><span class="act-label">III &middot; legion</span></button>
+    <button type="button" class="act-btn" data-target="page-about"><span class="act-label">I &middot; profile</span></button>
+    <button type="button" class="act-btn" data-target="page-timeline"><span class="act-label">II &middot; experience</span></button>
+    <button type="button" class="act-btn" data-target="page-desk"><span class="act-label">III &middot; workstation</span></button>
     <span class="act-sep" aria-hidden="true"></span>
-    <div class="theme-swatches" role="group" aria-label="Colour theme (press T to cycle)">
-      <button type="button" class="theme-swatch" data-theme-btn="volt" style="--sw:#c6ff3d" aria-label="Volt theme" title="Volt" aria-pressed="false"></button>
-      <button type="button" class="theme-swatch" data-theme-btn="neon" style="--sw:#ff4fd8" aria-label="Neon theme" title="Neon" aria-pressed="false"></button>
-      <button type="button" class="theme-swatch" data-theme-btn="ember" style="--sw:#ff6a2b" aria-label="Ember theme" title="Ember" aria-pressed="false"></button>
-      <button type="button" class="theme-swatch" data-theme-btn="gilt" style="--sw:#d9c094" aria-label="Gilt theme" title="Gilt" aria-pressed="false"></button>
-    </div>
   </nav>
   <div id="cursor" class="cursor" aria-hidden="true">
     <div class="cursor-frame"><div class="cursor-frame-inner"><i></i><i></i><i></i><i></i></div></div>
@@ -2812,220 +2902,146 @@
   <div class="ether-grain" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       ACT I: SURREAL EDITORIAL SPLIT (ASTROLABLE PORTRAIT + LUXURY TYPOGRAPHY)
+       ACT I: FOLDFOLIO EMBEDDED INTRODUCTION (RASPBERRY PI + ASCII CRT + EDITORIAL COPY)
        ======================================================================== -->
-  <main id="page-about" class="landing">
-    <!-- Left half: Surreal Eclipse Chamber + Transparent-background cutout portrait -->
-    <div id="photo-col" class="landing-photo-col">
-      <div class="chamber-axis" aria-hidden="true"></div>
-      <div class="chamber-meta" aria-hidden="true">
-        <span>PLATE I // ECLIPSE CHAMBER</span>
-        <span class="chamber-meta-tag">PID 0x01 · RING 0</span>
+  <main id="page-about" class="landing editorial-hero">
+    <div class="hero-topline">
+      <span>JAIDEEP MUDIGOLAM</span>
+      <span>MATTE OBSIDIAN STUDIO // 01</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-rig-col" id="hero-rig-col">
+        <div class="hardware-rig" id="hardware-rig" aria-label="Embedded hardware rig: Raspberry Pi connected to an industrial CRT display showing an ASCII portrait">
+          <div class="crt-monitor">
+            <div class="crt-bezel">
+              <div class="crt-bezel-top">
+                <span class="crt-screw" aria-hidden="true"></span>
+                <span class="crt-model-tag">PVM-01 // ASCII_FB0</span>
+                <span class="crt-led-wrap"><i class="crt-pwr-led" aria-hidden="true"></i>SYNC</span>
+                <span class="crt-screw" aria-hidden="true"></span>
+              </div>
+              <div class="crt-screen-recess">
+                <canvas id="ascii-portrait-canvas" class="ascii-portrait-canvas" width="540" height="400" role="img" aria-label="ASCII art portrait of Jaideep Mudigolam rendered in amber and off-white phosphor"></canvas>
+                <div class="crt-scanlines" aria-hidden="true"></div>
+                <div class="crt-vignette" aria-hidden="true"></div>
+              </div>
+              <div class="crt-bezel-bottom">
+                <div class="crt-vents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="crt-badge">JAIDEEP.RAW · 64&times;42</span>
+                <div class="crt-vents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="crt-stand" aria-hidden="true">
+              <div class="crt-stand-neck"></div>
+              <div class="crt-stand-foot"></div>
+            </div>
+          </div>
+
+          <svg class="rig-interconnect" viewBox="0 0 560 440" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cableSheath" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1E1E24" />
+                <stop offset="50%" stop-color="#2c2c35" />
+                <stop offset="100%" stop-color="#16161b" />
+              </linearGradient>
+              <linearGradient id="plugGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2cd87" />
+                <stop offset="50%" stop-color="#D4A359" />
+                <stop offset="100%" stop-color="#7c5722" />
+              </linearGradient>
+            </defs>
+            <path d="M 188 354 C 262 354, 276 404, 348 396 C 414 388, 434 342, 428 296" stroke="#050507" stroke-width="11" stroke-linecap="round" opacity="0.7" />
+            <path d="M 188 354 C 262 354, 276 404, 348 396 C 414 388, 434 342, 428 296" stroke="url(#cableSheath)" stroke-width="7" stroke-linecap="round" />
+            <path d="M 188 354 C 262 354, 276 404, 348 396 C 414 388, 434 342, 428 296" stroke="#D4A359" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.55" />
+            <rect x="172" y="346" width="18" height="16" rx="2" fill="#1E1E24" stroke="#343440" />
+            <rect x="166" y="349" width="7" height="10" rx="1" fill="url(#plugGold)" />
+            <rect x="420" y="282" width="16" height="18" rx="2" fill="#1E1E24" stroke="#343440" />
+            <rect x="423" y="276" width="10" height="7" rx="1" fill="url(#plugGold)" />
+          </svg>
+
+          <div class="rpi-board" id="rpi-board">
+            <div class="rpi-pcb">
+              <div class="rpi-gpio" id="rpi-gpio" aria-hidden="true"></div>
+              <span class="rpi-silkscreen">RPi-SBC // REV 4B</span>
+              <span class="rpi-hole tl" aria-hidden="true"></span>
+              <span class="rpi-hole tr" aria-hidden="true"></span>
+              <span class="rpi-hole bl" aria-hidden="true"></span>
+              <span class="rpi-hole br" aria-hidden="true"></span>
+              <div class="rpi-soc" aria-hidden="true">
+                <div class="rpi-soc-fins"><span></span><span></span><span></span><span></span></div>
+                <span class="rpi-soc-mark">BCM2711</span>
+              </div>
+              <div class="rpi-ram" aria-hidden="true"></div>
+              <div class="rpi-pmic" aria-hidden="true"></div>
+              <svg class="rpi-traces" viewBox="0 0 220 146" fill="none" aria-hidden="true">
+                <path d="M98 70 L132 70 L146 56 L176 56" stroke="#D4A359" stroke-width="1" opacity="0.34" />
+                <path d="M98 76 L136 76 L152 92 L176 92" stroke="#D4A359" stroke-width="1" opacity="0.28" />
+                <path d="M74 70 L46 70 L32 54" stroke="#FF7A00" stroke-width="1" opacity="0.38" />
+                <path d="M74 82 L44 82 L30 104" stroke="#D4A359" stroke-width="1" opacity="0.26" />
+              </svg>
+              <div class="rpi-leds">
+                <span class="rpi-led-act" aria-hidden="true"></span>
+                <span class="rpi-led-label">ACT</span>
+              </div>
+              <div class="rpi-edge-ports" aria-hidden="true">
+                <span class="rpi-port-pwr" title="USB-C PWR"></span>
+                <span class="rpi-port-hdmi" title="micro-HDMI"></span>
+              </div>
+              <div class="rpi-io-stack" aria-hidden="true">
+                <div class="rpi-metal-port"><span>RJ45</span></div>
+                <div class="rpi-metal-port"><span>USB3</span></div>
+                <div class="rpi-metal-port"><span>USB2</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="surreal-astrolabe" aria-hidden="true">
-        <div class="eclipse-corona"></div>
-        <svg class="astrolabe-svg" viewBox="0 0 400 400" fill="none">
-          <defs>
-            <linearGradient id="astroGold" x1="0" y1="0" x2="1" y2="1">
-              <stop style="stop-color:var(--gold)" offset="0%" stop-opacity="0.72" />
-              <stop style="stop-color:var(--ether-cyan)" offset="50%" stop-opacity="0.45" />
-              <stop style="stop-color:var(--ether-violet)" offset="100%" stop-opacity="0.65" />
-            </linearGradient>
-          </defs>
-          <g class="astro-ring-cw">
-            <circle cx="200" cy="200" r="184" stroke="url(#astroGold)" stroke-width="0.75" stroke-dasharray="3 9" />
-            <circle style="stroke:rgba(var(--gold-rgb), 0.22)" cx="200" cy="200" r="168" stroke-width="0.6" />
-            <line style="stroke:var(--gold)" x1="200" y1="6" x2="200" y2="26" stroke-width="0.9" opacity="0.65" />
-            <line style="stroke:var(--gold)" x1="200" y1="374" x2="200" y2="394" stroke-width="0.9" opacity="0.65" />
-            <line style="stroke:var(--ether-cyan)" x1="6" y1="200" x2="26" y2="200" stroke-width="0.9" opacity="0.55" />
-            <line style="stroke:var(--ether-cyan)" x1="374" y1="200" x2="394" y2="200" stroke-width="0.9" opacity="0.55" />
-          </g>
-          <g class="astro-ring-ccw">
-            <ellipse style="stroke:rgba(var(--cyan-rgb), 0.34)" cx="200" cy="200" rx="152" ry="64" transform="rotate(-24 200 200)" stroke-width="0.8" />
-            <ellipse style="stroke:rgba(var(--gold-rgb), 0.28)" cx="200" cy="200" rx="152" ry="64" transform="rotate(24 200 200)" stroke-width="0.8" />
-            <circle style="fill:var(--gold)" cx="332" cy="142" r="3" opacity="0.85" />
-            <circle style="fill:var(--ether-cyan)" cx="68" cy="258" r="2.5" opacity="0.85" />
-          </g>
-          <g class="astro-float">
-            <circle style="stroke:rgba(var(--fg-rgb), 0.16)" cx="200" cy="200" r="106" stroke-width="0.7" />
-            <path style="stroke:rgba(var(--cyan-rgb), 0.28)" d="M98 200 C138 182, 262 218, 302 200" stroke-width="0.8" />
-          </g>
-        </svg>
-      </div>
-
-      <div id="portrait-wrap" class="portrait-wrap">
-        <!-- Populated by renderAboutPage() from PORTFOLIO_CONFIG.personal.photoUrl -->
+      <div class="hero-copy">
+        <div class="hero-status-tag">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ECE @ NITK SURATHKAL</span>
+        </div>
+        <h1 id="hero-name">Jaideep<br><em>Mudigolam</em></h1>
+        <p class="editorial-subhead" id="hero-subhead">Embedded systems, bare-metal C++, Verilog RTL, and full-stack engineering.</p>
       </div>
     </div>
 
-    <!-- Right half: Luxury Typography, 2 Truths 1 Lie, Telemetry Index -->
-    <div class="landing-info-col">
-      <header class="landing-topbar">
-        <span id="hero-location" class="landing-location">Hyderabad / Fedora 41</span>
-        <div class="topbar-nav-group">
-          <button id="jump-to-timeline-btn" class="top-jump-link" type="button">II. trace &darr;</button>
-          <button id="jump-to-laptop-btn" class="top-jump-link" type="button">III. legion &darr;</button>
-        </div>
-      </header>
-
-      <section class="landing-main">
-        <div class="intro-block">
-          <div class="editorial-kicker">ACT I &middot; SILICON, PACKETS &amp; ETHER</div>
-          <h1 id="hero-name">Jai<span class="name-italic">deep</span></h1>
-          <p class="editorial-subhead" id="hero-subhead">Architect of low-level logic, hardened kernels &amp; surrealist interfaces.</p>
-          <p id="hero-bio" class="intro-line"></p>
-        </div>
-
-        <!-- Two Truths, One Lie — sharp luxury hairline rows -->
-        <section aria-label="Two truths and a lie">
-          <div class="section-label-row">
-            <span class="section-label">I. Verification &mdash; click the lie</span>
-            <div class="ttol-actions">
-              <button id="ttol-reset-btn" class="ttol-action-btn" type="button">reset</button>
-              <button id="ttol-next-btn" class="ttol-action-btn" type="button">next dossier &rarr;</button>
-            </div>
-          </div>
-          <div id="ttol-list" class="ttol-list"></div>
-          <p id="ttol-status" class="ttol-status" aria-live="polite"></p>
-        </section>
-
-        <!-- Telemetry / Off the Clock -->
-        <section aria-label="Quick notes">
-          <div class="section-label-row">
-            <span class="section-label">II. Signal Telemetry</span>
-          </div>
-          <div id="bits-list" class="bits-list"></div>
-        </section>
-      </section>
-
-      <footer class="landing-footer">
-        <div class="footer-act-links">
-          <button id="scroll-to-timeline-btn" class="scroll-machine-btn" type="button">
-            <span>enter the ether trace</span>
-            <span aria-hidden="true">&darr;</span>
-          </button>
-          <button id="scroll-to-desk-btn" class="scroll-machine-btn" type="button">
-            <span>open legion 5 pro</span>
-            <span aria-hidden="true">&darr;</span>
-          </button>
-        </div>
-
-        <div id="landing-links" class="landing-links"></div>
-      </footer>
+    <div class="hero-bottomline">
+      <a class="hero-scroll-cue" href="#page-timeline">
+        <span>SCROLL TO EXPLORE · PILOT SUPER &amp; LEGION 5 PRO</span>
+        <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+      </a>
+      <span class="hero-coords">13.0108&deg; N · 74.7943&deg; E</span>
     </div>
   </main>
 
-  <!-- ========================================================================
-       ACT II: THE ETHER TRACE (SURREAL TIMELINE + KERNEL SIGNAL MINIGAME)
-       ======================================================================== -->
-  <section id="page-timeline" class="timeline-section" aria-label="Chronicle timeline and Linux signal minigame">
-    <div class="timeline-shell">
-      <header class="timeline-header">
-        <div>
-          <div class="timeline-act-eyebrow">ACT II &middot; INTERACTIVE CHRONICLE &amp; BUS ENGINE</div>
-          <h2 class="timeline-title">The Ether <em>Trace</em></h2>
+  <section id="page-timeline" class="pen-timeline" aria-label="Exploded view and engineering experience">
+    <div class="pen-sticky">
+      <div class="pen-stage">
+        <div class="pen-heading"><span>ACT II / THE OBJECT</span><h2>Built to<br><em>come apart.</em></h2></div>
+        <canvas id="pen-canvas" class="pen-canvas" aria-label="Three-dimensional exploded Pilot Super fountain pen"></canvas>
+        <svg id="pen-pointer-svg" class="pen-pointer-svg" aria-hidden="true">
+          <defs>
+            <filter id="pointer-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <circle id="pointer-dot" cx="0" cy="0" r="3.5" fill="#FF7A00" filter="url(#pointer-glow)" />
+          <polyline id="pointer-line" fill="none" stroke="#FF7A00" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" filter="url(#pointer-glow)" points="0,0 0,0" />
+          <polyline id="pointer-arrow" fill="none" stroke="#FF7A00" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" points="0,0 0,0 0,0" />
+        </svg>
+        <article class="active-milestone" id="active-milestone" aria-live="polite" aria-atomic="true">
+          <small id="milestone-tag">01 / CAP</small>
+          <h3 id="milestone-title">NITK Surathkal &amp; Hackathons</h3>
+          <p id="milestone-body">B.Tech in Electronics and Communication Engineering at NITK. SPIC MACAY technical team, Smart India Hackathon, and Top 10 finalist in ISTE's hardware hackathon.</p>
+        </article>
+        <div class="pen-progress" aria-label="Timeline stage indicator">
+          <span class="pen-progress-label">PILOT SUPER · EXPLODED VIEW</span>
+          <span class="pen-progress-count" id="pen-progress-count">01 — 04</span>
         </div>
-        <p class="timeline-lead">
-          No cars on a highway &mdash; pilot a luminous kernel interrupt (<code>PID 0x01</code>) across a 4-rail Linux, Verilog RTL, and packet bus. Evade <code>SIGSEGV</code> &amp; corrupted frames, harvest syscall pearls &amp; clock edges, and decrypt each era of the chronicle.
-        </p>
-      </header>
-
-      <div class="trace-stage" id="trace-stage">
-        <span class="trace-reticle tl" aria-hidden="true"></span>
-        <span class="trace-reticle tr" aria-hidden="true"></span>
-        <span class="trace-reticle bl" aria-hidden="true"></span>
-        <span class="trace-reticle br" aria-hidden="true"></span>
-
-        <!-- Top Telemetry & Controls -->
-        <div class="trace-hud-top">
-          <div class="trace-telemetry">
-            <div class="tele-stat">
-              <span class="tele-label">ERA</span>
-              <span class="tele-val is-gold" id="trace-hud-era">I &middot; SHELL</span>
-            </div>
-            <div class="tele-stat">
-              <span class="tele-label">CLK</span>
-              <span class="tele-val is-cyan" id="trace-hud-clk">1.20 GHz</span>
-            </div>
-            <div class="tele-stat">
-              <span class="tele-label">PKTS</span>
-              <span class="tele-val" id="trace-hud-score">0000</span>
-            </div>
-            <div class="tele-stat" title="Chain syscall pearls to raise your multiplier">
-              <span class="tele-label">CHAIN</span>
-              <span class="tele-val" id="trace-hud-combo">x1</span>
-            </div>
-            <div class="tele-stat" title="Best run on this device">
-              <span class="tele-label">BEST</span>
-              <span class="tele-val is-violet" id="trace-hud-best">0000</span>
-            </div>
-            <div class="tele-stat">
-              <span class="tele-label">INT</span>
-              <span class="tele-val is-rose" id="trace-hud-hp">3/3</span>
-            </div>
-            <div class="capacitor-wrap" title="Collect orbs to charge ICMP / CLK Pulse (Space)">
-              <span class="tele-label">CAP</span>
-              <div class="capacitor-bar"><div class="capacitor-fill" id="trace-cap-fill"></div></div>
-            </div>
-          </div>
-
-          <div class="trace-controls">
-            <button id="trace-play-btn" class="trace-btn is-primary" type="button">PAUSE</button>
-            <button id="trace-auto-btn" class="trace-btn" type="button">AUTO-PILOT: OFF</button>
-            <button id="trace-pulse-btn" class="trace-btn" type="button">ICMP PULSE</button>
-            <button id="trace-audio-btn" class="trace-btn" type="button">AUDIO: OFF</button>
-            <button id="trace-reset-btn" class="trace-btn" type="button">REBOOT</button>
-          </div>
-        </div>
-
-        <!-- 60fps 4-Bus Surreal Canvas -->
-        <div class="trace-canvas-wrap" id="trace-canvas-wrap" tabindex="0" aria-label="Linux signal runner minigame canvas. Use W/S or Arrow Up/Down to switch rails, Space to emit ICMP pulse.">
-          <canvas id="trace-canvas" class="trace-canvas"></canvas>
-          <div id="trace-toast" class="trace-overlay-toast" role="status" aria-live="polite">ERA I DECRYPTED</div>
-
-          <div id="trace-panic-overlay" class="trace-panic-overlay" aria-hidden="true">
-            <div class="panic-title">Kernel Panic &mdash; 0xDEAD</div>
-            <p class="panic-sub" id="trace-panic-msg">Three malformed interrupts breached ring 0. Reboot the trace or switch to Auto-Pilot to glide through the chronicle.</p>
-            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:center;">
-              <button id="trace-panic-reboot-btn" class="trace-btn is-primary" type="button">REBOOT PID 0x01</button>
-              <button id="trace-panic-auto-btn" class="trace-btn is-active" type="button">ENABLE AUTO-PILOT</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Keybinds & Touch Controls -->
-        <div class="trace-hud-bottom">
-          <div class="trace-keybinds">
-            <span><span class="keycap">&uarr;</span><span class="keycap">&darr;</span> / <span class="keycap">W</span><span class="keycap">S</span> switch bus rail (or click rail)</span>
-            <span><span class="keycap">&rarr;</span> overclock</span>
-            <span><span class="keycap">SPACE</span> ICMP shockwave (at 50% CAP)</span>
-            <span><span class="keycap">P</span> pause</span>
-          </div>
-          <div class="trace-touch-pad">
-            <button id="trace-up-btn" class="trace-btn" type="button" aria-label="Move signal up a rail">&uarr; RAIL</button>
-            <button id="trace-down-btn" class="trace-btn" type="button" aria-label="Move signal down a rail">&darr; RAIL</button>
-          </div>
-        </div>
-
-        <!-- Timeline Era Progress Ruler -->
-        <div class="era-ruler" id="era-ruler">
-          <div class="era-ruler-track"><div class="era-ruler-fill" id="era-ruler-fill"></div></div>
-          <!-- Populated dynamically by initTimelineEngine() -->
-        </div>
-      </div>
-
-      <!-- 5 Luxury Chronicle Cards -->
-      <div class="chronicle-grid" id="chronicle-grid" aria-label="Timeline eras">
-        <!-- Populated dynamically by initTimelineEngine() -->
-      </div>
-
-      <div class="timeline-footer-cue">
-        <span>Click any Era node or card to warp the signal directly &mdash; or continue to the hardware below.</span>
-        <button id="timeline-to-desk-btn" class="scroll-machine-btn" type="button">
-          <span>proceed to act III &middot; legion 5 pro</span>
-          <span aria-hidden="true">&darr;</span>
-        </button>
       </div>
     </div>
   </section>
@@ -3247,11 +3263,441 @@
   <!-- ========================================================================
        7. CONFIGURATION & LOGIC
        ======================================================================== -->
+
+  <footer class="site-footer"><span>JAIDEEP MUDIGOLAM</span><nav aria-label="Contact links"><a href="https://github.com/jaideep1163" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:hello@example.com">Email ↗</a></nav></footer>
+  <script type="module">
+    import * as THREE from "three";
+
+    const canvas = document.getElementById("pen-canvas");
+    const timeline = document.getElementById("page-timeline");
+    const stageEl = canvas?.parentElement;
+    if (canvas && timeline && stageEl) {
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.8));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const halfH = 580;
+      const camera = new THREE.OrthographicCamera(-halfH, halfH, halfH, -halfH, 1, 2400);
+      camera.position.set(0, 0, 1500);
+      camera.lookAt(0, 0, 0);
+
+      // Procedural studio environment map so brushed gold & lacquered green catch luxury metallic highlights.
+      const envCanvas = document.createElement("canvas");
+      envCanvas.width = 256; envCanvas.height = 128;
+      const ectx = envCanvas.getContext("2d");
+      const envGrad = ectx.createLinearGradient(0, 0, 0, 128);
+      envGrad.addColorStop(0, "#3a2e1f");
+      envGrad.addColorStop(0.35, "#191c1a");
+      envGrad.addColorStop(0.7, "#0d0f0e");
+      envGrad.addColorStop(1, "#21160d");
+      ectx.fillStyle = envGrad;
+      ectx.fillRect(0, 0, 256, 128);
+      ectx.fillStyle = "rgba(255, 232, 186, 0.85)";
+      ectx.fillRect(36, 16, 48, 88);
+      ectx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      ectx.fillRect(142, 22, 26, 76);
+      ectx.fillStyle = "rgba(255, 122, 0, 0.55)";
+      ectx.fillRect(204, 30, 22, 68);
+      const envTex = new THREE.CanvasTexture(envCanvas);
+      envTex.mapping = THREE.EquirectangularReflectionMapping;
+      envTex.colorSpace = THREE.SRGBColorSpace;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromEquirectangular(envTex).texture;
+      envTex.dispose();
+      pmrem.dispose();
+
+      scene.add(new THREE.HemisphereLight(0xf1efe8, 0x11120f, 1.15));
+      const key = new THREE.DirectionalLight(0xffe6b3, 2.8); key.position.set(-380, 420, 680); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xff7a00, 1.9); rim.position.set(380, -90, -220); scene.add(rim);
+      const fill = new THREE.PointLight(0xffffff, 1.4, 1400); fill.position.set(160, 140, 560); scene.add(fill);
+
+      const penGroup = new THREE.Group();
+      penGroup.name = "penGroup";
+      penGroup.rotation.z = THREE.MathUtils.degToRad(-28);
+      penGroup.position.x = -210;
+      scene.add(penGroup);
+
+      const green = new THREE.MeshPhysicalMaterial({ color: 0x143d29, metalness: 0.28, roughness: 0.22, clearcoat: 0.94, clearcoatRoughness: 0.14 });
+      const greenSection = new THREE.MeshPhysicalMaterial({ color: 0x143d29, metalness: 0.24, roughness: 0.24, clearcoat: 0.9, clearcoatRoughness: 0.16 });
+      const gold = new THREE.MeshPhysicalMaterial({ color: 0xd4a359, metalness: 0.88, roughness: 0.22, clearcoat: 0.65, clearcoatRoughness: 0.2 });
+      const darkGold = new THREE.MeshStandardMaterial({ color: 0x62441e, metalness: 0.78, roughness: 0.34 });
+      const blackFeed = new THREE.MeshStandardMaterial({ color: 0x0b0c0c, metalness: 0.12, roughness: 0.48 });
+      const inkMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0xff7a00,
+        emissive: 0xff5a00,
+        emissiveIntensity: 0,
+        transparent: true,
+        opacity: 0,
+        roughness: 0.16,
+        metalness: 0.04,
+        transmission: 0.22
+      });
+      const inkCoreMaterial = new THREE.MeshBasicMaterial({ color: 0xffa64d, transparent: true, opacity: 0 });
+
+      const addMesh = (geometry, material, group, position = [0, 0, 0]) => {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(...position);
+        group.add(mesh);
+        return mesh;
+      };
+      const addLathe = (profile, material, group, segments = 64) =>
+        addMesh(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments), material, group);
+      const addTorusY = (radius, tube, material, group, y, z = 0) => {
+        const mesh = addMesh(new THREE.TorusGeometry(radius, tube, 12, 64), material, group, [0, y, z]);
+        mesh.rotation.x = Math.PI / 2;
+        return mesh;
+      };
+
+      const createCurvedNibGeometry = () => {
+        const yStart = 114;
+        const yEnd = 218;
+        const holeY = 166;
+        const holeR = 2.6;
+        const arcR = 14.2;
+        const zCenter = -1.5;
+        const thickness = 1.65;
+        const slitHalf = 0.42;
+
+        const profile = [
+          [114, 8.2],
+          [132, 9.8],
+          [146, 11.0],
+          [160, 13.0],
+          [172, 11.4],
+          [192, 6.8],
+          [208, 3.1],
+          [218, 0.55]
+        ];
+        const halfWidthAt = (y) => {
+          for (let i = 0; i < profile.length - 1; i++) {
+            const [y0, w0] = profile[i];
+            const [y1, w1] = profile[i + 1];
+            if (y <= y1) {
+              const t = THREE.MathUtils.clamp((y - y0) / (y1 - y0), 0, 1);
+              return THREE.MathUtils.lerp(w0, w1, t);
+            }
+          }
+          return 0.55;
+        };
+        const innerGapAt = (y) => {
+          const dy = y - holeY;
+          if (Math.abs(dy) < holeR) {
+            return Math.max(slitHalf, Math.sqrt(Math.max(0, holeR * holeR - dy * dy)));
+          }
+          return y >= holeY ? slitHalf : 0;
+        };
+
+        const ys = [];
+        for (let i = 0; i <= 48; i++) ys.push(THREE.MathUtils.lerp(yStart, yEnd, i / 48));
+        [holeY - holeR, holeY - holeR * 0.7, holeY, holeY + holeR * 0.7, holeY + holeR].forEach((hy) => {
+          if (!ys.some((v) => Math.abs(v - hy) < 0.25)) ys.push(hy);
+        });
+        ys.sort((a, b) => a - b);
+
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+        const uSteps = 8;
+        const arcPoint = (xArc, y, rOffset) => {
+          const r = arcR + rOffset;
+          const theta = xArc / arcR;
+          return [r * Math.sin(theta), y, zCenter + r * Math.cos(theta)];
+        };
+        const pushQuad = (a, b, c, d, flip) => {
+          if (flip) indices.push(a, c, b, a, d, c);
+          else indices.push(a, b, c, a, c, d);
+        };
+
+        const addTineSide = (sideSign) => {
+          const rows = ys.length;
+          const cols = uSteps + 1;
+          const baseOuter = positions.length / 3;
+          for (let r = 0; r < rows; r++) {
+            const y = ys[r];
+            const wOut = halfWidthAt(y);
+            const wIn = innerGapAt(y);
+            for (let c = 0; c < cols; c++) {
+              const xArc = sideSign * THREE.MathUtils.lerp(wIn, wOut, c / uSteps);
+              positions.push(...arcPoint(xArc, y, thickness * 0.5));
+              uvs.push((xArc + 14) / 28, (y - yStart) / (yEnd - yStart));
+            }
+          }
+          const baseInner = positions.length / 3;
+          for (let r = 0; r < rows; r++) {
+            const y = ys[r];
+            const wOut = halfWidthAt(y);
+            const wIn = innerGapAt(y);
+            for (let c = 0; c < cols; c++) {
+              const xArc = sideSign * THREE.MathUtils.lerp(wIn, wOut, c / uSteps);
+              positions.push(...arcPoint(xArc, y, -thickness * 0.5));
+              uvs.push((xArc + 14) / 28, (y - yStart) / (yEnd - yStart));
+            }
+          }
+          for (let r = 0; r < rows - 1; r++) {
+            for (let c = 0; c < cols - 1; c++) {
+              const o00 = baseOuter + r * cols + c;
+              pushQuad(o00, o00 + 1, o00 + cols + 1, o00 + cols, sideSign < 0);
+              const i00 = baseInner + r * cols + c;
+              pushQuad(i00, i00 + 1, i00 + cols + 1, i00 + cols, sideSign > 0);
+            }
+            const eo0 = baseOuter + r * cols + (cols - 1);
+            const ei0 = baseInner + r * cols + (cols - 1);
+            pushQuad(eo0, ei0, ei0 + cols, eo0 + cols, sideSign < 0);
+            const so0 = baseOuter + r * cols;
+            const si0 = baseInner + r * cols;
+            pushQuad(so0, si0, si0 + cols, so0 + cols, sideSign > 0);
+          }
+          for (let c = 0; c < cols - 1; c++) {
+            pushQuad(baseOuter + c, baseInner + c, baseInner + c + 1, baseOuter + c + 1, sideSign < 0);
+            const topOff = (rows - 1) * cols;
+            pushQuad(baseOuter + topOff + c, baseInner + topOff + c, baseInner + topOff + c + 1, baseOuter + topOff + c + 1, sideSign > 0);
+          }
+        };
+
+        addTineSide(1);
+        addTineSide(-1);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      };
+
+      // All four groups are authored in unified assembled penGroup space (y = -320..+302)
+      // so every mating seam shares exact matching radii (34.0 at y = -10) with zero gaps when closed.
+
+      // 1. barrelMesh (Bottom: y = -320 to y = -10, matching r = 34.0 seam)
+      const barrelMesh = new THREE.Group();
+      barrelMesh.name = "barrelMesh";
+      penGroup.add(barrelMesh);
+      addLathe([
+        [0, -320], [11.5, -317], [17.5, -311], [20.5, -303.5], [20.5, -298],
+        [22.2, -294], [26.8, -252], [30.6, -195], [32.8, -120], [33.8, -50],
+        [34.0, -10], [26.5, -10], [26.5, -18], [0, -18]
+      ], green, barrelMesh);
+      // Slim brushed-gold end-finial ring flush on the tail taper.
+      addLathe([
+        [20.4, -304], [21.4, -303], [21.6, -300.5], [21.4, -298], [20.9, -297]
+      ], gold, barrelMesh);
+      // Precision barrel threads tucked inside the grip when closed.
+      addMesh(new THREE.CylinderGeometry(26.2, 26.2, 20, 48), darkGold, barrelMesh, [0, 0, 0]);
+      [-4, 1, 6].forEach((ty) => addTorusY(26.5, 0.75, darkGold, barrelMesh, ty));
+
+      // 2. gripAndInkGroup (Middle-Lower: semi-hooded grip y = -10..+146 + hidden Syahi ink reservoir y = -126..-10)
+      const gripAndInkGroup = new THREE.Group();
+      gripAndInkGroup.name = "gripAndInkGroup";
+      penGroup.add(gripAndInkGroup);
+      // Flush gold clutch ring meeting barrelMesh at y = -10 (r = 34.0).
+      addLathe([
+        [26.8, -10], [34.0, -10], [34.1, -8.5], [34.1, -6], [33.3, -5], [26.8, -5]
+      ], gold, gripAndInkGroup);
+      // Seamless forest-green semi-hooded grip section tapering smoothly to the nib opening.
+      addLathe([
+        [27.0, -5], [33.3, -5], [31.5, 6], [28.4, 38], [25.2, 74],
+        [22.4, 102], [19.8, 118], [17.2, 134], [14.8, 146], [11.8, 146],
+        [11.8, 128], [14.0, 90], [16.5, 10], [27.0, -5]
+      ], greenSection, gripAndInkGroup);
+      // Internal translucent ink reservoir (hidden inside barrel when closed, glowing Syahi #FF7A00 when separated).
+      addMesh(new THREE.CylinderGeometry(16.5, 16.5, 8, 36), darkGold, gripAndInkGroup, [0, -13, 0]);
+      const reservoir = addLathe([
+        [0, -126], [10.5, -122], [14.2, -110], [14.5, -24], [13.5, -16], [0, -16]
+      ], inkMaterial, gripAndInkGroup, 40);
+      const reservoirCore = addLathe([
+        [0, -118], [8.0, -113], [11.2, -98], [11.2, -30], [9.5, -22], [0, -22]
+      ], inkCoreMaterial, gripAndInkGroup, 32);
+      const inkGlowLight = new THREE.PointLight(0xff7a00, 0, 260);
+      inkGlowLight.position.set(0, -70, 44);
+      gripAndInkGroup.add(inkGlowLight);
+
+      // 3. nibAndFeedGroup (Middle-Upper: black ribbed feed + curved pointed gold nib with slit & breather hole)
+      const nibAndFeedGroup = new THREE.Group();
+      nibAndFeedGroup.name = "nibAndFeedGroup";
+      penGroup.add(nibAndFeedGroup);
+      const feedSpine = addLathe([
+        [0, 56], [7.8, 58], [8.6, 74], [8.6, 164], [7.0, 186], [4.0, 202], [1.4, 208], [0, 208]
+      ], blackFeed, nibAndFeedGroup, 36);
+      feedSpine.position.z = -1.5;
+      for (let fy = 98; fy <= 162; fy += 7) {
+        addTorusY(8.9, 1.05, blackFeed, nibAndFeedGroup, fy, -1.5);
+      }
+      addMesh(createCurvedNibGeometry(), gold, nibAndFeedGroup);
+      // Iridium tipping ball at nib point.
+      addMesh(new THREE.SphereGeometry(1.3, 16, 12), gold, nibAndFeedGroup, [0, 218, 12.7]);
+      // Curved PILOT imprint on the gold nib face.
+      const nibStampCanvas = document.createElement("canvas");
+      nibStampCanvas.width = 256; nibStampCanvas.height = 64;
+      const nctx = nibStampCanvas.getContext("2d");
+      nctx.clearRect(0, 0, 256, 64);
+      nctx.fillStyle = "#5c3d19";
+      nctx.font = "600 32px Georgia";
+      nctx.textAlign = "center";
+      nctx.textBaseline = "middle";
+      nctx.fillText("PILOT", 128, 32);
+      const nibStampTex = new THREE.CanvasTexture(nibStampCanvas);
+      nibStampTex.colorSpace = THREE.SRGBColorSpace;
+      const nibStampGeo = new THREE.CylinderGeometry(15.2, 15.2, 5.5, 24, 1, true, -0.45, 0.9);
+      const nibStamp = addMesh(nibStampGeo, new THREE.MeshBasicMaterial({ map: nibStampTex, transparent: true, toneMapped: false, depthWrite: false }), nibAndFeedGroup, [0, 152, -1.5]);
+      nibStamp.renderOrder = 2;
+
+      // 4. capGroup (Top: brushed-gold slip-cap sliding flush down to y = -10 over nib and grip)
+      const capGroup = new THREE.Group();
+      capGroup.name = "capGroup";
+      penGroup.add(capGroup);
+      // Outer brushed-gold slip-cap shaft + stepped crown + watertight inner sleeve wall.
+      addLathe([
+        [30.5, 255], [30.5, -10], [34.0, -10], [34.0, 16], [33.4, 90], [32.0, 185], [30.2, 266],
+        [25.6, 280], [23.6, 280], [23.6, 288], [25.2, 288], [23.0, 296], [14.0, 300.5], [0, 302]
+      ], gold, capGroup);
+      // Engraved PILOT band with raised trim rings.
+      addLathe([
+        [34.0, -9], [34.6, -8.5], [34.6, -5.5], [34.2, -5], [34.2, 12],
+        [34.6, 12.5], [34.6, 15.5], [34.0, 16]
+      ], darkGold, capGroup);
+      const bandCanvas = document.createElement("canvas");
+      bandCanvas.width = 512; bandCanvas.height = 96;
+      const bctx = bandCanvas.getContext("2d");
+      bctx.clearRect(0, 0, 512, 96);
+      bctx.fillStyle = "#1d140c";
+      bctx.font = "600 54px Georgia";
+      bctx.textAlign = "center";
+      bctx.textBaseline = "middle";
+      bctx.fillText("PILOT", 256, 48);
+      const bandTex = new THREE.CanvasTexture(bandCanvas);
+      bandTex.colorSpace = THREE.SRGBColorSpace;
+      const bandWordmark = addMesh(
+        new THREE.CylinderGeometry(34.45, 34.45, 14, 48, 1, true, -0.54, 1.08),
+        new THREE.MeshBasicMaterial({ map: bandTex, transparent: true, toneMapped: false, depthWrite: false }),
+        capGroup,
+        [0, 3.5, 0]
+      );
+      bandWordmark.renderOrder = 2;
+      // Stepped dark-gold crown collar ring.
+      addLathe([[23.4, 280], [24.2, 280.5], [24.2, 287.5], [23.4, 288]], darkGold, capGroup);
+      // Sleek side pocket clip anchored cleanly under the stepped crown.
+      const clipCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(24.5, 284, 3.5),
+        new THREE.Vector3(35.5, 276, 4.5),
+        new THREE.Vector3(38.8, 240, 4.5),
+        new THREE.Vector3(38.5, 155, 4.5),
+        new THREE.Vector3(36.2, 74, 4.5),
+        new THREE.Vector3(34.6, 62, 4.0)
+      ]);
+      addMesh(new THREE.TubeGeometry(clipCurve, 48, 2.7, 12, false), gold, capGroup);
+      addMesh(new THREE.SphereGeometry(3.8, 18, 14), gold, capGroup, [34.6, 62, 4.0]);
+
+      // Component anchor points (in each group's local space) for the #FF7A00 pointer line.
+      const makeAnchor = (parent, x, y, z = 0) => {
+        const obj = new THREE.Object3D();
+        obj.position.set(x, y, z);
+        parent.add(obj);
+        return obj;
+      };
+      const stageAnchors = [
+        makeAnchor(capGroup, 35, 145, 0),          // 01 / CAP
+        makeAnchor(nibAndFeedGroup, 13, 182, 9),   // 02 / NIB & FEED
+        makeAnchor(gripAndInkGroup, 16, -68, 0),   // 03 / GRIP & RESERVOIR
+        makeAnchor(barrelMesh, 34, -155, 0)        // 04 / BARREL
+      ];
+
+      const smooth = (a, b, x) => {
+        const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const updateScrollModel = (p) => {
+        // Strictly translate components along penGroup's local Y-axis; reassemble cleanly at the end.
+        const reopen = 1 - smooth(0.84, 0.98, p);
+        capGroup.position.y = (238 * smooth(0.02, 0.22, p) + 92 * smooth(0.26, 0.46, p) + 8 * smooth(0.74, 0.83, p)) * reopen;
+        nibAndFeedGroup.position.y = (92 * smooth(0.26, 0.46, p) + 8 * smooth(0.74, 0.83, p)) * reopen;
+        gripAndInkGroup.position.y = (-10 * smooth(0.50, 0.70, p)) * reopen;
+        barrelMesh.position.y = (-170 * smooth(0.50, 0.70, p) - 22 * smooth(0.74, 0.83, p)) * reopen;
+
+        const reveal = smooth(0.49, 0.68, p) * reopen;
+        inkMaterial.opacity = 0.86 * reveal;
+        inkMaterial.emissiveIntensity = 1.65 * reveal;
+        inkCoreMaterial.opacity = 0.72 * reveal;
+        inkGlowLight.intensity = 2.6 * reveal;
+        reservoir.visible = reveal > 0.01;
+        reservoirCore.visible = reveal > 0.01;
+
+        penGroup.rotation.y = reduced ? 0 : Math.sin(performance.now() * 0.00028) * 0.028;
+      };
+      window.updatePilotPen = updateScrollModel;
+
+      const pointerDot = document.getElementById("pointer-dot");
+      const pointerLine = document.getElementById("pointer-line");
+      const pointerArrow = document.getElementById("pointer-arrow");
+      const milestoneEl = document.getElementById("active-milestone");
+      const tmpVec = new THREE.Vector3();
+
+      const updatePointerLine = () => {
+        if (!pointerDot || !pointerLine || !pointerArrow || !milestoneEl) return;
+        const stageRect = stageEl.getBoundingClientRect();
+        const mileRect = milestoneEl.getBoundingClientRect();
+        if (!stageRect.width || !stageRect.height) return;
+
+        penGroup.updateMatrixWorld(true);
+        const idx = THREE.MathUtils.clamp(window.penActiveStage ?? 0, 0, 3);
+        stageAnchors[idx].getWorldPosition(tmpVec);
+        tmpVec.project(camera);
+
+        const ax = (tmpVec.x * 0.5 + 0.5) * stageRect.width;
+        const ay = (-tmpVec.y * 0.5 + 0.5) * stageRect.height;
+        const tx = Math.max(ax + 24, mileRect.left - stageRect.left - 18);
+        const ty = mileRect.top - stageRect.top + Math.min(44, mileRect.height * 0.28);
+        const elbowX = ax + Math.min(54, Math.max(16, (tx - ax) * 0.36));
+
+        pointerDot.setAttribute("cx", ax.toFixed(1));
+        pointerDot.setAttribute("cy", ay.toFixed(1));
+        pointerLine.setAttribute("points", `${ax.toFixed(1)},${ay.toFixed(1)} ${elbowX.toFixed(1)},${ty.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`);
+        pointerArrow.setAttribute("points", `${(tx - 6).toFixed(1)},${(ty - 4).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} ${(tx - 6).toFixed(1)},${(ty + 4).toFixed(1)}`);
+      };
+
+      const resize = () => {
+        const rect = stageEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        renderer.setSize(rect.width, rect.height, false);
+        const aspect = rect.width / rect.height;
+        camera.left = -halfH * aspect;
+        camera.right = halfH * aspect;
+        camera.top = halfH;
+        camera.bottom = -halfH;
+        camera.updateProjectionMatrix();
+
+        const isMobile = innerWidth < 700;
+        penGroup.position.x = -halfH * aspect * (isMobile ? 0.34 : 0.22);
+        penGroup.scale.setScalar(isMobile ? Math.min(0.62, Math.max(0.42, aspect * 1.1)) : Math.min(1, aspect / 1.38));
+        updatePointerLine();
+      };
+      const observer = new ResizeObserver(resize);
+      observer.observe(stageEl);
+      resize();
+
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const draw = () => {
+        updateScrollModel(window.penScrollProgress || 0);
+        renderer.render(scene, camera);
+        updatePointerLine();
+        if (!reduced) requestAnimationFrame(draw);
+      };
+      window.addEventListener("scroll", () => {
+        if (reduced) {
+          updateScrollModel(window.penScrollProgress || 0);
+          renderer.render(scene, camera);
+          updatePointerLine();
+        }
+      }, { passive: true });
+      draw();
+    }
+  </script>
   <script>
     /* ==========================================================================
        0. THEME TOKENS (read from CSS custom properties so canvas + DOM stay in sync)
        ========================================================================== */
-    const THEMES = ["volt", "neon", "ember", "gilt"];
+    const THEMES = ["gilt"];
     const TH = {};
 
     function readTheme() {
@@ -3295,7 +3741,7 @@
         const cur = THEMES.indexOf(document.documentElement.dataset.theme);
         setTheme(THEMES[(cur + 1) % THEMES.length]);
       });
-      setTheme(THEMES.includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : "volt");
+      setTheme("gilt");
     }
 
     /* ==========================================================================
@@ -3474,50 +3920,11 @@
       },
 
       projects: [
-        {
-          id: "packet-wraith",
-          folderName: "packet-wraith",
-          name: "PacketWraith",
-          oneLiner: "Zero-dependency Linux raw-socket anomaly sniffer & ethereal waveform visualizer.",
-          techStack: ["Rust", "AF_PACKET", "Linux", "Canvas API"],
-          githubUrl: "https://github.com/example/packet-wraith",
-          liveUrl: "https://example.com/packet-wraith",
-          accent: "#8ed6ff",
-          readme: `# PacketWraith\n\nA lightweight Linux raw-socket inspector that classifies anomalous SYN bursts, malformed headers, and covert beacons in real time.\n\nHighlights:\n- Captures directly via AF_PACKET ring buffers at wire speed\n- Entropy scoring for encrypted vs. tunneled payloads\n- Minimalist telemetry UI with < 14MB RSS footprint`,
-        },
-        {
-          id: "verilog-uart-core",
-          folderName: "verilog-uart-core",
-          name: "Verilog UART + FIFO Core",
-          oneLiner: "Synthesizable parameterized UART transceiver with dual-clock FIFO & AXI-lite wrapper.",
-          techStack: ["Verilog", "SystemVerilog", "GTKWave", "FPGA"],
-          githubUrl: "https://github.com/example/verilog-uart-core",
-          liveUrl: "https://example.com/verilog-uart",
-          accent: "#d9c094",
-          readme: `# Verilog UART + FIFO Core\n\nClean synchronous RTL UART transmitter/receiver built with 16x oversampling, parity checking, and metastability-hardened dual-flip-flop synchronizers.\n\nHighlights:\n- Zero-latch clean synthesis across FPGA toolchains\n- Self-checking SystemVerilog testbench with randomized framing faults\n- Configurable baud divisor & AXI4-Lite register map`,
-        },
-        {
-          id: "rtos-watchdog",
-          folderName: "rtos-watchdog",
-          name: "RTOS Interrupt Watchdog",
-          oneLiner: "Deterministic bare-metal task profiler & SPI/UART fault-injection logger.",
-          techStack: ["Embedded C", "ARM Cortex-M", "SPI / UART", "GDB"],
-          githubUrl: "https://github.com/example/rtos-watchdog",
-          liveUrl: "https://example.com/rtos-watchdog",
-          accent: "#7ee2a8",
-          readme: `# RTOS Interrupt Watchdog\n\nMicrosecond-resolution hardware timer profiler that detects priority inversion, stack watermarks, and missed deadlines on resource-constrained MCUs.\n\nHighlights:\n- Lock-free ring buffer dumped over DMA UART\n- Sub-2% CPU overhead during continuous tracing\n- Built-in fault injection hooks for resilience testing`,
-        },
-        {
-          id: "ether-dotfiles",
-          folderName: "ether-dotfiles",
-          name: "Ether Dotfiles & Rice",
-          oneLiner: "Surreal obsidian Fedora GNOME, Neovim & Kitty configuration managed via declarative symlinks.",
-          techStack: ["Fedora 41", "GNOME", "Lua", "Shell"],
-          githubUrl: "https://github.com/example/ether-dotfiles",
-          liveUrl: "https://example.com/ether-dotfiles",
-          accent: "#b69eff",
-          readme: `# Ether Dotfiles & Rice\n\nDeclarative Fedora Workstation setup tuned for the 16:10 Lenovo Legion 5 Pro — pairing low-glare obsidian palettes with instant keyboard ergonomics.\n\nHighlights:\n- Atomic symlink deployment with instant rollback\n- Custom Wayland blur & Kitty monochrome typography\n- Integrated Pomodoro & system telemetry scripts`,
-        },
+        { id: "rp2040-pulse", folderName: "rp2040-pulse", name: "RP2040 Smartwatch Pulse Reader", oneLiner: "Bare-metal C++ DSP firmware on Raspberry Pi Pico using integer-only arithmetic within a 512-byte EngineState budget.", techStack: ["C++", "RP2040", "DSP", "Bare metal"], githubUrl: "https://github.com/jaideep1163", liveUrl: "", accent: "#D4A359", readme: `# RP2040 Smartwatch Pulse Reader\n\nBare-metal C++ DSP firmware on Raspberry Pi Pico using integer-only arithmetic within a 512-byte EngineState budget.` },
+        { id: "tingle", folderName: "tingle", name: "Tingle", oneLiner: "Full-stack real-time platform for live communication and collaboration.", techStack: ["Next.js", "TypeScript", "Socket.IO", "WebRTC", "Redis"], githubUrl: "https://github.com/jaideep1163", liveUrl: "", accent: "#D4A359", readme: `# Tingle\n\nFull-stack real-time platform for live communication and collaboration.` },
+        { id: "krishidrishti", folderName: "krishidrishti", name: "KrishiDrishti", oneLiner: "AI crop disease detection web application with English, Hindi, and Kannada support.", techStack: ["AI", "Web", "Multilingual"], githubUrl: "https://github.com/jaideep1163", liveUrl: "", accent: "#D4A359", readme: `# KrishiDrishti\n\nAI crop disease detection web application with English, Hindi, and Kannada support.` },
+        { id: "ebpf-experiments", folderName: "ebpf-experiments", name: "eBPF Linux Kernel Experiments", oneLiner: "Linux syscall and packet monitoring tools developed on Fedora Workstation.", techStack: ["eBPF", "Linux", "Fedora"], githubUrl: "https://github.com/jaideep1163", liveUrl: "", accent: "#D4A359", readme: `# eBPF Linux Kernel Experiments\n\nLinux syscall and packet monitoring tools developed on Fedora Workstation.` },
+        { id: "consultancy-platform", folderName: "consultancy-platform", name: "Consultancy Web Platform", oneLiner: "Live production website designed, built, and deployed for a business consultancy.", techStack: ["Web", "Production", "Deployment"], githubUrl: "https://github.com/jaideep1163", liveUrl: "", accent: "#D4A359", readme: `# Consultancy Web Platform\n\nLive production website designed, built, and deployed for a business consultancy.` }
       ],
     };
 
@@ -3575,6 +3982,7 @@
     function initPortraitDrop() {
       const col = document.getElementById("photo-col");
       const wrap = document.getElementById("portrait-wrap");
+      if (!col || !wrap) return;
 
       ["dragenter", "dragover"].forEach((evt) => {
         col.addEventListener(evt, (e) => {
@@ -3660,29 +4068,28 @@
 
     function renderAboutPage() {
       const p = PORTFOLIO_CONFIG.personal;
-      document.title = `${p.name} — Silicon, Packets & Surreal Machines`;
+      document.title = `${p.name} — Electronics, Firmware & Systems`;
 
       const heroNameEl = document.getElementById("hero-name");
       if (p.name === "Jaideep") {
-        heroNameEl.innerHTML = `Jai<span class="name-italic">deep</span>`;
+        heroNameEl.innerHTML = `Jaideep<br><em>Mudigolam</em>`;
       } else {
         heroNameEl.textContent = p.name;
       }
 
-      document.getElementById("hero-location").textContent = p.location;
-      document.getElementById("hero-subhead").textContent = p.subhead;
-      document.getElementById("hero-bio").textContent = p.bio;
+      if (document.getElementById("hero-location")) document.getElementById("hero-location").textContent = p.location;
+      if (document.getElementById("hero-subhead")) document.getElementById("hero-subhead").textContent = "Embedded systems, bare-metal C++, Verilog RTL, and full-stack engineering.";
 
-      renderPortrait();
-      renderTwoTruthsOneLie();
+      if (document.getElementById("portrait-wrap")) renderPortrait();
+      if (document.getElementById("ttol-list")) renderTwoTruthsOneLie();
 
-      document.getElementById("ttol-reset-btn").addEventListener("click", renderTwoTruthsOneLie);
-      document.getElementById("ttol-next-btn").addEventListener("click", () => {
+      document.getElementById("ttol-reset-btn")?.addEventListener("click", renderTwoTruthsOneLie);
+      document.getElementById("ttol-next-btn")?.addEventListener("click", () => {
         ttolRound = (ttolRound + 1) % p.twoTruthsOneLie.length;
         renderTwoTruthsOneLie();
       });
 
-      document.getElementById("bits-list").innerHTML = p.bits
+      if (document.getElementById("bits-list")) document.getElementById("bits-list").innerHTML = p.bits
         .map(
           (b) => `
           <div class="bit-row">
@@ -3692,7 +4099,7 @@
         )
         .join("");
 
-      document.getElementById("landing-links").innerHTML = `
+      if (document.getElementById("landing-links")) document.getElementById("landing-links").innerHTML = `
         <a href="${escapeHtml(p.githubProfile)}" target="_blank" rel="noopener noreferrer">github</a>
         <a href="mailto:${escapeHtml(p.email)}">email</a>
       `;
@@ -4817,23 +5224,23 @@
     function initScrollAndTriggers() {
       const timelineSection = document.getElementById("page-timeline");
 
-      document.getElementById("jump-to-timeline-btn").addEventListener("click", () => {
+      document.getElementById("jump-to-timeline-btn")?.addEventListener("click", () => {
         timelineSection.scrollIntoView({ behavior: "smooth" });
       });
 
-      document.getElementById("scroll-to-timeline-btn").addEventListener("click", () => {
+      document.getElementById("scroll-to-timeline-btn")?.addEventListener("click", () => {
         timelineSection.scrollIntoView({ behavior: "smooth" });
       });
 
-      document.getElementById("jump-to-laptop-btn").addEventListener("click", () => {
+      document.getElementById("jump-to-laptop-btn")?.addEventListener("click", () => {
         deskSection.scrollIntoView({ behavior: "smooth" });
       });
 
-      document.getElementById("scroll-to-desk-btn").addEventListener("click", () => {
+      document.getElementById("scroll-to-desk-btn")?.addEventListener("click", () => {
         deskSection.scrollIntoView({ behavior: "smooth" });
       });
 
-      document.getElementById("timeline-to-desk-btn").addEventListener("click", () => {
+      document.getElementById("timeline-to-desk-btn")?.addEventListener("click", () => {
         deskSection.scrollIntoView({ behavior: "smooth" });
       });
 
@@ -5885,6 +6292,236 @@
       });
     }
 
+    function initPenScroll() {
+      const section = document.getElementById("page-timeline");
+      const panel = document.getElementById("active-milestone");
+      const countEl = document.getElementById("pen-progress-count");
+      const tagEl = document.getElementById("milestone-tag");
+      const titleEl = document.getElementById("milestone-title");
+      const bodyEl = document.getElementById("milestone-body");
+      if (!section || !panel || !tagEl || !titleEl || !bodyEl) return;
+
+      const stages = [
+        { tag: "01 / CAP", title: "NITK Surathkal & Hackathons", body: "B.Tech in Electronics and Communication Engineering at NITK. SPIC MACAY technical team, Smart India Hackathon, and Top 10 finalist in ISTE's hardware hackathon." },
+        { tag: "02 / NIB & FEED", title: "e-Yantra & Bare-Metal RP2040", body: "Competing in IIT Bombay's e-Yantra Robotics Competition (Team eYRC#6549). Building integer-only heart-rate DSP firmware on RP2040 within a 512-byte EngineState budget." },
+        { tag: "03 / GRIP & RESERVOIR", title: "Verilog RTL & Physical Prototyping", body: "Designing digital logic in Verilog RTL and building hardware prototypes, including an acrylic-and-wood spiral LED desk lamp with QR-linked product documentation." },
+        { tag: "04 / BARREL", title: "Linux & Full-Stack Systems", body: "Shipping real-time applications with Next.js, TypeScript, WebRTC, and Redis on a dual-booted Fedora Workstation and Windows 11 setup." }
+      ];
+
+      const applyStageContent = (idx) => {
+        const stage = stages[idx];
+        tagEl.textContent = stage.tag;
+        titleEl.textContent = stage.title;
+        bodyEl.textContent = stage.body;
+        if (countEl) countEl.textContent = `0${idx + 1} — 04`;
+      };
+
+      let active = -1;
+      let stageSwap = 0;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const update = () => {
+        const rect = section.getBoundingClientRect();
+        const span = Math.max(1, section.offsetHeight - innerHeight);
+        const progress = Math.max(0, Math.min(1, -rect.top / span));
+        window.penScrollProgress = progress;
+        const next = Math.min(3, Math.floor(progress * 4));
+        window.penActiveStage = next;
+
+        if (next !== active) {
+          const isInitial = active === -1;
+          active = next;
+          window.clearTimeout(stageSwap);
+          if (isInitial || reduced) {
+            applyStageContent(next);
+            panel.classList.remove("is-changing");
+          } else {
+            panel.classList.add("is-changing");
+            stageSwap = window.setTimeout(() => {
+              applyStageContent(next);
+              panel.classList.remove("is-changing");
+            }, 130);
+          }
+        }
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    }
+
+    function initHeroHardwareRig() {
+      const hero = document.getElementById("page-about");
+      const rig = document.getElementById("hardware-rig");
+      const canvas = document.getElementById("ascii-portrait-canvas");
+      const gpio = document.getElementById("rpi-gpio");
+      if (gpio && !gpio.children.length) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 40; i++) frag.appendChild(document.createElement("i"));
+        gpio.appendChild(frag);
+      }
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const RAMP = ".:+*#%@";
+      const ROWS = [
+        "                                                                ",
+        "                     ++*+++++*##     *+***++**                  ",
+        "                   +::+:++::::+:+*+*+:::::::+:++                ",
+        "                  +::::::.:::::::.:...::::::::::+               ",
+        "                 *:+::.::.::::::::....::.::::::::+              ",
+        "                *:::..::::.:.:::.....:....:::..:::*             ",
+        "              +::::.::...::...:::...:....::..::::::+            ",
+        "            :::::::::.....:::::::.::..........::::::+           ",
+        "           +:::::::::...:::+::::::....:.....::::.:++:*          ",
+        "          +:::::..:::::++++:++++::::++::..:::::.:::::+          ",
+        "           :::.....::::+****++*+::+**#*+::::+:.::::::::         ",
+        "           +:.........:***###****######*+::::::.:::::::+        ",
+        "            ::.:......*####%%%#%%%%###***+::......:.:.::        ",
+        "            :::.....:++++**##%%%%%%%%%##*++:....:..::::+        ",
+        "            :.:...++:++++:...*##%%%##*#****+::...::.:++         ",
+        "            *....+#***********#####*+::.....++:....:::          ",
+        "             *+:.*#**++*++++:+*#%#++++*####*:+*:..:::+          ",
+        "             %#::#*###******#**##***+*::::+***#:.:::+           ",
+        "             #*::#*##%%%%%%%###%%#*#*********##:::::            ",
+        "             #**:###%%%%%#####%%%%##%%%#%%####*...:+            ",
+        "              ##*######******#%%%%%#*%%%%%####.:*#              ",
+        "               %******+**##**:+++++*#+*#######+##               ",
+        "                ******+:+++++**+**####:+#**##*###               ",
+        "                 ****##*++%@@@%@##*:++*+***#**%%                ",
+        "                 ******##**#@@@@%@%****##****                   ",
+        "                  +***#*****#%%%%####*#**#**                    ",
+        "                  *+**#####**++***####****                      ",
+        "                  #*+++##%##%%%%#####****#                      ",
+        "                  #**+:+**#########*+++**#                      ",
+        "                  *****+::::++++++:++**##%                      ",
+        "               @*#*******+++:::+++**#####                       ",
+        "              @%+***************##########@                     ",
+        "         @  @@@%+***************#########:@@                    ",
+        "     @@@@@@@@@@@+*******#*####**########**@@@                   ",
+        " @@@@@@@@%@@@@@@%+************##**##*##**@@@@@@@                ",
+        "@@@@@@@@%%@@@@@@@%***##*##############*#@@@@@@@@@@              ",
+        "@@%%%@@%%%@@@@@@@@@################***#@@%@@@@@%@@@@@@          ",
+        "%%%%%%%%%%%##%###*+#***#######**#****#@%%%##@%%%%%%%%%%%%       ",
+        "%%%%%%%%%%%%%%%%%%+%*+****#*****##**%%##*##*%%%%%%%%%%%%%%%%%   ",
+        "%%%%%%%%%%%%%%%%%%*+**+************#%%##%%%%%%%%%%%%%%%%%%%%%%%%",
+        "%%%%%%%%%%%%%%%%%%%++++***********%%###%%%%%%%%%%%%%%%%%%%%%%%%%",
+        "#%%%%%%%#%%%%%%##%%*++++********#%####%%%##%%%%%%%%%%%%%##%%%#%%"
+      ];
+      const nRows = ROWS.length;
+      const nCols = ROWS[0].length;
+      const grid = ROWS.map((row) =>
+        Array.from(row, (ch) => RAMP.indexOf(ch))
+      );
+
+      let cursorGridX = -999;
+      let cursorGridY = -999;
+      let cursorActive = 0;
+      let targetActive = 0;
+
+      const drawAscii = (now) => {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#070709";
+        ctx.fillRect(0, 0, w, h);
+
+        const padX = 14;
+        const padY = 12;
+        const cellW = (w - padX * 2) / nCols;
+        const cellH = (h - padY * 2) / nRows;
+        ctx.font = `600 ${Math.floor(cellH * 1.05)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        cursorActive += (targetActive - cursorActive) * 0.14;
+        const shimmerPhase = reduced ? 0 : now * 0.0018;
+
+        for (let r = 0; r < nRows; r++) {
+          const cy = padY + (r + 0.5) * cellH;
+          for (let c = 0; c < nCols; c++) {
+            const baseIdx = grid[r][c];
+            const cx = padX + (c + 0.5) * cellW;
+            let boost = 0;
+            if (cursorActive > 0.01) {
+              const dx = c - cursorGridX;
+              const dy = (r - cursorGridY) * 1.45;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 8.5) {
+                boost = Math.pow(1 - dist / 8.5, 1.65) * cursorActive;
+              }
+            }
+
+            if (baseIdx < 0) {
+              if (boost > 0.18) {
+                ctx.fillStyle = `rgba(255, 122, 0, ${(boost * 0.38).toFixed(3)})`;
+                ctx.fillText(boost > 0.55 ? ":" : ".", cx, cy);
+              }
+              continue;
+            }
+
+            const wave = reduced ? 0 : Math.sin(shimmerPhase + r * 0.25 + c * 0.12) * 0.04;
+            const level = Math.min(1, Math.max(0.08, (baseIdx / (RAMP.length - 1)) + wave + boost * 0.42));
+            const charIdx = Math.min(RAMP.length - 1, Math.max(0, Math.round(level * (RAMP.length - 1))));
+            const ch = RAMP[charIdx];
+
+            // Shade shadows/midtones in warm #FF7A00 amber, highlights in #F4F4F6 off-white.
+            const whiteMix = Math.max(0, Math.min(1, (level - 0.58) / 0.36 + boost * 0.35));
+            const rr = Math.round(255 + (244 - 255) * whiteMix);
+            const gg = Math.round(122 + (244 - 122) * whiteMix);
+            const bb = Math.round(0 + (246 - 0) * whiteMix);
+            const alpha = Math.min(1, 0.52 + level * 0.48 + boost * 0.25);
+
+            if (level > 0.72 || boost > 0.35) {
+              ctx.shadowColor = "rgba(255, 122, 0, 0.48)";
+              ctx.shadowBlur = boost > 0.3 ? 8 : 4;
+            } else {
+              ctx.shadowBlur = 0;
+            }
+            ctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, ${alpha.toFixed(3)})`;
+            ctx.fillText(ch, cx, cy);
+          }
+        }
+        ctx.shadowBlur = 0;
+      };
+
+      if (hero) {
+        hero.addEventListener("pointermove", (e) => {
+          if (!reduced && rig) {
+            const rect = hero.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+            const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+            rig.style.transform = `rotateY(${(nx * 7.5).toFixed(2)}deg) rotateX(${(-ny * 5.5).toFixed(2)}deg) translate3d(${(nx * 8).toFixed(1)}px, ${(ny * 6).toFixed(1)}px, 0)`;
+          }
+          const crect = canvas.getBoundingClientRect();
+          if (e.clientX >= crect.left - 30 && e.clientX <= crect.right + 30 && e.clientY >= crect.top - 30 && e.clientY <= crect.bottom + 30) {
+            cursorGridX = ((e.clientX - crect.left) / Math.max(1, crect.width)) * nCols;
+            cursorGridY = ((e.clientY - crect.top) / Math.max(1, crect.height)) * nRows;
+            targetActive = 1;
+          } else {
+            targetActive = 0;
+          }
+          if (reduced) drawAscii(0);
+        }, { passive: true });
+
+        hero.addEventListener("pointerleave", () => {
+          if (rig) rig.style.transform = "";
+          targetActive = 0;
+          if (reduced) drawAscii(0);
+        });
+      }
+
+      if (reduced) {
+        drawAscii(0);
+      } else {
+        const tick = (now) => {
+          const rect = hero ? hero.getBoundingClientRect() : null;
+          if (!rect || rect.bottom > -120) drawAscii(now);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+
     /* ==========================================================================
        12. BOOT
        ========================================================================== */
@@ -5892,9 +6529,10 @@
     initThemeSwitcher();
     initCursor();
     renderAboutPage();
+    initHeroHardwareRig();
     initPortraitDrop();
     initEtherBackdrop();
-    initTimelineEngine();
+    // The legacy 2D mini-game is intentionally retired; the pen scroll scene replaces it.
     initReveal();
     initPageChrome();
     buildLegionKeyboard();
@@ -5904,6 +6542,7 @@
     updateClocks();
     setInterval(updateClocks, 15000);
     initScrollAndTriggers();
+    initPenScroll();
   </script>
 </body>
 </html>
