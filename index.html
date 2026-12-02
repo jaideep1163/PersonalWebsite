@@ -2838,6 +2838,66 @@
 
 </head>
 <body>
+  <!-- LOADING SCREEN -->
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <style>
+      #loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--bg,#0B0B0D);color:var(--fg,#F4F4F6);transition:opacity .6s ease,visibility .6s ease;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      #loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+      #loader .ld-ring{width:54px;height:54px;border-radius:50%;border:2px solid rgba(var(--gold-rgb,212,163,89),.18);border-top-color:var(--gold,#D4A359);animation:ldSpin .9s linear infinite}
+      #loader .ld-label{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--fg-muted,#8A8A94)}
+      #loader .ld-bar{width:min(220px,60vw);height:2px;background:rgba(var(--gold-rgb,212,163,89),.16);overflow:hidden;border-radius:2px}
+      #loader .ld-fill{height:100%;width:0%;background:var(--gold,#D4A359);transition:width .35s ease}
+      @keyframes ldSpin{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion:reduce){#loader .ld-ring{animation:none}}
+    </style>
+    <div class="ld-ring" aria-hidden="true"></div>
+    <div class="ld-label" id="ld-label">Loading</div>
+    <div class="ld-bar" aria-hidden="true"><div class="ld-fill" id="ld-fill"></div></div>
+  </div>
+  <script>
+    (function () {
+      var loader = document.getElementById("loader");
+      var fill = document.getElementById("ld-fill");
+      var label = document.getElementById("ld-label");
+      var MIN_MS = 900, MAX_MS = 10000, start = performance.now();
+      // Things that must be ready before the loader lifts
+      var tasks = { page: false, fonts: false, rig: false, pen: false };
+      var finished = false;
+      document.documentElement.style.overflow = "hidden";
+
+      function progress() {
+        var keys = Object.keys(tasks), done = 0;
+        keys.forEach(function (k) { if (tasks[k]) done++; });
+        fill.style.width = Math.round((done / keys.length) * 100) + "%";
+        if (done === keys.length) finish();
+      }
+      function finish() {
+        if (finished) return;
+        finished = true;
+        fill.style.width = "100%";
+        label.textContent = "Ready";
+        var wait = Math.max(0, MIN_MS - (performance.now() - start));
+        setTimeout(function () {
+          // let two frames paint underneath before fading
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            loader.classList.add("is-done");
+            document.documentElement.style.overflow = "";
+            setTimeout(function () { loader.remove(); }, 800);
+          }); });
+        }, wait);
+      }
+      function mark(k) { tasks[k] = true; progress(); }
+
+      window.addEventListener("portfolio:rig-ready", function () { mark("rig"); });
+      window.addEventListener("portfolio:pen-ready", function () { mark("pen"); });
+      if (document.readyState === "complete") mark("page");
+      else window.addEventListener("load", function () { mark("page"); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mark("fonts"); });
+      else mark("fonts");
+      // Safety net: never trap the visitor behind the loader
+      setTimeout(function () { tasks.page = tasks.fonts = tasks.rig = tasks.pen = true; progress(); }, MAX_MS);
+    })();
+  </script>
   <noscript>
     <p style="position:relative;z-index:5;padding:1.5rem;font-family:monospace;color:#d9c094;">This portfolio is interactive &mdash; please enable JavaScript to explore it.</p>
   </noscript>
@@ -3146,7 +3206,7 @@
     const stageEl = canvas?.parentElement;
     if (canvas && timeline && stageEl) {
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.8));
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
@@ -3550,12 +3610,24 @@
       resize();
 
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let penVisible = true;
+      let penRunning = false;
       const draw = () => {
+        if ((!penVisible && window.__penReady) || document.hidden) { penRunning = false; return; }
         updateScrollModel(window.penScrollProgress || 0);
         renderer.render(scene, camera);
         updatePointerLine();
-        if (!reduced) requestAnimationFrame(draw);
+        if (!window.__penReady) { window.__penReady = true; window.dispatchEvent(new Event("portfolio:pen-ready")); }
+        if (!reduced) requestAnimationFrame(draw); else penRunning = false;
       };
+      const startPen = () => { if (!penRunning) { penRunning = true; requestAnimationFrame(draw); } };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          penVisible = entries[0].isIntersecting;
+          if (penVisible) startPen();
+        }, { rootMargin: "100px" }).observe(stageEl);
+      }
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) startPen(); });
       window.addEventListener("scroll", () => {
         if (reduced) {
           updateScrollModel(window.penScrollProgress || 0);
@@ -3563,7 +3635,7 @@
           updatePointerLine();
         }
       }, { passive: true });
-      draw();
+      startPen();
     }
   </script>
   <script type="module">
@@ -3579,14 +3651,16 @@
       const renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: false,
-        antialias: true,
+        antialias: false, // scene renders into an offscreen target + post pass, so MSAA on the canvas is wasted
         powerPreference: "high-performance"
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.NoToneMapping;
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.shadowMap.autoUpdate = false; // scene geometry is static; shadow is baked once
+      renderer.shadowMap.needsUpdate = true;
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0b0b0d);
@@ -4722,7 +4796,7 @@
       function createPortraitDataTexture() {
         const RAMP = ".:+*#%@";
         const rows = PORTRAIT_ROWS.length;
-        const cols = PORTRAIT_ROWS[0].length;
+        const cols = Math.max(...PORTRAIT_ROWS.map((r) => r.length));
         const data = new Uint8Array(cols * rows * 4);
         for (let r = 0; r < rows; r++) {
           const rowStr = PORTRAIT_ROWS[r];
@@ -4808,8 +4882,9 @@
         // 5.2 Industrial Matte-Black ABS Main Housing + Rear Stepped Electron-Gun Cowling
         const cabW = 15.2, cabH = 12.2, cabD = 6.2;
         const cabCenterY = 1.65 + cabH * 0.5;
-        const frontCab = new THREE.Mesh(createFilletedBoxGeometry(cabW, cabH, cabD, 0.54, 5), matABS);
-        frontCab.position.set(0, cabCenterY, -1.6);
+        // Body ends at z = 0.5 so the recessed CRT glass is never buried inside the cabinet
+        const frontCab = new THREE.Mesh(createFilletedBoxGeometry(cabW, cabH, cabD - 1.0, 0.54, 5), matABS);
+        frontCab.position.set(0, cabCenterY, -2.1);
         frontCab.castShadow = true;
         frontCab.receiveShadow = true;
         crt.add(frontCab);
@@ -4868,6 +4943,15 @@
         const scrW = 10.6, scrH = 7.75;
         const scrCenterY = cabCenterY + 0.28;
         const bezelZ = 1.48;
+
+        // Front cabinet frame with an actual window cut for the CRT glass (z 0.45 .. 1.5)
+        const frameShape = createRoundedRectShape(cabW, cabH, 0.54);
+        frameShape.holes.push(createRectPath(0, 0.28, scrW + 0.1, scrH + 0.1, 0.36));
+        const frameMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(frameShape, { depth: 1.05, bevelEnabled: false }), matABS);
+        frameMesh.position.set(0, cabCenterY, 0.45);
+        frameMesh.castShadow = true;
+        frameMesh.receiveShadow = true;
+        crt.add(frameMesh);
         const bezelShape = createRoundedRectShape(cabW - 0.65, cabH - 0.65, 0.45);
         bezelShape.holes.push(createRectPath(0, 0.28, scrW, scrH, 0.36));
         const bezelGeom = new THREE.ExtrudeGeometry(bezelShape, {
@@ -5170,7 +5254,7 @@
       const keyLight = new THREE.DirectionalLight(0xffb46b, 2.35);
       keyLight.position.set(-14, 16, 12);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.mapSize.set(1024, 1024);
       keyLight.shadow.camera.near = 2;
       keyLight.shadow.camera.far = 56;
       keyLight.shadow.camera.left = -18;
@@ -5402,10 +5486,16 @@
       let targetCursorActive = 0;
       let curCursorActive = 0;
 
+      // Pointer events only record the latest position; the raycast + layout read run at most once per frame
+      let ptrX = 0, ptrY = 0, ptrDirty = false;
       hero.addEventListener("pointermove", (e) => {
+        ptrX = e.clientX; ptrY = e.clientY; ptrDirty = true;
+      }, { passive: true });
+      const processPointer = () => {
+        ptrDirty = false;
         const rect = hero.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
-        const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
+        const nx = (ptrX - rect.left) / Math.max(1, rect.width);
+        const ny = (ptrY - rect.top) / Math.max(1, rect.height);
         pointerNdc.set(nx * 2 - 1, -(ny * 2 - 1));
         targetTiltX = (nx - 0.5) * 2.2;
         targetTiltY = (ny - 0.5) * 1.1;
@@ -5418,7 +5508,7 @@
         } else {
           targetCursorActive = 0;
         }
-      }, { passive: true });
+      };
 
       hero.addEventListener("pointerleave", () => {
         targetTiltX = 0;
@@ -5427,6 +5517,7 @@
       });
 
       const renderFrame = (nowMs) => {
+        if (ptrDirty) processPointer();
         const t = reduced ? 0 : nowMs * 0.001;
         curTiltX += (targetTiltX - curTiltX) * 0.07;
         curTiltY += (targetTiltY - curTiltY) * 0.07;
@@ -5479,15 +5570,23 @@
         dofCompositeMat.uniforms.tBloom.value = rtBloomA.texture;
         renderer.setRenderTarget(null);
         renderer.render(postScene, postCam);
+        if (!window.__rigReady) { window.__rigReady = true; window.dispatchEvent(new Event("portfolio:rig-ready")); }
       };
 
       if (reduced) {
         renderFrame(0);
       } else {
+        let rigVisible = true;
+        let lastRig = 0;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => { rigVisible = entries[0].isIntersecting; }, { rootMargin: "80px" }).observe(hero);
+        }
         const tick = (now) => {
-          const rect = hero.getBoundingClientRect();
-          if (rect.bottom > -80) renderFrame(now);
           requestAnimationFrame(tick);
+          if (!rigVisible || document.hidden) return;
+          if (now - lastRig < 24) return; // ~40fps cap for the heavy post-processing chain
+          lastRig = now;
+          renderFrame(now);
         };
         requestAnimationFrame(tick);
       }
@@ -5952,7 +6051,7 @@
       resize();
 
       function draw(now) {
-        if (!isInDesktop) {
+        if (!isInDesktop && !document.hidden) {
           mouseX += (targetMX - mouseX) * 0.04;
           mouseY += (targetMY - mouseY) * 0.04;
 
@@ -6916,18 +7015,24 @@
       return clamp01(-rect.top / scrollable);
     }
 
+    // Cached layout values so the scroll handler never has to force a reflow just to read widths
+    const reducedMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cachedRigW = legionRig.offsetWidth;
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => { cachedRigW = legionRig.offsetWidth || cachedRigW; }).observe(legionRig);
+    }
+
     function applyLaptopScrollState() {
       scrollRafPending = false;
       const p = getDeskScrollProgress();
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = reducedMQ.matches;
 
       // Phase 1 (0.0 -> 0.58): Up-view closed Legion 5 Pro -> tilts & opens lid into Fedora
       const openT = reduced ? 1 : smoothstep(0.02, 0.58, p);
       // Phase 2 (0.58 -> 0.94): Zoom straight into the 16:10 Fedora screen
       const zoomT = reduced ? 0 : smoothstep(0.60, 0.94, p);
 
-      const rigRect = legionRig.getBoundingClientRect();
-      const lidH = legionRig.offsetWidth * 0.625;
+      const lidH = cachedRigW * 0.625;
 
       // Tilt world from 0deg (overhead up-view) to 72deg (frontal desk angle)
       const worldX = openT * 72;
@@ -6948,7 +7053,7 @@
       // Compute zoom scale to fill 100vw x 100vh cleanly around the open screen center
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const screenW = Math.max(200, legionRig.offsetWidth - 20);
+      const screenW = Math.max(200, cachedRigW - 20);
       const screenH = Math.max(125, lidH - 28);
       const maxScale = Math.max(vw / screenW, vh / screenH) * 1.06;
       const curScale = 1 + zoomT * (maxScale - 1);
