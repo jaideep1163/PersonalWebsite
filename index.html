@@ -2827,6 +2827,26 @@
     .pen-progress { position:absolute; z-index:3; bottom:2rem; left:6vw; right:6vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1E1E24; padding-top:1rem; pointer-events:none; }
     .pen-progress-label { color:#8A8A94; }
     .pen-progress-count { color:#D4A359; }
+    .particle-timeline { height:420vh; min-height:2600px; background:#0B0B0D; border-top:1px solid #1E1E24; }
+    .particle-sticky { position:sticky; top:0; height:100svh; min-height:620px; overflow:hidden; }
+    .particle-stage { position:relative; width:min(1500px,100%); height:100%; margin:auto; padding:5vh 6vw; }
+    .particle-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:.72; }
+    .particle-heading { position:absolute; z-index:2; top:7%; left:50%; width:min(680px,88%); transform:translateX(-50%); text-align:center; pointer-events:none; }
+    .particle-heading>span,.particle-meta,.particle-step-count { color:#D4A359; font:500 10px var(--font-mono); letter-spacing:.14em; }
+    .particle-heading h2 { margin:1rem 0 0; color:#F4F4F6; font:600 clamp(2.4rem,5vw,5.2rem)/.92 Syne,Inter,sans-serif; letter-spacing:-.055em; }
+    .particle-copy { position:absolute; z-index:2; left:50%; top:51%; width:min(700px,88%); transform:translate(-50%,-50%); text-align:center; padding:1.4rem 1.2rem; background:radial-gradient(ellipse at center,rgba(11,11,13,.88) 0%,rgba(11,11,13,.72) 58%,rgba(11,11,13,0) 100%); }
+    .particle-copy h3 { margin:.85rem 0 1rem; color:#F4F4F6; font:600 clamp(1.8rem,3vw,3.2rem)/.98 Syne,Inter,sans-serif; letter-spacing:-.045em; }
+    .particle-copy p { margin:0; color:#B4B4BE; font-size:clamp(.9rem,1.15vw,1.08rem); line-height:1.75; }
+    .particle-controls { position:absolute; z-index:3; left:6vw; right:6vw; bottom:2rem; display:flex; align-items:center; justify-content:center; gap:1rem; border-top:1px solid #1E1E24; padding-top:1rem; }
+    .particle-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; }
+    .particle-step-count { position:absolute; right:0; }
+    .particle-pill { border:1px solid #29282D; border-radius:999px; padding:.48rem .7rem; background:#111115; color:#8A8A94; font:500 9px var(--font-mono); letter-spacing:.06em; cursor:pointer; transition:color .2s ease,border-color .2s ease,background .2s ease; }
+    .particle-pill:hover,.particle-pill[aria-current="step"] { border-color:#D4A359; background:#1A1712; color:#F4F4F6; }
+    .particle-static-art { display:none; position:absolute; inset:18% 44% 15% 10%; border:1px solid rgba(212,163,89,.3); border-radius:50%; background:radial-gradient(circle at 50% 50%,rgba(212,163,89,.22) 0 1px,transparent 2px),radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(212,163,89,.12) 36%,transparent 37%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(125,211,197,.14) 59%,transparent 60%); background-size:18px 18px,100% 100%,100% 100%; }
+    .particle-timeline.is-static .particle-canvas { display:none; }
+    .particle-timeline.is-static .particle-static-art { display:block; }
+    @media(max-width:700px){.particle-timeline{height:460vh;min-height:2800px}.particle-sticky{min-height:600px}.particle-stage{padding:4vh 5vw}.particle-heading{top:5%;width:90%}.particle-heading h2{font-size:2.2rem}.particle-static-art{inset:23% 8% 38%}.particle-copy{top:53%;width:94%;padding:1rem .5rem}.particle-copy h3{font-size:1.6rem}.particle-copy p{font-size:.82rem;line-height:1.58}.particle-controls{left:5vw;right:5vw;bottom:1rem;flex-direction:column;gap:.55rem}.particle-pills{gap:.3rem}.particle-pill{padding:.4rem .52rem;font-size:8px}.particle-step-count{position:static;white-space:nowrap;font-size:9px}}
+    @media(prefers-reduced-motion:reduce){.particle-pill{transition:none}}
     @media(max-width:960px){.hero-stage{grid-template-columns:1fr;gap:1.6rem;align-content:center}.hardware-rig{width:min(92vw,420px)}.hero-copy{max-width:100%}.editorial-hero h1{font-size:clamp(2.8rem,11vw,4.3rem);margin:1rem 0 .85rem}}
     @media(max-width:700px){.hero-bottomline{font-size:8.5px;gap:.75rem}.hero-coords{display:none}.pen-heading{left:5vw;top:5%}.pen-heading h2{font-size:2.2rem}.pen-stage{padding:4vh 5vw}.active-milestone{left:47%;right:5%;top:55%;}.active-milestone h3{font-size:1.45rem}.active-milestone p{font-size:.78rem;line-height:1.55}.active-milestone small{font-size:8px}.pen-progress{left:5vw;right:5vw;bottom:1.2rem}.pen-progress-label{display:none}.pen-progress{justify-content:flex-end}}
     .site-footer{position:relative;z-index:3;display:flex;justify-content:space-between;padding:1.5rem 6vw;border-top:1px solid #1E1E24;background:#0B0B0D;color:#8A8A94;font:10px var(--font-mono);letter-spacing:.12em}.site-footer nav{display:flex;gap:2rem}.site-footer a{color:#F4F4F6}.site-footer a:hover{color:#D4A359}
@@ -2975,6 +2995,28 @@
           <span class="pen-progress-label">PILOT SUPER · EXPLODED VIEW</span>
           <span class="pen-progress-count" id="pen-progress-count">01 — 04</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="particle-timeline" id="engineering-timeline" aria-labelledby="particle-heading">
+    <div class="particle-sticky">
+      <div class="particle-stage">
+        <canvas class="particle-canvas" aria-hidden="true"></canvas>
+        <div class="particle-static-art" aria-hidden="true"></div>
+        <header class="particle-heading">
+          <span>06 / ENGINEERING TIMELINE</span>
+          <h2 id="particle-heading">From first signals<br>to silicon systems.</h2>
+        </header>
+        <article class="particle-copy" aria-live="polite">
+          <span class="particle-meta"></span>
+          <h3></h3>
+          <p></p>
+        </article>
+        <nav class="particle-controls" aria-label="Engineering timeline milestones">
+          <div class="particle-pills"></div>
+          <span class="particle-step-count"></span>
+        </nav>
       </div>
     </div>
   </section>
@@ -8275,6 +8317,300 @@
     setInterval(updateClocks, 15000);
     initScrollAndTriggers();
     initPenScroll();
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+
+    (() => {
+      const section = document.getElementById("engineering-timeline");
+      if (!section) return;
+      const stage = section.querySelector(".particle-stage");
+
+      const milestones = [
+        {
+          title: "Breadboards, Sensors & First Circuits",
+          tag: "3rd Grade • Hardware Roots",
+          copy: "Started tinkering with electronics in 3rd grade using Arduino, Raspberry Pi, NodeMCU, and sensors—building curiosity around how physical signals turn into system behavior."
+        },
+        {
+          title: "C, Embedded C, Linux & Full-Stack Builds",
+          tag: "Systems & Software",
+          copy: "Built hands-on projects across C, C++, Embedded C, Python, TypeScript, Next.js, Node.js, and Linux (Fedora, Arch/Hyprland, WSL2), alongside local LLM workflows with Ollama and Open WebUI."
+        },
+        {
+          title: "B.Tech ECE at NITK Surathkal",
+          tag: "Aug 2026 – Present • Class of 2030",
+          copy: "Enrolled in Electronics and Communication Engineering at NITK Surathkal; co-built Krishi Drishti (multilingual crop disease detection web app, Top 100 in internal SIH screening under team 'survivors'), joined Team eYRC#6549 for IIT Bombay's e-Yantra Robotics Competition, and volunteered at outreach events like Aaradhna."
+        },
+        {
+          title: "RP2040 Pulse Firmware & eBPF Security",
+          tag: "Oct – Nov 2026 • WEC & Embedded",
+          copy: "Completed NITK Web Enthusiasts' Club (WEC) technical recruitment builds with an eBPF security project and a bare-metal Smartwatch Pulse Reader on Raspberry Pi Pico (RP2040) in Wokwi using integer-only math, a 512-byte EngineState cap, PPG spike detection, brownout recovery checkpoints, and touch gestures."
+        },
+        {
+          title: "Spiral Acrylic Lamp & Interactive Portfolio",
+          tag: "Nov 2026 • Hardware + Web",
+          copy: "Built a spiral acrylic desk lamp with a wooden base, LED lighting, and product site with teammate Abhilays (after pivoting from a heavy-sanding arc reactor concept), while crafting this interactive portfolio with a 3D exploded studio desk and split fountain pen timeline."
+        },
+        {
+          title: "VLSI, Silicon Architecture & US Grad Research",
+          tag: "Next Horizon • ECE & Embedded",
+          copy: "Targeting core electronics, VLSI design, silicon architecture, and embedded systems roles at companies like Texas Instruments, NVIDIA, AMD, Qualcomm, Intel, or Google Hardware, with goals toward FOSSEE, research internships, and graduate study in the US (CMU, MIT, UC Berkeley, UCLA)."
+        }
+      ];
+      const canvas = section.querySelector(".particle-canvas");
+      const meta = section.querySelector(".particle-meta");
+      const title = section.querySelector(".particle-copy h3");
+      const copy = section.querySelector(".particle-copy p");
+      const count = section.querySelector(".particle-step-count");
+      const pills = section.querySelector(".particle-pills");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const particleCount = 5600;
+      const shapes = [];
+      const buttons = [];
+      let activeIndex = -1;
+      let progress = 0;
+      let sectionTop = 0;
+      let scrollSpan = 1;
+      let inView = false;
+      let frameId = 0;
+      let renderer;
+      let points;
+      let scene;
+      let camera;
+      let positions;
+
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const smoothstep = (value) => value * value * (3 - 2 * value);
+      const fract = (value) => value - Math.floor(value);
+
+      function pointShape(shapeIndex, i, out, offset) {
+        const u = fract(i * 0.61803398875);
+        const v = fract(i * 0.75487766625);
+        const w = fract(i * 0.569840291);
+        let x = 0, y = 0, z = 0;
+
+        if (shapeIndex === 0) {
+          if (u < 0.66) {
+            const cell = i % 216;
+            x = ((cell % 18) / 17 - 0.5) * 5.2;
+            z = (Math.floor(cell / 18) / 11 - 0.5) * 3.2;
+            y = (Math.floor(i / 216) % 3 - 1) * 0.035;
+            x += (v - 0.5) * 0.035;
+            z += (w - 0.5) * 0.035;
+          } else {
+            const lane = i % 8;
+            const t = fract(i * 0.137);
+            if (lane < 4) {
+              x = (t - 0.5) * 5.3;
+              z = (lane % 2 ? 1 : -1) * (0.45 + Math.floor(lane / 2) * 0.55);
+            } else {
+              z = (t - 0.5) * 3.3;
+              x = (lane % 2 ? 1 : -1) * (0.65 + Math.floor((lane - 4) / 2) * 0.72);
+            }
+            y = (w - 0.5) * 0.08;
+          }
+        } else if (shapeIndex === 1) {
+          const node = i % 128;
+          x = ((node % 16) / 15 - 0.5) * 5.4;
+          z = (Math.floor(node / 16) / 7 - 0.5) * 3.5;
+          if (u < 0.28) {
+            y = (v - 0.5) * 1.8;
+          } else {
+            const edge = i % 4;
+            const t = fract(i * 0.119);
+            if (edge < 2) {
+              x = (t - 0.5) * 5.3;
+              z = (edge ? 1 : -1) * (0.25 + (i % 5) * 0.28);
+            } else {
+              z = (t - 0.5) * 3.5;
+              x = (edge === 2 ? -1 : 1) * (0.35 + (i % 7) * 0.32);
+            }
+            y = (v - 0.5) * 1.15;
+          }
+        } else if (shapeIndex === 2) {
+          x = (u - 0.5) * 5.6;
+          z = (Math.floor(i % 64) / 63 - 0.5) * 3.7;
+          y = Math.sin(x * 1.45 + z * 1.15) * 0.72 + Math.sin(z * 2.8) * 0.18;
+          if (i % 8 === 0) y += (v - 0.5) * 0.05;
+        } else if (shapeIndex === 3) {
+          if (u < 0.48) {
+            x = (u / 0.48 - 0.5) * 5.3;
+            y = Math.sin(x * 2.5) * 0.18 + Math.sin(x * 9.5) * (0.08 + v * 0.55);
+            z = (v - 0.5) * 0.12;
+          } else {
+            const t = fract(i * 0.113);
+            const edge = i % 4;
+            if (edge < 2) {
+              x = (t - 0.5) * 1.55;
+              y = (edge ? 1 : -1) * (0.7 + (i % 3) * 0.23);
+            } else {
+              y = (t - 0.5) * 1.75;
+              x = (edge === 2 ? -1 : 1) * (0.48 + (i % 3) * 0.25);
+            }
+            z = (v - 0.5) * 0.45;
+          }
+        } else if (shapeIndex === 4) {
+          if (u < 0.76) {
+            const t = u / 0.76;
+            const angle = t * Math.PI * 2 * 5.5;
+            const radius = 0.56 + t * 1.35;
+            x = Math.cos(angle) * radius;
+            y = Math.sin(angle) * radius;
+            z = (t - 0.5) * 2.45 + (v - 0.5) * 0.08;
+          } else {
+            const angle = v * Math.PI * 2;
+            const radius = 0.35 + w * 0.42;
+            x = Math.cos(angle) * radius * 2.35;
+            z = Math.sin(angle) * radius * 1.25;
+            y = -1.32 + (i % 5) * 0.035;
+          }
+        } else {
+          if (u < 0.44) {
+            const t = fract(i * 0.193);
+            const edge = i % 4;
+            if (edge < 2) {
+              x = (t - 0.5) * 4.2;
+              z = (edge ? 1 : -1) * (0.8 + (i % 5) * 0.13);
+            } else {
+              z = (t - 0.5) * 2.5;
+              x = (edge === 2 ? -1 : 1) * (1.2 + (i % 5) * 0.13);
+            }
+            y = (v - 0.5) * 0.18;
+          } else {
+            const level = Math.floor(i % 5);
+            const branch = i % 8;
+            const t = fract(i * 0.157);
+            x = ((branch % 4) - 1.5) * (0.24 + level * 0.24);
+            z = (Math.floor(branch / 4) - 0.5) * (0.32 + level * 0.36);
+            y = (t - 0.5) * 2.6;
+            if (i % 3 === 0) {
+              x = (v - 0.5) * 4.0;
+              z = (w - 0.5) * 2.4;
+              y = (level - 2) * 0.14;
+            }
+          }
+        }
+        out[offset] = x;
+        out[offset + 1] = y;
+        out[offset + 2] = z;
+      }
+
+      function updateMilestone(index) {
+        if (index === activeIndex) return;
+        activeIndex = index;
+        const milestone = milestones[index];
+        meta.textContent = milestone.tag;
+        title.textContent = milestone.title;
+        copy.textContent = milestone.copy;
+        count.textContent = String(index + 1).padStart(2, "0") + " / " + String(milestones.length).padStart(2, "0");
+        for (let i = 0; i < buttons.length; i++) {
+          if (i === index) buttons[i].setAttribute("aria-current", "step");
+          else buttons[i].removeAttribute("aria-current");
+        }
+      }
+
+      function updateProgress() {
+        progress = clamp((window.scrollY - sectionTop) / scrollSpan, 0, 1);
+        updateMilestone(Math.min(milestones.length - 1, Math.round(progress * (milestones.length - 1))));
+      }
+
+      milestones.forEach((milestone, index) => {
+        const button = document.createElement("button");
+        button.className = "particle-pill";
+        button.type = "button";
+        button.textContent = String(index + 1).padStart(2, "0") + " " + milestone.tag.split("•")[0].trim();
+        button.setAttribute("aria-label", milestone.title);
+        button.addEventListener("click", () => {
+          const target = sectionTop + scrollSpan * index / (milestones.length - 1);
+          window.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
+        });
+        buttons.push(button);
+        pills.appendChild(button);
+      });
+
+      function measure() {
+        sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        scrollSpan = Math.max(1, section.offsetHeight - window.innerHeight);
+        if (renderer) {
+          renderer.setSize(stage.clientWidth, window.innerHeight, false);
+          camera.aspect = stage.clientWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          points.scale.set(Math.min(stage.clientWidth / 1050, 1.25), Math.min(window.innerHeight / 760, 1.15), 1);
+        }
+        updateProgress();
+      }
+
+      function animate() {
+        frameId = 0;
+        if (!inView || document.hidden || !renderer) return;
+        const position = progress * (milestones.length - 1);
+        const from = Math.floor(position);
+        const to = Math.min(milestones.length - 1, from + 1);
+        const blend = smoothstep(position - from);
+        const start = shapes[from];
+        const end = shapes[to];
+        for (let i = 0; i < positions.length; i++) {
+          positions[i] = start[i] + (end[i] - start[i]) * blend;
+        }
+        points.geometry.attributes.position.needsUpdate = true;
+        renderer.render(scene, camera);
+        frameId = window.requestAnimationFrame(animate);
+      }
+
+      function syncAnimation() {
+        if (inView && !document.hidden && !reducedMotion && renderer && !frameId) {
+          frameId = window.requestAnimationFrame(animate);
+        } else if ((!inView || document.hidden || reducedMotion) && frameId) {
+          window.cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
+      }
+
+      updateMilestone(0);
+      measure();
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", measure, { passive: true });
+      document.addEventListener("visibilitychange", syncAnimation);
+      const observer = new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        syncAnimation();
+      }, { threshold: 0 });
+      observer.observe(section);
+
+      if (reducedMotion) {
+        section.classList.add("is-static");
+        return;
+      }
+
+      try {
+        for (let shapeIndex = 0; shapeIndex < milestones.length; shapeIndex++) {
+          const shape = new Float32Array(particleCount * 3);
+          for (let i = 0; i < particleCount; i++) pointShape(shapeIndex, i, shape, i * 3);
+          shapes.push(shape);
+        }
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(stage.clientWidth, window.innerHeight, false);
+        renderer.setClearColor(0x0b0b0d, 0);
+        const geometry = new THREE.BufferGeometry();
+        positions = new Float32Array(particleCount * 3);
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        const material = new THREE.PointsMaterial({ color: 0xd4a359, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0.78, depthWrite: false });
+        camera = new THREE.PerspectiveCamera(42, stage.clientWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 9);
+        scene = new THREE.Scene();
+        points = new THREE.Points(geometry, material);
+        scene.add(points);
+        measure();
+        syncAnimation();
+      } catch (error) {
+        if (renderer) renderer.dispose();
+        renderer = undefined;
+        console.error("Particle timeline WebGL initialization failed; showing the static fallback.", error);
+        section.classList.add("is-static");
+      }
+    })();
   </script>
 </body>
 </html>
